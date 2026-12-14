@@ -3,6 +3,7 @@ from sqlalchemy import Engine, text
 from sqlalchemy.orm import Session
 
 from cam_testdata import db
+from cam_testdata.settings import get_settings
 
 
 def test_registry_excludes_generator_artifacts() -> None:
@@ -11,13 +12,14 @@ def test_registry_excludes_generator_artifacts() -> None:
     assert {"Study", "Study_program", "Concept", "Synonym"} <= names
 
 
-def test_all_registry_tables_created_in_cam(engine: Engine) -> None:
+def test_all_registry_tables_created_in_build_schema(engine: Engine) -> None:
     with engine.connect() as conn:
         created = set(
             conn.execute(
                 text(
-                    "select table_name from information_schema.tables where table_schema = 'cam'"
-                )
+                    "select table_name from information_schema.tables where table_schema = :s"
+                ),
+                {"s": get_settings().database.schema_name},
             )
             .scalars()
             .all()
@@ -25,7 +27,7 @@ def test_all_registry_tables_created_in_cam(engine: Engine) -> None:
     assert created == {t.name for t in db.registry_tables()}
 
 
-def test_enum_types_live_in_cam_not_public(engine: Engine) -> None:
+def test_enum_types_live_in_build_schema_not_public(engine: Engine) -> None:
     query = text(
         """
         select n.nspname, t.typname
@@ -41,7 +43,8 @@ def test_enum_types_live_in_cam_not_public(engine: Engine) -> None:
         for c in t.columns
         if hasattr(c.type, "enums")
     }
-    assert {name for schema, name in rows if schema == "cam"} == expected
+    build_schema = get_settings().database.schema_name
+    assert {name for schema, name in rows if schema == build_schema} == expected
     assert not [name for schema, name in rows if schema == "public"]
 
 

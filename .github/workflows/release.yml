@@ -95,8 +95,8 @@ jobs:
                   f"### {profile}",
                   "",
                   f"- {sum(rows.values()):,} rows in {sum(1 for n in rows.values() if n)} tables "
-                  f"({entity.get('Subject', 0):,} subjects, {entity.get('SubjectAssertion', 0):,} observations, "
-                  f"{entity.get('Sample', 0):,} samples, {entity.get('File', 0):,} files)",
+                  f"({entity.get('subject', 0):,} subjects, {entity.get('subjectassertion', 0):,} observations, "
+                  f"{entity.get('sample', 0):,} samples, {entity.get('file', 0):,} files)",
                   f"- Expected FHIR resources by ID prefix: {fhir}",
               ]
               if "build_seconds" in m:
@@ -113,7 +113,8 @@ jobs:
               "",
               f"Built from commit `{os.environ['GITHUB_SHA'][:12]}` with {small['pg_dump']}. "
               "Each archive holds `csv/` (one file per table), `sql/` (full pg_dump, COPY and INSERT "
-              "variants), `yaml/` (LinkML instances), `id_map.csv` and `manifest.json`. "
+              "variants), both in the dbt-built warehouse shape (lowercase names, enums as text, "
+              "no foreign keys, schema `cam`), `yaml/` (LinkML instances), `id_map.csv` and `manifest.json`. "
               "Verify downloads against `SHA256SUMS`. All people and data are fictional.",
               "",
               *small_lines,

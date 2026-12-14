@@ -12,6 +12,7 @@ authors = [
     { name = "Eric Torstenson", email = "eric.s.torstenson@vumc.org" }
 ]
 dependencies = [
+    "car-utils",
     "common-access-model",
     "factory-boy>=3.3.0",
     "faker>=40.0.0",
@@ -45,6 +46,8 @@ packages = ["src/cam_testdata"]
 [tool.uv.sources]
 common-access-model = { url = "https://github.com/include-dcc/common-access-model/releases/download/v0.2.2/common_access_model-0.2.2-py3-none-any.whl" }
 # common-access-model = { path = "../common-access-model/dist/common_access_model-0.2.1.post1.dev0+3e9c9ac-py3-none-any.whl" }
+# warehouse naming and table shape (DESIGN §4, Q11), shared with the-caddie
+car-utils = { git = "https://github.com/carrollaboratory/car-utils", tag = "v0.4.1" }
 the-caddie = { git = "https://github.com/carrollaboratory/the-caddie" }
 
 [tool.ruff]
@@ -62,7 +65,7 @@ packages = ["cam_testdata"]
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["common_access_model.*", "factory.*", "linkml.*", "linkml_runtime.*"]
+module = ["car_utils.*", "common_access_model.*", "factory.*", "linkml.*", "linkml_runtime.*"]
 ignore_missing_imports = true
 
 # factory_boy is only partly typed: let it re-export its names, and allow its

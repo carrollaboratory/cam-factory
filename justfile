@@ -1,3 +1,6 @@
+# Shared with ../camfhir, whose justfile creates/starts the same container
+# (same name, image and volume) and loads its own cam_dbt_* databases. Keep the
+# pg_* values in step across both repos.
 pg_container := env_var_or_default("CAM_PG_CONTAINER", "cam-testdata-pg")
 # Pinned by digest: SQL dump headers record the server/package version, so a
 # different image would change output/tiny/sql. Keep .github/workflows/check.yml in step.

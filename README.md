@@ -16,8 +16,8 @@ Each profile builds into `output/<profile>/`:
 
 | Artifact | For | Notes |
 |---|---|---|
-| `csv/<Table>.csv` | dbt staging / FHIR pipeline (seeds) | one file per DDL table, exact table name |
-| `sql/cam_<profile>.sql` | Portal team: a loadable warehouse | full `pg_dump` of schema `cam` (COPY) |
+| `csv/<table>.csv` | dbt / FHIR pipeline (Postgres or DuckDB) | one file per warehouse table, lowercase name (`study_program.csv`) |
+| `sql/cam_<profile>.sql` | Portal team, camfhir: a loadable warehouse | full `pg_dump` of the warehouse schema `cam` (COPY) |
 | `sql/cam_<profile>_inserts.sql` | loaders without `COPY` support | same dump with `--column-inserts` |
 | `yaml/<Class>.yaml` | LinkML model repo, review | one list of instances per class; validates against the schema |
 | `examples/<Class>-001.yaml` | LinkML repo examples (tiny only) | one instance per file (see [docs/LINKML_EXAMPLES.md](docs/LINKML_EXAMPLES.md)) |
@@ -56,7 +56,10 @@ uv run cam-testdata check-drift -p tiny       # what changed in the model since 
 `just pg-up` runs Postgres 18.6 (image pinned by digest: dump headers record the
 version) in a container named `cam-testdata-pg`, with
 trust auth on `127.0.0.1:5432` only, and creates `cam_testdata_{tiny,small,portal,test}`.
-Tables and enum types live in schema `cam`. `just pg-down` stops it (data
+Each database has two schemas: `cam_model`, the build schema (the LinkML
+SQLAlchemy model: mixed-case tables, enum types, FKs), and `cam`, the
+warehouse-shaped copy that CSV and SQL are exported from (see below).
+`just pg-down` stops it (data
 persists in a volume); `just pg-destroy` removes it.
 
 `pg_dump` and `psql` run inside the container (`just psql <db>`,
@@ -73,23 +76,30 @@ createdb mydb
 psql -d mydb -v ON_ERROR_STOP=1 -f output/tiny/sql/cam_tiny.sql
 ```
 
-The dump creates schema `cam` with all tables, enum types, keys and data. It's
-a full dump on purpose: the model has an FK cycle (`Study.do_id` ↔
-`DOI.study_id`), and a full dump adds constraints after the data. A data-only
-dump can't be loaded into an existing schema with that cycle populated.
+The dump creates schema `cam` with all tables, primary keys and data, in the
+shape of the dbt-built CAM warehouse (the tables the-caddie's
+`common_access_model_sources.yml` describes):
+
+- table and column names are LinkML's SQL-generator names in lowercase,
+  underscores kept: `AccessPolicy` → `accesspolicy`,
+  `Study_study_id` → `study_study_id`; no quoting needed;
+- enumerations are plain `text`; there are no foreign keys (the data still
+  satisfies them: it's built and checked against the full LinkML DDL first).
+
+The schema name is neutral; rename it to what your sources expect, e.g.
+`ALTER SCHEMA cam RENAME TO dev_include_access;` (camfhir's `just load` does this).
 
 ### Use the CSVs (e.g. as dbt seeds)
 
-- File name = exact table name, mixed case included (`Study.csv`,
-  `Demographics_race.csv`, `StudyMetadata_study_design.csv`).
-- Header = the table's columns in DDL order; some are mixed case
-  (`Study_study_id`). **Quote identifiers** wherever you refer to them.
+- File name = warehouse table name, all lowercase (`study.csv`,
+  `demographics_race.csv`, `studymetadata_study_design.csv`).
+- Header = the table's columns in model order, lowercase (`study_study_id`).
 - Rows are sorted by primary key. UTF-8, `\n` line endings, RFC 4180 quoting.
 - An empty field means NULL. No text column ever holds an empty string (rule R12),
   so empty is never ambiguous.
 - Every column is text-like or numeric; codes keep their leading zeros
-  (`0000024`). If your loader infers types, declare the column types (for dbt:
-  `column_types` with `quote_columns: true`).
+  (`0000024`). If your loader infers types, declare the column types (for dbt
+  seeds: `column_types`; for DuckDB: `read_csv(..., all_varchar = true)` or explicit `types`).
 
 ## Identifiers
 

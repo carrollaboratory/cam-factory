@@ -44,7 +44,7 @@ def registry_tables(settings: Settings | None = None) -> list[Table]:
 
 
 def make_engine(profile: str, settings: Settings | None = None) -> Engine:
-    """Engine whose search_path is the cam schema, so tables and enum types land there."""
+    """Engine whose search_path is the build schema, so tables and enum types land there."""
     settings = settings or get_settings()
     schema = settings.database.schema_name
     return create_engine(
@@ -54,11 +54,15 @@ def make_engine(profile: str, settings: Settings | None = None) -> Engine:
 
 
 def reset(engine: Engine, settings: Settings | None = None) -> None:
-    """Drop and recreate the schema. CASCADE because the model has FK cycles."""
-    schema = (settings or get_settings()).database.schema_name
+    """Drop and recreate the build schema, and drop the warehouse schema (rebuilt
+    by warehouse.populate). CASCADE because the model has FK cycles."""
+    database = (settings or get_settings()).database
     with engine.begin() as conn:
-        conn.execute(text(f'DROP SCHEMA IF EXISTS "{schema}" CASCADE'))
-        conn.execute(text(f'CREATE SCHEMA "{schema}"'))
+        conn.execute(
+            text(f'DROP SCHEMA IF EXISTS "{database.warehouse_schema}" CASCADE')
+        )
+        conn.execute(text(f'DROP SCHEMA IF EXISTS "{database.schema_name}" CASCADE'))
+        conn.execute(text(f'CREATE SCHEMA "{database.schema_name}"'))
 
 
 def create_tables(engine: Engine, tables: Iterable[Table] | None = None) -> None:

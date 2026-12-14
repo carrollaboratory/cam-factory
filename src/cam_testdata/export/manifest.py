@@ -12,6 +12,7 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
+from car_utils import warehouse_name
 from sqlalchemy import Connection, func, select
 
 from cam_testdata import db
@@ -87,8 +88,11 @@ def fhir_counts(conn: Connection, model: Model) -> dict[str, int]:
 
 
 def row_counts(conn: Connection, model: Model) -> dict[str, int]:
+    """Rows per warehouse table (the names in csv/ and sql/), from the build schema."""
     return {
-        t.name: conn.execute(select(func.count()).select_from(t)).scalar_one()
+        warehouse_name(t.name): conn.execute(
+            select(func.count()).select_from(t)
+        ).scalar_one()
         for t in db.registry_tables(model.settings)
     }
 

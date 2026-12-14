@@ -6,7 +6,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from cam_testdata import db
+from cam_testdata import db, warehouse
 from cam_testdata.export.csv_export import table_csv
 from cam_testdata.settings import Settings, get_settings
 
@@ -66,7 +66,7 @@ def verify_sql(
             with engine.connect() as conn:
                 differing = [
                     table.name
-                    for table in db.registry_tables(settings)
+                    for table in warehouse.tables(settings)
                     if table_csv(conn, table)
                     != (csv_dir / f"{table.name}.csv").read_text(encoding="utf-8")
                 ]

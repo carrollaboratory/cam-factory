@@ -3,6 +3,7 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
+from cam_testdata import warehouse
 from cam_testdata.export.csv_export import export_csv
 from cam_testdata.export.yaml_export import YamlExporter, export_yaml
 from cam_testdata.schema_introspect import get_model
@@ -15,14 +16,18 @@ def test_csv_and_yaml_exports(session: Session, tmp_path: Path) -> None:
     data.build.write(session)
     conn = session.connection()
 
+    warehouse.populate(conn)
     export_csv(conn, tmp_path / "csv")
-    sample = list(csv.reader((tmp_path / "csv" / "Sample.csv").open()))
+    assert not [
+        p.name for p in (tmp_path / "csv").iterdir() if p.name != p.name.lower()
+    ]
+    sample = list(csv.reader((tmp_path / "csv" / "sample.csv").open()))
     header, rows = sample[0], sample[1:]
     assert header[:3] == ["sample_id", "biospecimen_collection_id", "parent_sample_id"]
     assert rows == sorted(rows, key=lambda r: r[0])  # sorted by PK
     blood = next(r for r in rows if r[0] == data["blood"].sample_id)
     assert blood[header.index("parent_sample_id")] == ""  # NULL -> empty
-    concepts = (tmp_path / "csv" / "Concept.csv").read_text()
+    concepts = (tmp_path / "csv" / "concept.csv").read_text()
     assert ",0000024," in concepts  # leading zeros survive
 
     files = export_yaml(conn, get_model(), tmp_path / "yaml", tmp_path / "examples")
