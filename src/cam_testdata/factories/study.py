@@ -44,10 +44,13 @@ class AccessPolicyFactory(BaseFactory):
     access_policy_id = minted_id("AccessPolicy")
     data_use_accession = None
     data_use_permission = "DUO:0000042"  # general research use
-    data_use_modifier = None
-    disease_limitation = None
+    disease_limitation_source_code = None
+    disease_limitation_source_text = None
+    disease_limitation_concept = None
     access_description = filler("access_description", "access_description")
     website = None
+
+    data_use_modifier = linked("data_use_modifier")
 
 
 class StudyFactory(RecordFactory):

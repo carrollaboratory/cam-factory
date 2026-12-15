@@ -38,10 +38,21 @@ CREATE TABLE cam.accesspolicy (
     access_policy_id text NOT NULL,
     data_use_accession text,
     data_use_permission text NOT NULL,
-    data_use_modifier text,
-    disease_limitation text,
+    disease_limitation_source_code text,
+    disease_limitation_source_text text,
+    disease_limitation_concept text,
     access_description text,
     website text
+);
+
+
+--
+-- Name: accesspolicy_data_use_modifier; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.accesspolicy_data_use_modifier (
+    accesspolicy_access_policy_id text CONSTRAINT accesspolicy_data_use_modif_accesspolicy_access_policy_not_null NOT NULL,
+    data_use_modifier text NOT NULL
 );
 
 
@@ -454,6 +465,7 @@ CREATE TABLE cam.familyrelationship_external_id (
 
 CREATE TABLE cam.file (
     file_id text NOT NULL,
+    file_content_access_policy_id text NOT NULL,
     filename text,
     file_extension text NOT NULL,
     data_category text,
@@ -506,6 +518,82 @@ CREATE TABLE cam.file_sample_id (
 
 CREATE TABLE cam.file_subject_id (
     file_file_id text NOT NULL,
+    subject_id_subject_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay (
+    max_insert_size integer,
+    mean_insert_size double precision,
+    mean_depth double precision,
+    mean_read_length integer,
+    target_capture_kit text,
+    library_name text,
+    experiment_strategy text,
+    is_paired_end boolean,
+    platform text,
+    instrument_model text,
+    total_reads integer,
+    is_adapter_trimmed boolean,
+    adapter_sequencing text,
+    quality_scale text,
+    reference_genome text,
+    workflow_type text,
+    workflow_tool text,
+    workflow_version text,
+    workflow_endpoint text,
+    flow_cell text,
+    lane_number integer,
+    sequencing_mode text,
+    assay_id text NOT NULL,
+    assay_type text NOT NULL,
+    assay_source text,
+    activity_definition_id text,
+    access_policy_id text NOT NULL,
+    study_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_external_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_external_id (
+    genomicsassay_assay_id text NOT NULL,
+    external_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_file_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_file_id (
+    genomicsassay_assay_id text NOT NULL,
+    file_id_file_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_sample_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_sample_id (
+    genomicsassay_assay_id text NOT NULL,
+    sample_id_sample_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_subject_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_subject_id (
+    genomicsassay_assay_id text NOT NULL,
     subject_id_subject_id text NOT NULL
 );
 
@@ -645,6 +733,77 @@ CREATE TABLE cam.sample_processing (
 CREATE TABLE cam.sample_storage_method (
     sample_sample_id text NOT NULL,
     storage_method text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay (
+    library_name text,
+    experiment_strategy text,
+    is_paired_end boolean,
+    platform text,
+    instrument_model text,
+    total_reads integer,
+    is_adapter_trimmed boolean,
+    adapter_sequencing text,
+    quality_scale text,
+    reference_genome text,
+    workflow_type text,
+    workflow_tool text,
+    workflow_version text,
+    workflow_endpoint text,
+    flow_cell text,
+    lane_number integer,
+    sequencing_mode text,
+    assay_id text NOT NULL,
+    assay_type text NOT NULL,
+    assay_source text,
+    activity_definition_id text,
+    access_policy_id text NOT NULL,
+    study_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_external_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_external_id (
+    sequencingassay_assay_id text NOT NULL,
+    external_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_file_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_file_id (
+    sequencingassay_assay_id text NOT NULL,
+    file_id_file_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_sample_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_sample_id (
+    sequencingassay_assay_id text NOT NULL,
+    sample_id_sample_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_subject_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_subject_id (
+    sequencingassay_assay_id text NOT NULL,
+    subject_id_subject_id text NOT NULL
 );
 
 
@@ -891,6 +1050,79 @@ CREATE TABLE cam.synonym (
 
 
 --
+-- Name: transcriptomicsassay; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay (
+    library_strand text,
+    library_selection text,
+    library_name text,
+    experiment_strategy text,
+    is_paired_end boolean,
+    platform text,
+    instrument_model text,
+    total_reads integer,
+    is_adapter_trimmed boolean,
+    adapter_sequencing text,
+    quality_scale text,
+    reference_genome text,
+    workflow_type text,
+    workflow_tool text,
+    workflow_version text,
+    workflow_endpoint text,
+    flow_cell text,
+    lane_number integer,
+    sequencing_mode text,
+    assay_id text NOT NULL,
+    assay_type text NOT NULL,
+    assay_source text,
+    activity_definition_id text,
+    access_policy_id text NOT NULL,
+    study_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_external_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_external_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_extern_transcriptomicsassay_assay_not_null NOT NULL,
+    external_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_file_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_file_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_file_i_transcriptomicsassay_assay_not_null NOT NULL,
+    file_id_file_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_sample_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_sample_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_sample_transcriptomicsassay_assay_not_null NOT NULL,
+    sample_id_sample_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_subject_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_subject_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_subjec_transcriptomicsassay_assay_not_null NOT NULL,
+    subject_id_subject_id text NOT NULL
+);
+
+
+--
 -- Name: virtualbiorepository; Type: TABLE; Schema: cam; Owner: -
 --
 
@@ -945,10 +1177,20 @@ CREATE TABLE cam.vocabulary (
 -- Data for Name: accesspolicy; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-COPY cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, data_use_modifier, disease_limitation, access_description, website) FROM stdin;
-co-4rbnrtd218	\N	DUO:0000042	\N	\N	Open to general research use; please credit the farm.	\N
-co-tam2ciyi45	\N	DUO:0000007	DUO:0000021	mesh:D012919	Data may be used for any research on feline health.	\N
-co-yly4xno8c0	\N	DUO:0000042	DUO:0000045	\N	Use limited to studies of sleep quality.	\N
+COPY cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, disease_limitation_source_code, disease_limitation_source_text, disease_limitation_concept, access_description, website) FROM stdin;
+co-4rbnrtd218	\N	DUO:0000042	\N	\N	\N	Open to general research use; please credit the farm.	\N
+co-tam2ciyi45	\N	DUO:0000007	DS-T21-IRB	Disease-specific research (trisomy 21), IRB approval required	MONDO:0008608	Data may be used for any research on feline health.	\N
+co-yly4xno8c0	\N	DUO:0000042	\N	\N	\N	Use limited to studies of sleep quality.	\N
+\.
+
+
+--
+-- Data for Name: accesspolicy_data_use_modifier; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.accesspolicy_data_use_modifier (accesspolicy_access_policy_id, data_use_modifier) FROM stdin;
+co-tam2ciyi45	DUO:0000021
+co-yly4xno8c0	DUO:0000045
 \.
 
 
@@ -957,12 +1199,18 @@ co-yly4xno8c0	\N	DUO:0000042	DUO:0000045	\N	Use limited to studies of sleep qual
 --
 
 COPY cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) FROM stdin;
+ad-1yrfxczm23	RNA sequencing	\N	co-yly4xno8c0	sd-2lx98atcp0
 ad-4b1di32cvz	Whole genome sequencing	\N	co-yly4xno8c0	sd-2lx98atcp0
 ad-9xi4otnkl6	Whole genome sequencing	\N	co-tam2ciyi45	sd-3s8wpdnf71
 ad-azluglneak	Blood draw	\N	co-yly4xno8c0	sd-2lx98atcp0
 ad-it89pg9x4j	Clinical assessment	\N	co-yly4xno8c0	sd-2lx98atcp0
+ad-ml3u7ib0d9	Long-read sequencing	\N	co-yly4xno8c0	sd-2lx98atcp0
+ad-r1t90t7s00	SNP genotyping array	\N	co-yly4xno8c0	sd-2lx98atcp0
 ad-rnprvso173	Clinical assessment	\N	co-tam2ciyi45	sd-3s8wpdnf71
 ad-scd0u18qye	Blood draw	\N	co-tam2ciyi45	sd-3s8wpdnf71
+ad-stpfly5fo7	SNP genotyping array	\N	co-tam2ciyi45	sd-3s8wpdnf71
+ad-x5ubww6slu	RNA sequencing	\N	co-tam2ciyi45	sd-3s8wpdnf71
+ad-zurd182jco	Long-read sequencing	\N	co-tam2ciyi45	sd-3s8wpdnf71
 \.
 
 
@@ -971,12 +1219,18 @@ ad-scd0u18qye	Blood draw	\N	co-tam2ciyi45	sd-3s8wpdnf71
 --
 
 COPY cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) FROM stdin;
+ad-1yrfxczm23	https://example.org/cam-testdata/small/ActivityDefinition/s02-rnaseq
 ad-4b1di32cvz	https://example.org/cam-testdata/small/ActivityDefinition/s02-wgs
 ad-9xi4otnkl6	https://example.org/cam-testdata/small/ActivityDefinition/s01-wgs
 ad-azluglneak	https://example.org/cam-testdata/small/ActivityDefinition/s02-blood
 ad-it89pg9x4j	https://example.org/cam-testdata/small/ActivityDefinition/s02-clinical
+ad-ml3u7ib0d9	https://example.org/cam-testdata/small/ActivityDefinition/s02-long_read
+ad-r1t90t7s00	https://example.org/cam-testdata/small/ActivityDefinition/s02-snp_array
 ad-rnprvso173	https://example.org/cam-testdata/small/ActivityDefinition/s01-clinical
 ad-scd0u18qye	https://example.org/cam-testdata/small/ActivityDefinition/s01-blood
+ad-stpfly5fo7	https://example.org/cam-testdata/small/ActivityDefinition/s01-snp_array
+ad-x5ubww6slu	https://example.org/cam-testdata/small/ActivityDefinition/s01-rnaseq
+ad-zurd182jco	https://example.org/cam-testdata/small/ActivityDefinition/s01-long_read
 \.
 
 
@@ -1207,31 +1461,14 @@ alq-zcp4avhohv	https://example.org/cam-testdata/small/Aliquot/s02-f0003-mother-d
 --
 
 COPY cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) FROM stdin;
-di-018qhpluzl	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
-di-0n7dsy0tyc	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-16frwrlysi	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-1jo2sftayh	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-3dn314uc1d	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
-di-45r2fzatnx	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
-di-7hdgeh8rot	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-7qkin056xq	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
-di-b3mk7stiyy	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-czd318r37n	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-h0on72u78a	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-h9yo7zy94v	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-irzjjnw0ce	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-jghb877uoy	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-jlzmfkyal6	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-ku2rnndv9w	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-m1rh7xcrkk	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-mlikcevyh5	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
-di-nnl2zbna2g	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
-di-ovs1r8dvcj	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-st5xpa2b5u	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
-di-xo5iwut0hd	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-y4hf8r7mk6	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-ydpzk6dspm	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
-di-zlhxt3hvlm	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+di-b7dqapbbit	OBI:0002031	\N	ad-stpfly5fo7	co-tam2ciyi45	sd-3s8wpdnf71
+di-emmbkaxklg	OBI:0002031	\N	ad-r1t90t7s00	co-yly4xno8c0	sd-2lx98atcp0
+di-h3gjoejca1	OBI:0002031	\N	ad-stpfly5fo7	co-tam2ciyi45	sd-3s8wpdnf71
+di-k720dcuxxe	OBI:0002031	\N	ad-r1t90t7s00	co-yly4xno8c0	sd-2lx98atcp0
+di-orygaajj2v	OBI:0002031	\N	ad-r1t90t7s00	co-yly4xno8c0	sd-2lx98atcp0
+di-rbzbiezzk7	OBI:0002031	\N	ad-stpfly5fo7	co-tam2ciyi45	sd-3s8wpdnf71
+di-s2zvdak7k9	OBI:0002031	\N	ad-r1t90t7s00	co-yly4xno8c0	sd-2lx98atcp0
+di-wbukuxg5eg	OBI:0002031	\N	ad-stpfly5fo7	co-tam2ciyi45	sd-3s8wpdnf71
 \.
 
 
@@ -1240,31 +1477,14 @@ di-zlhxt3hvlm	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
 --
 
 COPY cam.assay_external_id (assay_assay_id, external_id) FROM stdin;
-di-018qhpluzl	https://example.org/cam-testdata/small/Assay/s01-f0006-father-wgs
-di-0n7dsy0tyc	https://example.org/cam-testdata/small/Assay/s02-f0006-proband-wgs
-di-16frwrlysi	https://example.org/cam-testdata/small/Assay/s02-returning-s01-f0005-proband-wgs
-di-1jo2sftayh	https://example.org/cam-testdata/small/Assay/s02-f0004-proband-wgs
-di-3dn314uc1d	https://example.org/cam-testdata/small/Assay/s01-f0002-proband-wgs
-di-45r2fzatnx	https://example.org/cam-testdata/small/Assay/s01-f0002-mother-wgs
-di-7hdgeh8rot	https://example.org/cam-testdata/small/Assay/s02-f0005-proband-wgs
-di-7qkin056xq	https://example.org/cam-testdata/small/Assay/s01-f0011-proband-wgs
-di-b3mk7stiyy	https://example.org/cam-testdata/small/Assay/s02-f0001-proband-wgs
-di-czd318r37n	https://example.org/cam-testdata/small/Assay/s02-f0012-father-wgs
-di-h0on72u78a	https://example.org/cam-testdata/small/Assay/s02-f0010-proband-wgs
-di-h9yo7zy94v	https://example.org/cam-testdata/small/Assay/s02-f0012-mother-wgs
-di-irzjjnw0ce	https://example.org/cam-testdata/small/Assay/s02-f0012-proband-wgs
-di-jghb877uoy	https://example.org/cam-testdata/small/Assay/s02-f0002-mother-wgs
-di-jlzmfkyal6	https://example.org/cam-testdata/small/Assay/s02-f0003-father-wgs
-di-ku2rnndv9w	https://example.org/cam-testdata/small/Assay/s02-f0008-proband-wgs
-di-m1rh7xcrkk	https://example.org/cam-testdata/small/Assay/s02-f0011-father-wgs
-di-mlikcevyh5	https://example.org/cam-testdata/small/Assay/s01-f0004-proband-wgs
-di-nnl2zbna2g	https://example.org/cam-testdata/small/Assay/s01-f0012-proband-wgs
-di-ovs1r8dvcj	https://example.org/cam-testdata/small/Assay/s02-f0004-father-wgs
-di-st5xpa2b5u	https://example.org/cam-testdata/small/Assay/s01-f0003-proband-wgs
-di-xo5iwut0hd	https://example.org/cam-testdata/small/Assay/s02-f0002-proband-wgs
-di-y4hf8r7mk6	https://example.org/cam-testdata/small/Assay/s02-f0002-father-wgs
-di-ydpzk6dspm	https://example.org/cam-testdata/small/Assay/s02-f0003-proband-wgs
-di-zlhxt3hvlm	https://example.org/cam-testdata/small/Assay/s02-f0009-father-wgs
+di-b7dqapbbit	https://example.org/cam-testdata/small/Assay/s01-f0011-mother-snp-array
+di-emmbkaxklg	https://example.org/cam-testdata/small/Assay/s02-returning-s01-f0011-proband-snp-array
+di-h3gjoejca1	https://example.org/cam-testdata/small/Assay/s01-f0002-proband-snp-array
+di-k720dcuxxe	https://example.org/cam-testdata/small/Assay/s02-f0012-father-snp-array
+di-orygaajj2v	https://example.org/cam-testdata/small/Assay/s02-f0001-proband-snp-array
+di-rbzbiezzk7	https://example.org/cam-testdata/small/Assay/s01-f0012-proband-snp-array
+di-s2zvdak7k9	https://example.org/cam-testdata/small/Assay/s02-f0004-proband-snp-array
+di-wbukuxg5eg	https://example.org/cam-testdata/small/Assay/s01-f0004-proband-snp-array
 \.
 
 
@@ -1273,31 +1493,14 @@ di-zlhxt3hvlm	https://example.org/cam-testdata/small/Assay/s02-f0009-father-wgs
 --
 
 COPY cam.assay_file_id (assay_assay_id, file_id_file_id) FROM stdin;
-di-018qhpluzl	dr-l2tutwpe1u
-di-0n7dsy0tyc	dr-wjooqqfn1g
-di-16frwrlysi	dr-57nzhcprk0
-di-1jo2sftayh	dr-vqp87va56v
-di-3dn314uc1d	dr-3ay88rjpq7
-di-45r2fzatnx	dr-fpe7cm9118
-di-7hdgeh8rot	dr-nt2q04ykzv
-di-7qkin056xq	dr-w6fcc1x2x3
-di-b3mk7stiyy	dr-gfqyfal0g4
-di-czd318r37n	dr-am7lr2y8ef
-di-h0on72u78a	dr-q8dppwlx74
-di-h9yo7zy94v	dr-rthti3h8qh
-di-irzjjnw0ce	dr-kxejd1xust
-di-jghb877uoy	dr-l4caxcumdx
-di-jlzmfkyal6	dr-wyy6htjq29
-di-ku2rnndv9w	dr-dv899gzt40
-di-m1rh7xcrkk	dr-jttmffjdeu
-di-mlikcevyh5	dr-fdxdtru8l2
-di-nnl2zbna2g	dr-a5t68p77a3
-di-ovs1r8dvcj	dr-7cmrrchrb2
-di-st5xpa2b5u	dr-ay99mw28h9
-di-xo5iwut0hd	dr-zmk9npxmdg
-di-y4hf8r7mk6	dr-6rz35r1dcn
-di-ydpzk6dspm	dr-czqmekc4k9
-di-zlhxt3hvlm	dr-ko8n1f4o85
+di-b7dqapbbit	dr-4x0djz0v9g
+di-emmbkaxklg	dr-s6g0aglj4v
+di-h3gjoejca1	dr-yquublihfe
+di-k720dcuxxe	dr-bwpj4xsv97
+di-orygaajj2v	dr-da1l8qnc4u
+di-rbzbiezzk7	dr-h3cznz0cii
+di-s2zvdak7k9	dr-lfd2ffwz7e
+di-wbukuxg5eg	dr-m3hvhbjfcp
 \.
 
 
@@ -1306,31 +1509,14 @@ di-zlhxt3hvlm	dr-ko8n1f4o85
 --
 
 COPY cam.assay_sample_id (assay_assay_id, sample_id_sample_id) FROM stdin;
-di-018qhpluzl	bs-po7nbit95v
-di-0n7dsy0tyc	bs-o1smndjojs
-di-16frwrlysi	bs-2lujybqhao
-di-1jo2sftayh	bs-08dyug60bv
-di-3dn314uc1d	bs-mkwfg60t6o
-di-45r2fzatnx	bs-fpd4arpkia
-di-7hdgeh8rot	bs-5rgzjle102
-di-7qkin056xq	bs-i68v99tbwy
-di-b3mk7stiyy	bs-ownnxjyr9y
-di-czd318r37n	bs-c9m3animcq
-di-h0on72u78a	bs-qm0dlp7ik5
-di-h9yo7zy94v	bs-debyobor67
-di-irzjjnw0ce	bs-qfaoo63s3j
-di-jghb877uoy	bs-aq1hmsfl13
-di-jlzmfkyal6	bs-8oa86ma9ot
-di-ku2rnndv9w	bs-pu48nhp9on
-di-m1rh7xcrkk	bs-x12ulavrim
-di-mlikcevyh5	bs-4ez6za4vnj
-di-nnl2zbna2g	bs-20483amku9
-di-ovs1r8dvcj	bs-4738chr6tm
-di-st5xpa2b5u	bs-bm46zush6y
-di-xo5iwut0hd	bs-xl9a6llxio
-di-y4hf8r7mk6	bs-zznq3y70wq
-di-ydpzk6dspm	bs-7i4ai02qm7
-di-zlhxt3hvlm	bs-k29u6tlui0
+di-b7dqapbbit	bs-21qpxwci7x
+di-emmbkaxklg	bs-xtttky72oh
+di-h3gjoejca1	bs-mkwfg60t6o
+di-k720dcuxxe	bs-c9m3animcq
+di-orygaajj2v	bs-ownnxjyr9y
+di-rbzbiezzk7	bs-20483amku9
+di-s2zvdak7k9	bs-08dyug60bv
+di-wbukuxg5eg	bs-4ez6za4vnj
 \.
 
 
@@ -1339,31 +1525,14 @@ di-zlhxt3hvlm	bs-k29u6tlui0
 --
 
 COPY cam.assay_subject_id (assay_assay_id, subject_id_subject_id) FROM stdin;
-di-018qhpluzl	pt-9gk8jq9c8a
-di-0n7dsy0tyc	pt-pkqb7v1zxd
-di-16frwrlysi	pt-g7k8bawahu
-di-1jo2sftayh	pt-tyk26seuny
-di-3dn314uc1d	pt-p8lz6kia0j
-di-45r2fzatnx	pt-rxqwqab2pf
-di-7hdgeh8rot	pt-vvn9rj70ad
-di-7qkin056xq	pt-e1qowyg6qe
-di-b3mk7stiyy	pt-r22hejnzwv
-di-czd318r37n	pt-j86rjc1yiy
-di-h0on72u78a	pt-2qhnztec9g
-di-h9yo7zy94v	pt-wjcidufzz8
-di-irzjjnw0ce	pt-f39hc6n8dq
-di-jghb877uoy	pt-0y0gjl36rz
-di-jlzmfkyal6	pt-6vj8yjqt9f
-di-ku2rnndv9w	pt-fhfb8mfhx3
-di-m1rh7xcrkk	pt-3heturwy6c
-di-mlikcevyh5	pt-x2oc43ni3s
-di-nnl2zbna2g	pt-z07ixekmp1
-di-ovs1r8dvcj	pt-yuolgzovn5
-di-st5xpa2b5u	pt-xoyf6cflcc
-di-xo5iwut0hd	pt-l98koluj11
-di-y4hf8r7mk6	pt-undm70vrd3
-di-ydpzk6dspm	pt-9mylk1ozmd
-di-zlhxt3hvlm	pt-r8x9pj0tys
+di-b7dqapbbit	pt-455yp3stzr
+di-emmbkaxklg	pt-ljkuzx3y8h
+di-h3gjoejca1	pt-p8lz6kia0j
+di-k720dcuxxe	pt-j86rjc1yiy
+di-orygaajj2v	pt-r22hejnzwv
+di-rbzbiezzk7	pt-z07ixekmp1
+di-s2zvdak7k9	pt-tyk26seuny
+di-wbukuxg5eg	pt-x2oc43ni3s
 \.
 
 
@@ -1460,7 +1629,7 @@ bsc-zma9347umx	https://example.org/cam-testdata/small/BiospecimenCollection/s01-
 COPY cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) FROM stdin;
 CAMO:0000003	\N	CAMO	0000003	Duo	This family study includes at a minimum one parent and one affected child.
 CAMO:0000004	\N	CAMO	0000004	Trio	This family study includes at a minimum two parents of one affected child.
-CAMO:0000007	\N	CAMO	0000007	Proband Only	This family study includes only one or more probands.
+CAMO:0000007	\N	CAMO	0000007	Proband Only	\N
 CAMO:0000010	\N	CAMO	0000010	Survey	Data obtained from a survey or questionnaire given to a participant or their representative.
 CAMO:0000011	\N	CAMO	0000011	Research Assessment	Data obtained by research staff for the study.
 CAMO:0000014	\N	CAMO	0000014	Electronic Health Record	Data obtained directly from an Electronic Health Record.
@@ -1469,6 +1638,7 @@ CAMO:0000017	\N	CAMO	0000017	Healthcare Asserted	Assertion documented by a healt
 CAMO:0000019	\N	CAMO	0000019	Participant Asserted	Assertion made by a study participant.
 CAMO:0000024	\N	CAMO	0000024	Participant	Study participant with consent, assent, or waiver of consent.
 CAMO:0000025	\N	CAMO	0000025	Non-Participant	An individual not directly participating in a study, eg, the subject of a reported family history.
+CAMO:0000030	\N	CAMO	0000030	Circular Consensus Sequencing (CCS)	Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb).
 CDCREC:1002-5	\N	CDCREC	1002-5	American Indian or Alaska Native	\N
 CDCREC:2028-9	\N	CDCREC	2028-9	Asian	\N
 CDCREC:2054-5	\N	CDCREC	2054-5	Black or African American	\N
@@ -1506,28 +1676,45 @@ MONDO:0002070	\N	MONDO	0002070	ventricular septal defect	\N
 MONDO:0008608	\N	MONDO	0008608	Down syndrome	\N
 MS:1000568	\N	MS	1000568	MD5	MD5 (Message-Digest algorithm 5) is a (now deprecated) cryptographic hash function with a 128-bit hash value used to check the integrity of files.
 MS:1000569	\N	MS	1000569	SHA-1	SHA-1 (Secure Hash Algorithm-1) is a cryptographic hash function designed by the National Security Agency (NSA). It is also used to verify file integrity. Since 2011 it has been deprecated by the NIST as a U. S. government standard.
+NCIT:C101294	\N	NCIT	C101294	Whole Genome Sequencing	A procedure that can determine the DNA sequence for nearly the entire genome of an individual.
+NCIT:C146817	\N	NCIT	C146817	Illumina Sequencing	Illumina Sequencing
+NCIT:C146819	\N	NCIT	C146819	SMRT Sequencing	SMRT Sequencing
+NCIT:C150428	\N	NCIT	C150428	First-strand Library Sequencing	Directional sequencing, where the first read (or the only read in case of single end reads) is from the complement strand.
+NCIT:C163988	\N	NCIT	C163988	Poly-A Enriched Genomic Library	A genomic library where the sample has been subjected to enrichment via binding to immobilized poly-T oligonucleotides, which will preferentially isolate polyadenylated (poly-A) RNAs.
+NCIT:C192768	\N	NCIT	C192768	RNA Sequence Analysis	The determination of the sequence of purines and pyrimidines in a sample containing ribonucleic acid (RNA).
 NCIT:C199314	\N	NCIT	C199314	Adulthood	A time period in the human lifespan when full physical and intellectual maturity have been attained, which generally follows adolescence.
 NCIT:C89345	\N	NCIT	C89345	Childhood	A time period that begins at the beginning of the human embryonic stage and continues until the end of adolescence.
 NCIT:C89889	\N	NCIT	C89889	Infancy	A human life stage that begins at birth and continues until twelve complete months of age.
 OBI:0000257	\N	OBI	0000257	DNA extraction	A DNA extraction is a nucleic acid extraction where the desired output material is DNA.
+OBI:0000626	\N	OBI	0000626	DNA sequencing assay	A sequencing assay which determines information on the sequence of a DNA molecule.
 OBI:0000819	\N	OBI	0000819	anticoagulant tube storage of blood specimen	Storage of a blood specimen in a tube with anticoagulant
 OBI:0000915	\N	OBI	0000915	freezing storage	A storage process in temperature that maintenance the frozen status of the stored entities.
 OBI:0001051	\N	OBI	0001051	DNA extract	The output of an extraction process in which DNA molecules are purified in order to exclude DNA from organellas.
+OBI:0002031	\N	OBI	0002031	genotyping by SNP array assay	A genotyping by array assay that uses SNP array technology.
 OBI:0002117	\N	OBI	0002117	whole genome sequencing assay	A DNA sequencing assay that intends to provide information about the sequence of an entire genome of an organism.
+OBI:0002129	\N	OBI	0002129	Illumina HiSeq X Ten	A DNA sequencer that consists of a set of 10 HiSeq X Sequencing Systems.
+OBI:0003090	\N	OBI	0003090	bulk RNA-seq assay	A transcription profiling by RNA sequencing assay in which the sample that is sequenced is derived from a collection of cells, such as a tissue sample or entire cell culture, and therefore provides results representative of the aggregate of sample cells.
 UBERON:0000178	\N	UBERON	0000178	blood	A fluid that is composed of blood plasma and erythrocytes.
 edam:data_0863	\N	edam	data_0863	Sequence alignment	Alignment of multiple molecular sequences.
+edam:data_3110	\N	edam	data_3110	Raw microarray data	Raw data (typically MIAME-compliant) for hybridisations from a microarray experiment.
+edam:data_3494	\N	edam	data_3494	DNA sequence	A DNA sequence.
 edam:data_3498	\N	edam	data_3498	Sequence variations	Data on gene sequence variations resulting large-scale genotyping and DNA sequencing projects.
+edam:format_2572	\N	edam	format_2572	BAM	BAM format, the binary, BGZF-formatted compressed version of SAM format for alignment of nucleotide sequences (e.g. sequencing reads) to (a) reference sequence(s). May contain base-call and alignment qualities and other data.
 edam:format_3016	\N	edam	format_3016	VCF	Variant Call Format (VCF) is tabular format for storing genomic sequence variations.
 edam:format_3462	\N	edam	format_3462	CRAM	Reference-based compression of alignment format.
 edam:format_3475	\N	edam	format_3475	TSV	Tabular data represented as tab-separated values in a text file.
+edam:format_3578	\N	edam	format_3578	IDAT	Proprietary file format for (raw) BeadArray data used by genomewide profiling platforms from Illumina Inc. This format is output directly from the scanner and stores summary intensities for each probe-type on an array.
 edam:topic_0199	\N	edam	topic_0199	Genetic variation	Stable, naturally occurring mutations in a nucleotide sequence including alleles, naturally occurring mutations such as single base nucleotide substitutions, deletions and insertions, RFLPs and other polymorphisms.
 edam:topic_0625	\N	edam	topic_0625	Genotype and phenotype	The study of genetic constitution of a living entity, such as an individual, and organism, a cell and so on, typically with respect to a particular observable phenotypic traits, or resources concerning such traits, which might be an aspect of biochemistry, physiology, morphology, anatomy, development and so on.
+edam:topic_2885	\N	edam	topic_2885	DNA polymorphism	DNA polymorphism.
+edam:topic_3168	\N	edam	topic_3168	Sequencing	The determination of complete (typically nucleotide) sequences, including those of genomes (full genome sequencing, de novo sequencing and resequencing), amplicons and transcriptomes.
 edam:topic_3170	\N	edam	topic_3170	RNA-Seq	A topic concerning high-throughput sequencing of cDNA to measure the RNA content (transcriptome) of a sample, for example, to investigate how different alleles of a gene are expressed, detect post-transcriptional mutations or identify gene fusions.
 edam:topic_3173	\N	edam	topic_3173	Epigenomics	The study of the epigenetic modifications of a whole cell, tissue, organism etc.
 edam:topic_3673	\N	edam	topic_3673	Whole genome sequencing	Laboratory technique to sequence the complete DNA sequence of an organism's genome at a single time.
 loinc:29463-7	\N	loinc	29463-7	Body Weight	\N
 loinc:39156-5	\N	loinc	39156-5	Body Mass Index	\N
 loinc:8302-2	\N	loinc	8302-2	Body Height	\N
+loinc:LA26806-2	\N	loinc	LA26806-2	GRCh38	\N
 mesh:D001520	\N	mesh	D001520	Behavior and Behavior Mechanisms	\N
 mesh:D003430	\N	mesh	D003430	Cross-Sectional Studies	Studies in which the presence or absence of disease or other health-related variables are determined in each member of the study population or in a representative sample at one particular time. This contrasts with LONGITUDINAL STUDIES which are followed over a period of time.
 mesh:D006330	\N	mesh	D006330	Congenital Heart Defects	\N
@@ -1591,37 +1778,58 @@ ls-ba4m1f3o7k	https://example.org/cam-testdata/small/Dataset/s01-release-1
 --
 
 COPY cam.dataset_file_id (dataset_dataset_id, file_id_file_id) FROM stdin;
+ls-1154czjcje	dr-1edr5zycs7
 ls-1154czjcje	dr-57nzhcprk0
 ls-1154czjcje	dr-6rz35r1dcn
 ls-1154czjcje	dr-7cmrrchrb2
 ls-1154czjcje	dr-9gn7m31rwj
+ls-1154czjcje	dr-a646k39w4v
 ls-1154czjcje	dr-am7lr2y8ef
+ls-1154czjcje	dr-bwpj4xsv97
 ls-1154czjcje	dr-czqmekc4k9
+ls-1154czjcje	dr-da1l8qnc4u
 ls-1154czjcje	dr-dv899gzt40
+ls-1154czjcje	dr-fb5r2gqpkq
 ls-1154czjcje	dr-gfqyfal0g4
+ls-1154czjcje	dr-i5ngklk1au
 ls-1154czjcje	dr-jttmffjdeu
 ls-1154czjcje	dr-ko8n1f4o85
 ls-1154czjcje	dr-kxejd1xust
 ls-1154czjcje	dr-l4caxcumdx
+ls-1154czjcje	dr-lb7czn3uvn
+ls-1154czjcje	dr-lfd2ffwz7e
 ls-1154czjcje	dr-lix3bceyj5
+ls-1154czjcje	dr-mkn4epe5c0
 ls-1154czjcje	dr-nt2q04ykzv
 ls-1154czjcje	dr-pl4h7luiyj
 ls-1154czjcje	dr-q8dppwlx74
 ls-1154czjcje	dr-rthti3h8qh
+ls-1154czjcje	dr-s6g0aglj4v
 ls-1154czjcje	dr-u9la8l8rae
 ls-1154czjcje	dr-vqp87va56v
 ls-1154czjcje	dr-wjooqqfn1g
 ls-1154czjcje	dr-wyy6htjq29
+ls-1154czjcje	dr-yayajfc9i6
+ls-1154czjcje	dr-yfikl8pkvb
+ls-1154czjcje	dr-z2ep1dtny2
 ls-1154czjcje	dr-zmk9npxmdg
 ls-ba4m1f3o7k	dr-3ay88rjpq7
+ls-ba4m1f3o7k	dr-4i1ocaghm9
+ls-ba4m1f3o7k	dr-4x0djz0v9g
 ls-ba4m1f3o7k	dr-5u4yj6t1qz
 ls-ba4m1f3o7k	dr-a5t68p77a3
 ls-ba4m1f3o7k	dr-ay99mw28h9
 ls-ba4m1f3o7k	dr-fdxdtru8l2
 ls-ba4m1f3o7k	dr-fpe7cm9118
+ls-ba4m1f3o7k	dr-h3cznz0cii
 ls-ba4m1f3o7k	dr-l2tutwpe1u
+ls-ba4m1f3o7k	dr-m3hvhbjfcp
+ls-ba4m1f3o7k	dr-p5qqgqi01e
 ls-ba4m1f3o7k	dr-pasezan1az
+ls-ba4m1f3o7k	dr-r0ne5bv7k4
+ls-ba4m1f3o7k	dr-rqz27f28ok
 ls-ba4m1f3o7k	dr-w6fcc1x2x3
+ls-ba4m1f3o7k	dr-yquublihfe
 \.
 
 
@@ -2418,38 +2626,59 @@ fm-z7ay4qx9oc	https://example.org/cam-testdata/small/FamilyRelationship/s02-f001
 -- Data for Name: file; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-COPY cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) FROM stdin;
-dr-3ay88rjpq7	s01-f0002-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	269148449	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
-dr-57nzhcprk0	s02-returning-s01-f0005-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1759646869	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-5u4yj6t1qz	s01-f0002-joint-vcf.vcf.gz	.vcf.gz	edam:topic_0199	edam:data_3498	edam:format_3016	241393766	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
-dr-6rz35r1dcn	s02-f0002-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	2030818155	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-7cmrrchrb2	s02-f0004-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1617726871	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-9gn7m31rwj	s02-f0002-joint-vcf.vcf.gz	.vcf.gz	edam:topic_0199	edam:data_3498	edam:format_3016	3867325	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-a5t68p77a3	s01-f0012-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	63999109	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
-dr-am7lr2y8ef	s02-f0012-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1630338093	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-ay99mw28h9	s01-f0003-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	2131530439	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
-dr-czqmekc4k9	s02-f0003-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1824847113	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-dv899gzt40	s02-f0008-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1818952457	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-fdxdtru8l2	s01-f0004-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1191594557	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
-dr-fpe7cm9118	s01-f0002-mother-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	29118500	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
-dr-gfqyfal0g4	s02-f0001-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1164088167	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-jttmffjdeu	s02-f0011-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1973164776	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-ko8n1f4o85	s02-f0009-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	293628947	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-kxejd1xust	s02-f0012-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1149591326	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-l2tutwpe1u	s01-f0006-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	722882313	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
-dr-l4caxcumdx	s02-f0002-mother-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1615136916	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-lix3bceyj5	s02-clinical.tsv	.tsv	edam:topic_0625	\N	edam:format_3475	1990331037	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-nt2q04ykzv	s02-f0005-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	617469313	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-pasezan1az	s01-clinical.tsv	.tsv	edam:topic_0625	\N	edam:format_3475	806508016	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
-dr-pl4h7luiyj	s02-f0012-joint-vcf.vcf.gz	.vcf.gz	edam:topic_0199	edam:data_3498	edam:format_3016	425507732	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-q8dppwlx74	s02-f0010-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1976321380	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-rthti3h8qh	s02-f0012-mother-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1203977945	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-u9la8l8rae	s02-f0004-joint-vcf.vcf.gz	.vcf.gz	edam:topic_0199	edam:data_3498	edam:format_3016	1355106419	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-vqp87va56v	s02-f0004-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	229597494	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-w6fcc1x2x3	s01-f0011-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	906440326	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
-dr-wjooqqfn1g	s02-f0006-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1204933874	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-wyy6htjq29	s02-f0003-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	935296599	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
-dr-zmk9npxmdg	s02-f0002-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	182732917	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+COPY cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) FROM stdin;
+dr-1edr5zycs7	co-yly4xno8c0	s02-returning-s01-f0005-proband-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	736607084	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-3ay88rjpq7	co-tam2ciyi45	s01-f0002-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	269148449	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-4i1ocaghm9	co-tam2ciyi45	s01-f0002-proband-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	1082029030	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-4x0djz0v9g	co-tam2ciyi45	s01-f0011-mother-snp-array.idat	.idat	edam:topic_2885	edam:data_3110	edam:format_3578	1832084879	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-57nzhcprk0	co-yly4xno8c0	s02-returning-s01-f0005-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1759646869	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-5u4yj6t1qz	co-tam2ciyi45	s01-f0002-joint-vcf.vcf.gz	.vcf.gz	edam:topic_0199	edam:data_3498	edam:format_3016	241393766	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-6rz35r1dcn	co-yly4xno8c0	s02-f0002-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	2030818155	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-7cmrrchrb2	co-yly4xno8c0	s02-f0004-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1617726871	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-9gn7m31rwj	co-yly4xno8c0	s02-f0002-joint-vcf.vcf.gz	.vcf.gz	edam:topic_0199	edam:data_3498	edam:format_3016	3867325	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-a5t68p77a3	co-tam2ciyi45	s01-f0012-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	63999109	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-a646k39w4v	co-yly4xno8c0	s02-f0004-father-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	1394903401	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-am7lr2y8ef	co-yly4xno8c0	s02-f0012-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1630338093	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-ay99mw28h9	co-tam2ciyi45	s01-f0003-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	2131530439	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-bwpj4xsv97	co-yly4xno8c0	s02-f0012-father-snp-array.idat	.idat	edam:topic_2885	edam:data_3110	edam:format_3578	2000687111	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-czqmekc4k9	co-yly4xno8c0	s02-f0003-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1824847113	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-da1l8qnc4u	co-yly4xno8c0	s02-f0001-proband-snp-array.idat	.idat	edam:topic_2885	edam:data_3110	edam:format_3578	1822986074	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-dv899gzt40	co-yly4xno8c0	s02-f0008-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1818952457	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-fb5r2gqpkq	co-yly4xno8c0	s02-f0003-proband-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	1466986413	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-fdxdtru8l2	co-tam2ciyi45	s01-f0004-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1191594557	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-fpe7cm9118	co-tam2ciyi45	s01-f0002-mother-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	29118500	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-gfqyfal0g4	co-yly4xno8c0	s02-f0001-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1164088167	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-h3cznz0cii	co-tam2ciyi45	s01-f0012-proband-snp-array.idat	.idat	edam:topic_2885	edam:data_3110	edam:format_3578	1318102054	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-i5ngklk1au	co-yly4xno8c0	s02-f0011-father-hifi-reads.hifi_reads.bam	.hifi_reads.bam	edam:topic_3168	edam:data_3494	edam:format_2572	1416525817	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-jttmffjdeu	co-yly4xno8c0	s02-f0011-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1973164776	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-ko8n1f4o85	co-yly4xno8c0	s02-f0009-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	293628947	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-kxejd1xust	co-yly4xno8c0	s02-f0012-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1149591326	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-l2tutwpe1u	co-tam2ciyi45	s01-f0006-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	722882313	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-l4caxcumdx	co-yly4xno8c0	s02-f0002-mother-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1615136916	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-lb7czn3uvn	co-yly4xno8c0	s02-f0003-mother-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	1296731329	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-lfd2ffwz7e	co-yly4xno8c0	s02-f0004-proband-snp-array.idat	.idat	edam:topic_2885	edam:data_3110	edam:format_3578	2031400197	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-lix3bceyj5	co-yly4xno8c0	s02-clinical.tsv	.tsv	edam:topic_0625	\N	edam:format_3475	1990331037	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-m3hvhbjfcp	co-tam2ciyi45	s01-f0004-proband-snp-array.idat	.idat	edam:topic_2885	edam:data_3110	edam:format_3578	615771525	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-mkn4epe5c0	co-yly4xno8c0	s02-f0008-proband-hifi-reads.hifi_reads.bam	.hifi_reads.bam	edam:topic_3168	edam:data_3494	edam:format_2572	1581814137	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-nt2q04ykzv	co-yly4xno8c0	s02-f0005-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	617469313	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-p5qqgqi01e	co-tam2ciyi45	s01-f0006-father-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	755115238	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-pasezan1az	co-tam2ciyi45	s01-clinical.tsv	.tsv	edam:topic_0625	\N	edam:format_3475	806508016	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-pl4h7luiyj	co-yly4xno8c0	s02-f0012-joint-vcf.vcf.gz	.vcf.gz	edam:topic_0199	edam:data_3498	edam:format_3016	425507732	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-q8dppwlx74	co-yly4xno8c0	s02-f0010-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1976321380	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-r0ne5bv7k4	co-tam2ciyi45	s01-f0011-mother-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	469739612	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-rqz27f28ok	co-tam2ciyi45	s01-f0012-proband-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	2084914281	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-rthti3h8qh	co-yly4xno8c0	s02-f0012-mother-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1203977945	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-s6g0aglj4v	co-yly4xno8c0	s02-returning-s01-f0011-proband-snp-array.idat	.idat	edam:topic_2885	edam:data_3110	edam:format_3578	1955360799	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-u9la8l8rae	co-yly4xno8c0	s02-f0004-joint-vcf.vcf.gz	.vcf.gz	edam:topic_0199	edam:data_3498	edam:format_3016	1355106419	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-vqp87va56v	co-yly4xno8c0	s02-f0004-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	229597494	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-w6fcc1x2x3	co-tam2ciyi45	s01-f0011-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	906440326	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-wjooqqfn1g	co-yly4xno8c0	s02-f0006-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	1204933874	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-wyy6htjq29	co-yly4xno8c0	s02-f0003-father-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	935296599	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-yayajfc9i6	co-yly4xno8c0	s02-f0002-proband-hifi-reads.hifi_reads.bam	.hifi_reads.bam	edam:topic_3168	edam:data_3494	edam:format_2572	433753254	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-yfikl8pkvb	co-yly4xno8c0	s02-f0011-proband-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	2024808694	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-yquublihfe	co-tam2ciyi45	s01-f0002-proband-snp-array.idat	.idat	edam:topic_2885	edam:data_3110	edam:format_3578	80090011	\N	\N	\N	\N	\N	co-tam2ciyi45	sd-3s8wpdnf71
+dr-z2ep1dtny2	co-yly4xno8c0	s02-f0010-proband-rnaseq-bam.bam	.bam	edam:topic_3170	edam:data_0863	edam:format_2572	1665609441	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
+dr-zmk9npxmdg	co-yly4xno8c0	s02-f0002-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	edam:format_3462	182732917	\N	\N	\N	\N	\N	co-yly4xno8c0	sd-2lx98atcp0
 \.
 
 
@@ -2458,36 +2687,57 @@ dr-zmk9npxmdg	s02-f0002-proband-cram.cram	.cram	edam:topic_3673	edam:data_0863	e
 --
 
 COPY cam.file_external_id (file_file_id, external_id) FROM stdin;
+dr-1edr5zycs7	https://example.org/cam-testdata/small/File/s02-returning-s01-f0005-proband-rnaseq-bam
 dr-3ay88rjpq7	https://example.org/cam-testdata/small/File/s01-f0002-proband-cram
+dr-4i1ocaghm9	https://example.org/cam-testdata/small/File/s01-f0002-proband-rnaseq-bam
+dr-4x0djz0v9g	https://example.org/cam-testdata/small/File/s01-f0011-mother-snp-array
 dr-57nzhcprk0	https://example.org/cam-testdata/small/File/s02-returning-s01-f0005-proband-cram
 dr-5u4yj6t1qz	https://example.org/cam-testdata/small/File/s01-f0002-joint-vcf
 dr-6rz35r1dcn	https://example.org/cam-testdata/small/File/s02-f0002-father-cram
 dr-7cmrrchrb2	https://example.org/cam-testdata/small/File/s02-f0004-father-cram
 dr-9gn7m31rwj	https://example.org/cam-testdata/small/File/s02-f0002-joint-vcf
 dr-a5t68p77a3	https://example.org/cam-testdata/small/File/s01-f0012-proband-cram
+dr-a646k39w4v	https://example.org/cam-testdata/small/File/s02-f0004-father-rnaseq-bam
 dr-am7lr2y8ef	https://example.org/cam-testdata/small/File/s02-f0012-father-cram
 dr-ay99mw28h9	https://example.org/cam-testdata/small/File/s01-f0003-proband-cram
+dr-bwpj4xsv97	https://example.org/cam-testdata/small/File/s02-f0012-father-snp-array
 dr-czqmekc4k9	https://example.org/cam-testdata/small/File/s02-f0003-proband-cram
+dr-da1l8qnc4u	https://example.org/cam-testdata/small/File/s02-f0001-proband-snp-array
 dr-dv899gzt40	https://example.org/cam-testdata/small/File/s02-f0008-proband-cram
+dr-fb5r2gqpkq	https://example.org/cam-testdata/small/File/s02-f0003-proband-rnaseq-bam
 dr-fdxdtru8l2	https://example.org/cam-testdata/small/File/s01-f0004-proband-cram
 dr-fpe7cm9118	https://example.org/cam-testdata/small/File/s01-f0002-mother-cram
 dr-gfqyfal0g4	https://example.org/cam-testdata/small/File/s02-f0001-proband-cram
+dr-h3cznz0cii	https://example.org/cam-testdata/small/File/s01-f0012-proband-snp-array
+dr-i5ngklk1au	https://example.org/cam-testdata/small/File/s02-f0011-father-hifi-reads
 dr-jttmffjdeu	https://example.org/cam-testdata/small/File/s02-f0011-father-cram
 dr-ko8n1f4o85	https://example.org/cam-testdata/small/File/s02-f0009-father-cram
 dr-kxejd1xust	https://example.org/cam-testdata/small/File/s02-f0012-proband-cram
 dr-l2tutwpe1u	https://example.org/cam-testdata/small/File/s01-f0006-father-cram
 dr-l4caxcumdx	https://example.org/cam-testdata/small/File/s02-f0002-mother-cram
+dr-lb7czn3uvn	https://example.org/cam-testdata/small/File/s02-f0003-mother-rnaseq-bam
+dr-lfd2ffwz7e	https://example.org/cam-testdata/small/File/s02-f0004-proband-snp-array
 dr-lix3bceyj5	https://example.org/cam-testdata/small/File/s02-clinical
+dr-m3hvhbjfcp	https://example.org/cam-testdata/small/File/s01-f0004-proband-snp-array
+dr-mkn4epe5c0	https://example.org/cam-testdata/small/File/s02-f0008-proband-hifi-reads
 dr-nt2q04ykzv	https://example.org/cam-testdata/small/File/s02-f0005-proband-cram
+dr-p5qqgqi01e	https://example.org/cam-testdata/small/File/s01-f0006-father-rnaseq-bam
 dr-pasezan1az	https://example.org/cam-testdata/small/File/s01-clinical
 dr-pl4h7luiyj	https://example.org/cam-testdata/small/File/s02-f0012-joint-vcf
 dr-q8dppwlx74	https://example.org/cam-testdata/small/File/s02-f0010-proband-cram
+dr-r0ne5bv7k4	https://example.org/cam-testdata/small/File/s01-f0011-mother-rnaseq-bam
+dr-rqz27f28ok	https://example.org/cam-testdata/small/File/s01-f0012-proband-rnaseq-bam
 dr-rthti3h8qh	https://example.org/cam-testdata/small/File/s02-f0012-mother-cram
+dr-s6g0aglj4v	https://example.org/cam-testdata/small/File/s02-returning-s01-f0011-proband-snp-array
 dr-u9la8l8rae	https://example.org/cam-testdata/small/File/s02-f0004-joint-vcf
 dr-vqp87va56v	https://example.org/cam-testdata/small/File/s02-f0004-proband-cram
 dr-w6fcc1x2x3	https://example.org/cam-testdata/small/File/s01-f0011-proband-cram
 dr-wjooqqfn1g	https://example.org/cam-testdata/small/File/s02-f0006-proband-cram
 dr-wyy6htjq29	https://example.org/cam-testdata/small/File/s02-f0003-father-cram
+dr-yayajfc9i6	https://example.org/cam-testdata/small/File/s02-f0002-proband-hifi-reads
+dr-yfikl8pkvb	https://example.org/cam-testdata/small/File/s02-f0011-proband-rnaseq-bam
+dr-yquublihfe	https://example.org/cam-testdata/small/File/s01-f0002-proband-snp-array
+dr-z2ep1dtny2	https://example.org/cam-testdata/small/File/s02-f0010-proband-rnaseq-bam
 dr-zmk9npxmdg	https://example.org/cam-testdata/small/File/s02-f0002-proband-cram
 \.
 
@@ -2497,33 +2747,50 @@ dr-zmk9npxmdg	https://example.org/cam-testdata/small/File/s02-f0002-proband-cram
 --
 
 COPY cam.file_hash (file_file_id, hash_id) FROM stdin;
+dr-1edr5zycs7	718043767
 dr-3ay88rjpq7	1646318231
 dr-3ay88rjpq7	454235717
+dr-4i1ocaghm9	597792039
+dr-4x0djz0v9g	140940035
 dr-57nzhcprk0	1265009556
 dr-5u4yj6t1qz	1811443486
 dr-6rz35r1dcn	998471853
 dr-7cmrrchrb2	610082337
 dr-9gn7m31rwj	918934343
 dr-a5t68p77a3	897388706
+dr-a646k39w4v	1103332127
 dr-am7lr2y8ef	2648435
 dr-ay99mw28h9	5831559
+dr-bwpj4xsv97	888202545
 dr-czqmekc4k9	818513915
+dr-da1l8qnc4u	1199321690
 dr-dv899gzt40	100398029
+dr-fb5r2gqpkq	1343341539
 dr-fdxdtru8l2	698577365
 dr-fpe7cm9118	38094842
 dr-gfqyfal0g4	1713912543
+dr-h3cznz0cii	2074631325
+dr-i5ngklk1au	1789807970
 dr-jttmffjdeu	1857147887
 dr-ko8n1f4o85	253728629
 dr-kxejd1xust	501180582
 dr-l2tutwpe1u	407092195
 dr-l4caxcumdx	1134906529
 dr-l4caxcumdx	1310446253
+dr-lb7czn3uvn	1678423249
+dr-lfd2ffwz7e	281343037
 dr-lix3bceyj5	564956558
+dr-m3hvhbjfcp	540734665
+dr-mkn4epe5c0	1709197861
 dr-nt2q04ykzv	1456863985
+dr-p5qqgqi01e	46272352
 dr-pasezan1az	1871384782
 dr-pl4h7luiyj	884686414
 dr-q8dppwlx74	1448894435
+dr-r0ne5bv7k4	865944501
+dr-rqz27f28ok	528903536
 dr-rthti3h8qh	241957505
+dr-s6g0aglj4v	2097829642
 dr-u9la8l8rae	1544623169
 dr-vqp87va56v	549134048
 dr-vqp87va56v	953888607
@@ -2532,6 +2799,10 @@ dr-w6fcc1x2x3	499796144
 dr-wjooqqfn1g	226023833
 dr-wjooqqfn1g	526448442
 dr-wyy6htjq29	1590602476
+dr-yayajfc9i6	621880040
+dr-yfikl8pkvb	793094578
+dr-yquublihfe	1736106584
+dr-z2ep1dtny2	1643754301
 dr-zmk9npxmdg	73171820
 \.
 
@@ -2541,7 +2812,10 @@ dr-zmk9npxmdg	73171820
 --
 
 COPY cam.file_sample_id (file_file_id, sample_id_sample_id) FROM stdin;
+dr-1edr5zycs7	bs-y8mi9al2z2
 dr-3ay88rjpq7	bs-mkwfg60t6o
+dr-4i1ocaghm9	bs-8w1pmyml8t
+dr-4x0djz0v9g	bs-21qpxwci7x
 dr-57nzhcprk0	bs-2lujybqhao
 dr-5u4yj6t1qz	bs-fpd4arpkia
 dr-5u4yj6t1qz	bs-mkwfg60t6o
@@ -2551,30 +2825,48 @@ dr-9gn7m31rwj	bs-aq1hmsfl13
 dr-9gn7m31rwj	bs-xl9a6llxio
 dr-9gn7m31rwj	bs-zznq3y70wq
 dr-a5t68p77a3	bs-20483amku9
+dr-a646k39w4v	bs-lvyp2a2swe
 dr-am7lr2y8ef	bs-c9m3animcq
 dr-ay99mw28h9	bs-bm46zush6y
+dr-bwpj4xsv97	bs-c9m3animcq
 dr-czqmekc4k9	bs-7i4ai02qm7
+dr-da1l8qnc4u	bs-ownnxjyr9y
 dr-dv899gzt40	bs-pu48nhp9on
+dr-fb5r2gqpkq	bs-8yrxmmgyc3
 dr-fdxdtru8l2	bs-4ez6za4vnj
 dr-fpe7cm9118	bs-fpd4arpkia
 dr-gfqyfal0g4	bs-ownnxjyr9y
+dr-h3cznz0cii	bs-20483amku9
+dr-i5ngklk1au	bs-x12ulavrim
 dr-jttmffjdeu	bs-x12ulavrim
 dr-ko8n1f4o85	bs-k29u6tlui0
 dr-kxejd1xust	bs-qfaoo63s3j
 dr-l2tutwpe1u	bs-po7nbit95v
 dr-l4caxcumdx	bs-aq1hmsfl13
+dr-lb7czn3uvn	bs-z08ja02mb2
+dr-lfd2ffwz7e	bs-08dyug60bv
+dr-m3hvhbjfcp	bs-4ez6za4vnj
+dr-mkn4epe5c0	bs-pu48nhp9on
 dr-nt2q04ykzv	bs-5rgzjle102
+dr-p5qqgqi01e	bs-mmwh4u6xgb
 dr-pl4h7luiyj	bs-c9m3animcq
 dr-pl4h7luiyj	bs-debyobor67
 dr-pl4h7luiyj	bs-qfaoo63s3j
 dr-q8dppwlx74	bs-qm0dlp7ik5
+dr-r0ne5bv7k4	bs-xfa4h8iruu
+dr-rqz27f28ok	bs-q5a6b9u1zn
 dr-rthti3h8qh	bs-debyobor67
+dr-s6g0aglj4v	bs-xtttky72oh
 dr-u9la8l8rae	bs-08dyug60bv
 dr-u9la8l8rae	bs-4738chr6tm
 dr-vqp87va56v	bs-08dyug60bv
 dr-w6fcc1x2x3	bs-i68v99tbwy
 dr-wjooqqfn1g	bs-o1smndjojs
 dr-wyy6htjq29	bs-8oa86ma9ot
+dr-yayajfc9i6	bs-xl9a6llxio
+dr-yfikl8pkvb	bs-wjfv7ftvkq
+dr-yquublihfe	bs-mkwfg60t6o
+dr-z2ep1dtny2	bs-fgxpylqpw2
 dr-zmk9npxmdg	bs-xl9a6llxio
 \.
 
@@ -2584,7 +2876,10 @@ dr-zmk9npxmdg	bs-xl9a6llxio
 --
 
 COPY cam.file_subject_id (file_file_id, subject_id_subject_id) FROM stdin;
+dr-1edr5zycs7	pt-g7k8bawahu
 dr-3ay88rjpq7	pt-p8lz6kia0j
+dr-4i1ocaghm9	pt-p8lz6kia0j
+dr-4x0djz0v9g	pt-455yp3stzr
 dr-57nzhcprk0	pt-g7k8bawahu
 dr-5u4yj6t1qz	pt-p8lz6kia0j
 dr-5u4yj6t1qz	pt-rxqwqab2pf
@@ -2594,18 +2889,26 @@ dr-9gn7m31rwj	pt-0y0gjl36rz
 dr-9gn7m31rwj	pt-l98koluj11
 dr-9gn7m31rwj	pt-undm70vrd3
 dr-a5t68p77a3	pt-z07ixekmp1
+dr-a646k39w4v	pt-yuolgzovn5
 dr-am7lr2y8ef	pt-j86rjc1yiy
 dr-ay99mw28h9	pt-xoyf6cflcc
+dr-bwpj4xsv97	pt-j86rjc1yiy
 dr-czqmekc4k9	pt-9mylk1ozmd
+dr-da1l8qnc4u	pt-r22hejnzwv
 dr-dv899gzt40	pt-fhfb8mfhx3
+dr-fb5r2gqpkq	pt-9mylk1ozmd
 dr-fdxdtru8l2	pt-x2oc43ni3s
 dr-fpe7cm9118	pt-rxqwqab2pf
 dr-gfqyfal0g4	pt-r22hejnzwv
+dr-h3cznz0cii	pt-z07ixekmp1
+dr-i5ngklk1au	pt-3heturwy6c
 dr-jttmffjdeu	pt-3heturwy6c
 dr-ko8n1f4o85	pt-r8x9pj0tys
 dr-kxejd1xust	pt-f39hc6n8dq
 dr-l2tutwpe1u	pt-9gk8jq9c8a
 dr-l4caxcumdx	pt-0y0gjl36rz
+dr-lb7czn3uvn	pt-2tcvf9d0mr
+dr-lfd2ffwz7e	pt-tyk26seuny
 dr-lix3bceyj5	pt-0mz8ptoiqy
 dr-lix3bceyj5	pt-0y0gjl36rz
 dr-lix3bceyj5	pt-0yxamgf21w
@@ -2636,7 +2939,10 @@ dr-lix3bceyj5	pt-undm70vrd3
 dr-lix3bceyj5	pt-vvn9rj70ad
 dr-lix3bceyj5	pt-wjcidufzz8
 dr-lix3bceyj5	pt-yuolgzovn5
+dr-m3hvhbjfcp	pt-x2oc43ni3s
+dr-mkn4epe5c0	pt-fhfb8mfhx3
 dr-nt2q04ykzv	pt-vvn9rj70ad
+dr-p5qqgqi01e	pt-9gk8jq9c8a
 dr-pasezan1az	pt-223dzfx7g4
 dr-pasezan1az	pt-3746e85sta
 dr-pasezan1az	pt-455yp3stzr
@@ -2663,14 +2969,186 @@ dr-pl4h7luiyj	pt-f39hc6n8dq
 dr-pl4h7luiyj	pt-j86rjc1yiy
 dr-pl4h7luiyj	pt-wjcidufzz8
 dr-q8dppwlx74	pt-2qhnztec9g
+dr-r0ne5bv7k4	pt-455yp3stzr
+dr-rqz27f28ok	pt-z07ixekmp1
 dr-rthti3h8qh	pt-wjcidufzz8
+dr-s6g0aglj4v	pt-ljkuzx3y8h
 dr-u9la8l8rae	pt-tyk26seuny
 dr-u9la8l8rae	pt-yuolgzovn5
 dr-vqp87va56v	pt-tyk26seuny
 dr-w6fcc1x2x3	pt-e1qowyg6qe
 dr-wjooqqfn1g	pt-pkqb7v1zxd
 dr-wyy6htjq29	pt-6vj8yjqt9f
+dr-yayajfc9i6	pt-l98koluj11
+dr-yfikl8pkvb	pt-54i7xpb3so
+dr-yquublihfe	pt-p8lz6kia0j
+dr-z2ep1dtny2	pt-2qhnztec9g
 dr-zmk9npxmdg	pt-l98koluj11
+\.
+
+
+--
+-- Data for Name: genomicsassay; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) FROM stdin;
+1004	422.8	43.08	150	\N	LIB-S02-F0004-FATHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	622497018	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H4S0BDSXY	2	\N	di-0dku7utnnn	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1016	399.3	36.5	150	\N	LIB-S02-F0012-MOTHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	770307701	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H254RDSXY	3	\N	di-1spnpbvtso	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1176	421.8	36.82	150	\N	LIB-S02-F0012-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	616266139	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H5AMFDSXY	1	\N	di-25ehssr86c	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1084	400.7	39.08	150	\N	LIB-S01-F0002-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	488546567	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H6JHADSXY	1	\N	di-34ao57nmnq	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
+960	403	39.48	150	\N	LIB-S01-F0006-FATHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	529919243	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HUN2QDSXY	3	\N	di-48730kokyp	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
+1137	380.2	32.67	150	\N	LIB-S02-F0003-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	740044746	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HYC97DSXY	3	\N	di-7mkg18ca72	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1153	430.6	34.47	150	\N	LIB-S01-F0011-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	783900986	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HZMXEDSXY	2	\N	di-bjm3lstvjk	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
+1176	430.4	31.64	150	\N	LIB-S02-F0010-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	413216511	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HUNP5DSXY	3	\N	di-br21k7zuna	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1146	384.6	37.05	150	\N	LIB-S02-F0001-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	830680872	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HN7WSDSXY	2	\N	di-bruv702mlq	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+963	427.7	43.85	150	\N	LIB-S02-F0008-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	854968816	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HCTC2DSXY	3	\N	di-cgj44o5utp	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1109	402.9	38.85	150	\N	LIB-S02-F0012-FATHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	515054260	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H2FE7DSXY	1	\N	di-chjks71yts	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+989	392.9	30.33	150	\N	LIB-S01-F0004-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	740363473	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HT1EQDSXY	2	\N	di-firw2yrr6p	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
+1186	456.6	41.56	150	\N	LIB-S02-F0011-FATHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	803179943	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HU0MWDSXY	1	\N	di-fto7s7q4tl	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+954	430.6	36.04	150	\N	LIB-S02-F0006-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	735808473	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H82XRDSXY	2	\N	di-g12ozs6dqx	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1003	441	34.97	150	\N	LIB-S02-F0003-FATHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	790731596	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HG327DSXY	1	\N	di-g8y9nnmgql	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1052	441.7	35.11	150	\N	LIB-S02-F0009-FATHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	701341489	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HN2K4DSXY	2	\N	di-iu2ppejj5j	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1113	388.7	32.53	150	\N	LIB-S02-RETURNING-S01-F0005-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	722296859	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HC2M0DSXY	1	\N	di-l8nqjq5rtc	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+937	452.9	37.67	150	\N	LIB-S02-F0002-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	412134604	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H9P4FDSXY	1	\N	di-luqa2rjvrf	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+911	434.7	33.19	150	\N	LIB-S01-F0002-MOTHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	714338469	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HZVSCDSXY	2	\N	di-n90gaezge3	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
+1014	424.1	30.26	150	\N	LIB-S02-F0005-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	580555849	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HJ803DSXY	3	\N	di-ntkzgdlb44	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1008	448.8	31.43	150	\N	LIB-S02-F0002-FATHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	721433111	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HH89WDSXY	3	\N	di-qxj69yihiy	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1059	384.3	44.38	150	\N	LIB-S02-F0004-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	620230217	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H8TJ6DSXY	3	\N	di-rijsqtfmyl	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+1126	384.4	39.86	150	\N	LIB-S01-F0012-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	762036516	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H4NQDDSXY	3	\N	di-rojmiyaaas	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
+1042	410.8	38.44	150	\N	LIB-S01-F0003-PROBAND-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	419390634	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	HVG4DDSXY	4	\N	di-sq6fmdk6yr	OBI:0002117	\N	ad-9xi4otnkl6	co-tam2ciyi45	sd-3s8wpdnf71
+921	427.5	38.44	150	\N	LIB-S02-F0002-MOTHER-WGS	NCIT:C101294	t	NCIT:C146817	OBI:0002129	629336193	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	H7RD6DSXY	2	\N	di-xktzywg9an	OBI:0002117	\N	ad-4b1di32cvz	co-yly4xno8c0	sd-2lx98atcp0
+\.
+
+
+--
+-- Data for Name: genomicsassay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) FROM stdin;
+di-0dku7utnnn	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0004-father-wgs
+di-1spnpbvtso	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0012-mother-wgs
+di-25ehssr86c	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0012-proband-wgs
+di-34ao57nmnq	https://example.org/cam-testdata/small/GenomicsAssay/s01-f0002-proband-wgs
+di-48730kokyp	https://example.org/cam-testdata/small/GenomicsAssay/s01-f0006-father-wgs
+di-7mkg18ca72	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0003-proband-wgs
+di-bjm3lstvjk	https://example.org/cam-testdata/small/GenomicsAssay/s01-f0011-proband-wgs
+di-br21k7zuna	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0010-proband-wgs
+di-bruv702mlq	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0001-proband-wgs
+di-cgj44o5utp	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0008-proband-wgs
+di-chjks71yts	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0012-father-wgs
+di-firw2yrr6p	https://example.org/cam-testdata/small/GenomicsAssay/s01-f0004-proband-wgs
+di-fto7s7q4tl	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0011-father-wgs
+di-g12ozs6dqx	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0006-proband-wgs
+di-g8y9nnmgql	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0003-father-wgs
+di-iu2ppejj5j	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0009-father-wgs
+di-l8nqjq5rtc	https://example.org/cam-testdata/small/GenomicsAssay/s02-returning-s01-f0005-proband-wgs
+di-luqa2rjvrf	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0002-proband-wgs
+di-n90gaezge3	https://example.org/cam-testdata/small/GenomicsAssay/s01-f0002-mother-wgs
+di-ntkzgdlb44	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0005-proband-wgs
+di-qxj69yihiy	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0002-father-wgs
+di-rijsqtfmyl	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0004-proband-wgs
+di-rojmiyaaas	https://example.org/cam-testdata/small/GenomicsAssay/s01-f0012-proband-wgs
+di-sq6fmdk6yr	https://example.org/cam-testdata/small/GenomicsAssay/s01-f0003-proband-wgs
+di-xktzywg9an	https://example.org/cam-testdata/small/GenomicsAssay/s02-f0002-mother-wgs
+\.
+
+
+--
+-- Data for Name: genomicsassay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) FROM stdin;
+di-0dku7utnnn	dr-7cmrrchrb2
+di-1spnpbvtso	dr-rthti3h8qh
+di-25ehssr86c	dr-kxejd1xust
+di-34ao57nmnq	dr-3ay88rjpq7
+di-48730kokyp	dr-l2tutwpe1u
+di-7mkg18ca72	dr-czqmekc4k9
+di-bjm3lstvjk	dr-w6fcc1x2x3
+di-br21k7zuna	dr-q8dppwlx74
+di-bruv702mlq	dr-gfqyfal0g4
+di-cgj44o5utp	dr-dv899gzt40
+di-chjks71yts	dr-am7lr2y8ef
+di-firw2yrr6p	dr-fdxdtru8l2
+di-fto7s7q4tl	dr-jttmffjdeu
+di-g12ozs6dqx	dr-wjooqqfn1g
+di-g8y9nnmgql	dr-wyy6htjq29
+di-iu2ppejj5j	dr-ko8n1f4o85
+di-l8nqjq5rtc	dr-57nzhcprk0
+di-luqa2rjvrf	dr-zmk9npxmdg
+di-n90gaezge3	dr-fpe7cm9118
+di-ntkzgdlb44	dr-nt2q04ykzv
+di-qxj69yihiy	dr-6rz35r1dcn
+di-rijsqtfmyl	dr-vqp87va56v
+di-rojmiyaaas	dr-a5t68p77a3
+di-sq6fmdk6yr	dr-ay99mw28h9
+di-xktzywg9an	dr-l4caxcumdx
+\.
+
+
+--
+-- Data for Name: genomicsassay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) FROM stdin;
+di-0dku7utnnn	bs-4738chr6tm
+di-1spnpbvtso	bs-debyobor67
+di-25ehssr86c	bs-qfaoo63s3j
+di-34ao57nmnq	bs-mkwfg60t6o
+di-48730kokyp	bs-po7nbit95v
+di-7mkg18ca72	bs-7i4ai02qm7
+di-bjm3lstvjk	bs-i68v99tbwy
+di-br21k7zuna	bs-qm0dlp7ik5
+di-bruv702mlq	bs-ownnxjyr9y
+di-cgj44o5utp	bs-pu48nhp9on
+di-chjks71yts	bs-c9m3animcq
+di-firw2yrr6p	bs-4ez6za4vnj
+di-fto7s7q4tl	bs-x12ulavrim
+di-g12ozs6dqx	bs-o1smndjojs
+di-g8y9nnmgql	bs-8oa86ma9ot
+di-iu2ppejj5j	bs-k29u6tlui0
+di-l8nqjq5rtc	bs-2lujybqhao
+di-luqa2rjvrf	bs-xl9a6llxio
+di-n90gaezge3	bs-fpd4arpkia
+di-ntkzgdlb44	bs-5rgzjle102
+di-qxj69yihiy	bs-zznq3y70wq
+di-rijsqtfmyl	bs-08dyug60bv
+di-rojmiyaaas	bs-20483amku9
+di-sq6fmdk6yr	bs-bm46zush6y
+di-xktzywg9an	bs-aq1hmsfl13
+\.
+
+
+--
+-- Data for Name: genomicsassay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) FROM stdin;
+di-0dku7utnnn	pt-yuolgzovn5
+di-1spnpbvtso	pt-wjcidufzz8
+di-25ehssr86c	pt-f39hc6n8dq
+di-34ao57nmnq	pt-p8lz6kia0j
+di-48730kokyp	pt-9gk8jq9c8a
+di-7mkg18ca72	pt-9mylk1ozmd
+di-bjm3lstvjk	pt-e1qowyg6qe
+di-br21k7zuna	pt-2qhnztec9g
+di-bruv702mlq	pt-r22hejnzwv
+di-cgj44o5utp	pt-fhfb8mfhx3
+di-chjks71yts	pt-j86rjc1yiy
+di-firw2yrr6p	pt-x2oc43ni3s
+di-fto7s7q4tl	pt-3heturwy6c
+di-g12ozs6dqx	pt-pkqb7v1zxd
+di-g8y9nnmgql	pt-6vj8yjqt9f
+di-iu2ppejj5j	pt-r8x9pj0tys
+di-l8nqjq5rtc	pt-g7k8bawahu
+di-luqa2rjvrf	pt-l98koluj11
+di-n90gaezge3	pt-rxqwqab2pf
+di-ntkzgdlb44	pt-vvn9rj70ad
+di-qxj69yihiy	pt-undm70vrd3
+di-rijsqtfmyl	pt-tyk26seuny
+di-rojmiyaaas	pt-z07ixekmp1
+di-sq6fmdk6yr	pt-xoyf6cflcc
+di-xktzywg9an	pt-0y0gjl36rz
 \.
 
 
@@ -2680,37 +3158,58 @@ dr-zmk9npxmdg	pt-l98koluj11
 
 COPY cam.hashdigest (id, hash_type, hash_value) FROM stdin;
 100398029	MS:1000568	d42b5d50485308a6d4d2f69a4fa9c9d1
+1103332127	MS:1000568	96ee45dc1ed1efc6ba356027a7c27648
 1134906529	MS:1000569	3cd66e5ca74760db7562f171b73f1aa18d9c467b
+1199321690	MS:1000568	63f6cae73366b128c03c08a40f214af1
 1265009556	MS:1000568	1c518bc65e8081f3009680496ba6980d
 1310446253	MS:1000568	eb27359b7290f1d3b506add5b6fb0e4b
+1343341539	MS:1000568	394e98cdac1c2216d5586f8d49a1012b
+140940035	MS:1000568	ebb618957ac29cb0d8ac8c187707a9f0
 1448894435	MS:1000568	9e77f8a008469cef6a034fd28f26d876
 1456863985	MS:1000568	7b08955ef57d8785cef93f07655b8169
 1544623169	MS:1000568	4514d0cf128413b063af03e5a67d4770
 1590602476	MS:1000568	bcda5e72812931775167eb952b4c7eb2
+1643754301	MS:1000568	5fc551e285e3336094ce909a95f68e79
 1646318231	MS:1000568	a3be416d6d8295ee629c9dd6b953187a
 166049792	MS:1000568	b01cc90cb0cbb54e4790afc1c991d1f9
+1678423249	MS:1000568	74f602c7382b0c81ea371542a677887c
+1709197861	MS:1000568	f13c316adf65c0c3079f6c2d8e0fccd6
 1713912543	MS:1000568	6e98191a5267d584a7bad3f721d9addd
+1736106584	MS:1000568	5389ff4ce69df7c40ef1a7c1ae0517ad
+1789807970	MS:1000568	e15e35712606c4ebb5e24686a986bd75
 1811443486	MS:1000568	a2786eb5d29000526eb1eb812cdd4902
 1857147887	MS:1000568	100939f550ae01d446fa1e72c9f7180a
 1871384782	MS:1000568	5798f78bc6479fb66a752b2b2b7ac168
+2074631325	MS:1000568	9772ca77a0b1c30ea74320756a6bbc81
+2097829642	MS:1000568	a06c69bf25fba5e72011ac66c7c963bb
 226023833	MS:1000569	9f49014628a8929cdcf316210f6ae4c42474bb19
 241957505	MS:1000568	a722f8e36358eb7d86996a0c23fc2dd9
 253728629	MS:1000568	1d545d25448131f82340cbaede782e2f
 2648435	MS:1000568	20c9ff43dbd127b052a799c8ef1881a9
+281343037	MS:1000568	5cf5bed774b80ffd3db913037a3ed074
 38094842	MS:1000568	2b3bbd21879470f178a7d845a72865f7
 407092195	MS:1000568	2e7dfb13e7db1bdc76df2552b3157210
 454235717	MS:1000569	3448fa9a9acaeada864c58d81c12f14852fcd745
+46272352	MS:1000568	f8a01b172a2b25a76fb78dc0bf18561c
 499796144	MS:1000569	6257261af4d88fdbb700859ece9f1f392e80ff0d
 501180582	MS:1000568	36fafacecec39f6d2c5e114cd59ae222
 526448442	MS:1000568	36ecfc28cd9e7981ff39f89d00d73207
+528903536	MS:1000568	55c2c9ee0b78a3f74b6f4a5812d648ca
+540734665	MS:1000568	4bf872b9afbce5fa3e130917c004c5e9
 549134048	MS:1000568	bb7bd159c39dd4ebf13bc97737d3caa5
 564956558	MS:1000568	c23a48d39c4db1c019e5196a6c331dfd
 5831559	MS:1000568	96e8c8b67baaf49d8443961249ec281a
+597792039	MS:1000568	80116635b858f0a03a31cb84ad9ce315
 610082337	MS:1000568	e252c03596782a8d1663a7ba6f23de69
+621880040	MS:1000568	cb36850f678d7bbcede363b470c78900
 698577365	MS:1000568	d9d56493bd5ef4e1110d25753e1d46d1
+718043767	MS:1000568	b552b016509bf70a999e9d0c31bcceec
 73171820	MS:1000568	25cb5fba61e42686d51b11c0e0392841
+793094578	MS:1000568	d7ec12c75a3bced8eeafe5a6da38a802
 818513915	MS:1000568	525c596bf89948c56890721066137c4c
+865944501	MS:1000568	115b91629a6edc707d1014464d9249c5
 884686414	MS:1000568	ac5c73e79795e6cb49510d6fd78f9384
+888202545	MS:1000568	a0e52fb042af009025b63a2d82bc4404
 897388706	MS:1000568	461bbe425c3a22422cf2b9cbcad5a868
 918934343	MS:1000568	354346173ea4dec48d98a4983ae47457
 953888607	MS:1000569	c1cc45c991e8b8d7e965f766042ead6ecdbd1d88
@@ -3042,6 +3541,61 @@ bs-y341t447ov	OBI:0000915
 bs-z08ja02mb2	OBI:0000819
 bs-zgjm1sylgy	OBI:0000819
 bs-zznq3y70wq	OBI:0000915
+\.
+
+
+--
+-- Data for Name: sequencingassay; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.sequencingassay (library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) FROM stdin;
+LIB-S02-F0011-FATHER-HIFI	\N	f	NCIT:C146819	\N	4752412	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	\N	\N	CAMO:0000030	di-2r5ffpqdw0	OBI:0000626	\N	ad-ml3u7ib0d9	co-yly4xno8c0	sd-2lx98atcp0
+LIB-S02-F0008-PROBAND-HIFI	\N	f	NCIT:C146819	\N	4260269	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	\N	\N	CAMO:0000030	di-4zl7v0wc9e	OBI:0000626	\N	ad-ml3u7ib0d9	co-yly4xno8c0	sd-2lx98atcp0
+LIB-S02-F0002-PROBAND-HIFI	\N	f	NCIT:C146819	\N	6000634	t	\N	\N	loinc:LA26806-2	alignment	kfdrc-alignment-workflow	v2.10.0	\N	\N	\N	CAMO:0000030	di-rjmh5kyj4e	OBI:0000626	\N	ad-ml3u7ib0d9	co-yly4xno8c0	sd-2lx98atcp0
+\.
+
+
+--
+-- Data for Name: sequencingassay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.sequencingassay_external_id (sequencingassay_assay_id, external_id) FROM stdin;
+di-2r5ffpqdw0	https://example.org/cam-testdata/small/SequencingAssay/s02-f0011-father-hifi
+di-4zl7v0wc9e	https://example.org/cam-testdata/small/SequencingAssay/s02-f0008-proband-hifi
+di-rjmh5kyj4e	https://example.org/cam-testdata/small/SequencingAssay/s02-f0002-proband-hifi
+\.
+
+
+--
+-- Data for Name: sequencingassay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.sequencingassay_file_id (sequencingassay_assay_id, file_id_file_id) FROM stdin;
+di-2r5ffpqdw0	dr-i5ngklk1au
+di-4zl7v0wc9e	dr-mkn4epe5c0
+di-rjmh5kyj4e	dr-yayajfc9i6
+\.
+
+
+--
+-- Data for Name: sequencingassay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.sequencingassay_sample_id (sequencingassay_assay_id, sample_id_sample_id) FROM stdin;
+di-2r5ffpqdw0	bs-x12ulavrim
+di-4zl7v0wc9e	bs-pu48nhp9on
+di-rjmh5kyj4e	bs-xl9a6llxio
+\.
+
+
+--
+-- Data for Name: sequencingassay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.sequencingassay_subject_id (sequencingassay_assay_id, subject_id_subject_id) FROM stdin;
+di-2r5ffpqdw0	pt-3heturwy6c
+di-4zl7v0wc9e	pt-fhfb8mfhx3
+di-rjmh5kyj4e	pt-l98koluj11
 \.
 
 
@@ -3733,6 +4287,96 @@ COPY cam.synonym (id, concept_curie, display, display_type, language) FROM stdin
 
 
 --
+-- Data for Name: transcriptomicsassay; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) FROM stdin;
+NCIT:C150428	NCIT:C163988	LIB-S01-F0006-FATHER-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	99373471	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	HWJWRDSXY	2	\N	di-06jca3xq42	OBI:0003090	\N	ad-x5ubww6slu	co-tam2ciyi45	sd-3s8wpdnf71
+NCIT:C150428	NCIT:C163988	LIB-S02-F0003-PROBAND-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	52258683	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	H8H5ZDSXY	4	\N	di-2izmbwf21i	OBI:0003090	\N	ad-1yrfxczm23	co-yly4xno8c0	sd-2lx98atcp0
+NCIT:C150428	NCIT:C163988	LIB-S01-F0012-PROBAND-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	78362192	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	H3H4ZDSXY	1	\N	di-5t9wtg4dfn	OBI:0003090	\N	ad-x5ubww6slu	co-tam2ciyi45	sd-3s8wpdnf71
+NCIT:C150428	NCIT:C163988	LIB-S02-F0004-FATHER-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	86507410	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	HK56DDSXY	2	\N	di-crasecn9p2	OBI:0003090	\N	ad-1yrfxczm23	co-yly4xno8c0	sd-2lx98atcp0
+NCIT:C150428	NCIT:C163988	LIB-S01-F0002-PROBAND-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	81685858	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	H4VU9DSXY	3	\N	di-eg9up5x700	OBI:0003090	\N	ad-x5ubww6slu	co-tam2ciyi45	sd-3s8wpdnf71
+NCIT:C150428	NCIT:C163988	LIB-S01-F0011-MOTHER-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	93112580	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	HJHVKDSXY	1	\N	di-k59lmfshxk	OBI:0003090	\N	ad-x5ubww6slu	co-tam2ciyi45	sd-3s8wpdnf71
+NCIT:C150428	NCIT:C163988	LIB-S02-F0010-PROBAND-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	70603727	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	H9PC1DSXY	4	\N	di-nvwow0b3rz	OBI:0003090	\N	ad-1yrfxczm23	co-yly4xno8c0	sd-2lx98atcp0
+NCIT:C150428	NCIT:C163988	LIB-S02-RETURNING-S01-F0005-PROBAND-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	85398268	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	HUX2CDSXY	1	\N	di-o7cll5v0dg	OBI:0003090	\N	ad-1yrfxczm23	co-yly4xno8c0	sd-2lx98atcp0
+NCIT:C150428	NCIT:C163988	LIB-S02-F0003-MOTHER-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	98880638	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	H2RQXDSXY	2	\N	di-pl0j3oioax	OBI:0003090	\N	ad-1yrfxczm23	co-yly4xno8c0	sd-2lx98atcp0
+NCIT:C150428	NCIT:C163988	LIB-S02-F0011-PROBAND-RNASEQ	NCIT:C192768	t	NCIT:C146817	OBI:0002129	64726719	t	\N	\N	loinc:LA26806-2	rna-seq	kfdrc-rnaseq-workflow	v4.0.0	\N	HJ91CDSXY	2	\N	di-v4fhtfkke0	OBI:0003090	\N	ad-1yrfxczm23	co-yly4xno8c0	sd-2lx98atcp0
+\.
+
+
+--
+-- Data for Name: transcriptomicsassay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) FROM stdin;
+di-06jca3xq42	https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0006-father-rnaseq
+di-2izmbwf21i	https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0003-proband-rnaseq
+di-5t9wtg4dfn	https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0012-proband-rnaseq
+di-crasecn9p2	https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0004-father-rnaseq
+di-eg9up5x700	https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0002-proband-rnaseq
+di-k59lmfshxk	https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0011-mother-rnaseq
+di-nvwow0b3rz	https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0010-proband-rnaseq
+di-o7cll5v0dg	https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-returning-s01-f0005-proband-rnaseq
+di-pl0j3oioax	https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0003-mother-rnaseq
+di-v4fhtfkke0	https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0011-proband-rnaseq
+\.
+
+
+--
+-- Data for Name: transcriptomicsassay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) FROM stdin;
+di-06jca3xq42	dr-p5qqgqi01e
+di-2izmbwf21i	dr-fb5r2gqpkq
+di-5t9wtg4dfn	dr-rqz27f28ok
+di-crasecn9p2	dr-a646k39w4v
+di-eg9up5x700	dr-4i1ocaghm9
+di-k59lmfshxk	dr-r0ne5bv7k4
+di-nvwow0b3rz	dr-z2ep1dtny2
+di-o7cll5v0dg	dr-1edr5zycs7
+di-pl0j3oioax	dr-lb7czn3uvn
+di-v4fhtfkke0	dr-yfikl8pkvb
+\.
+
+
+--
+-- Data for Name: transcriptomicsassay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) FROM stdin;
+di-06jca3xq42	bs-mmwh4u6xgb
+di-2izmbwf21i	bs-8yrxmmgyc3
+di-5t9wtg4dfn	bs-q5a6b9u1zn
+di-crasecn9p2	bs-lvyp2a2swe
+di-eg9up5x700	bs-8w1pmyml8t
+di-k59lmfshxk	bs-xfa4h8iruu
+di-nvwow0b3rz	bs-fgxpylqpw2
+di-o7cll5v0dg	bs-y8mi9al2z2
+di-pl0j3oioax	bs-z08ja02mb2
+di-v4fhtfkke0	bs-wjfv7ftvkq
+\.
+
+
+--
+-- Data for Name: transcriptomicsassay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+COPY cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) FROM stdin;
+di-06jca3xq42	pt-9gk8jq9c8a
+di-2izmbwf21i	pt-9mylk1ozmd
+di-5t9wtg4dfn	pt-z07ixekmp1
+di-crasecn9p2	pt-yuolgzovn5
+di-eg9up5x700	pt-p8lz6kia0j
+di-k59lmfshxk	pt-455yp3stzr
+di-nvwow0b3rz	pt-2qhnztec9g
+di-o7cll5v0dg	pt-g7k8bawahu
+di-pl0j3oioax	pt-2tcvf9d0mr
+di-v4fhtfkke0	pt-54i7xpb3so
+\.
+
+
+--
 -- Data for Name: virtualbiorepository; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
@@ -3783,6 +4427,14 @@ mesh	Medical Subject Headings	http://id.nlm.nih.gov/mesh/	\N	http://terminology.
 snomedct	Systematized Nomenclature of Medicine - Clinical Terms	http://snomed.info/id/	\N	http://snomed.info/sct	SNOMED CT (Systematized Nomenclature of Medicine -- Clinical Terms), is a systematically organized computer processable collection of medical terminology covering most areas of clinical information such as diseases, findings, procedures, microorganisms, pharmaceuticals, etc.	\N	\N
 ucum	Unified Code for Units of Measure	https://units-of-measurement.org/	\N	http://unitsofmeasure.org	Unified Code for Units of Measure (UCUM) is a code system intended to include all units of measures being contemporarily used in international science, engineering, and business.	\N	\N
 \.
+
+
+--
+-- Name: accesspolicy_data_use_modifier accesspolicy_data_use_modifier_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.accesspolicy_data_use_modifier
+    ADD CONSTRAINT accesspolicy_data_use_modifier_pkey PRIMARY KEY (accesspolicy_access_policy_id, data_use_modifier);
 
 
 --
@@ -4106,6 +4758,46 @@ ALTER TABLE ONLY cam.file_subject_id
 
 
 --
+-- Name: genomicsassay_external_id genomicsassay_external_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_external_id
+    ADD CONSTRAINT genomicsassay_external_id_pkey PRIMARY KEY (genomicsassay_assay_id, external_id);
+
+
+--
+-- Name: genomicsassay_file_id genomicsassay_file_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_file_id
+    ADD CONSTRAINT genomicsassay_file_id_pkey PRIMARY KEY (genomicsassay_assay_id, file_id_file_id);
+
+
+--
+-- Name: genomicsassay genomicsassay_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay
+    ADD CONSTRAINT genomicsassay_pkey PRIMARY KEY (assay_id);
+
+
+--
+-- Name: genomicsassay_sample_id genomicsassay_sample_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_sample_id
+    ADD CONSTRAINT genomicsassay_sample_id_pkey PRIMARY KEY (genomicsassay_assay_id, sample_id_sample_id);
+
+
+--
+-- Name: genomicsassay_subject_id genomicsassay_subject_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_subject_id
+    ADD CONSTRAINT genomicsassay_subject_id_pkey PRIMARY KEY (genomicsassay_assay_id, subject_id_subject_id);
+
+
+--
 -- Name: hashdigest hashdigest_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
 --
 
@@ -4199,6 +4891,46 @@ ALTER TABLE ONLY cam.sample_processing
 
 ALTER TABLE ONLY cam.sample_storage_method
     ADD CONSTRAINT sample_storage_method_pkey PRIMARY KEY (sample_sample_id, storage_method);
+
+
+--
+-- Name: sequencingassay_external_id sequencingassay_external_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_external_id
+    ADD CONSTRAINT sequencingassay_external_id_pkey PRIMARY KEY (sequencingassay_assay_id, external_id);
+
+
+--
+-- Name: sequencingassay_file_id sequencingassay_file_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_file_id
+    ADD CONSTRAINT sequencingassay_file_id_pkey PRIMARY KEY (sequencingassay_assay_id, file_id_file_id);
+
+
+--
+-- Name: sequencingassay sequencingassay_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay
+    ADD CONSTRAINT sequencingassay_pkey PRIMARY KEY (assay_id);
+
+
+--
+-- Name: sequencingassay_sample_id sequencingassay_sample_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_sample_id
+    ADD CONSTRAINT sequencingassay_sample_id_pkey PRIMARY KEY (sequencingassay_assay_id, sample_id_sample_id);
+
+
+--
+-- Name: sequencingassay_subject_id sequencingassay_subject_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_subject_id
+    ADD CONSTRAINT sequencingassay_subject_id_pkey PRIMARY KEY (sequencingassay_assay_id, subject_id_subject_id);
 
 
 --
@@ -4367,6 +5099,46 @@ ALTER TABLE ONLY cam.subjectassertion_value_concept
 
 ALTER TABLE ONLY cam.synonym
     ADD CONSTRAINT synonym_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: transcriptomicsassay_external_id transcriptomicsassay_external_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_external_id
+    ADD CONSTRAINT transcriptomicsassay_external_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, external_id);
+
+
+--
+-- Name: transcriptomicsassay_file_id transcriptomicsassay_file_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_file_id
+    ADD CONSTRAINT transcriptomicsassay_file_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, file_id_file_id);
+
+
+--
+-- Name: transcriptomicsassay transcriptomicsassay_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay
+    ADD CONSTRAINT transcriptomicsassay_pkey PRIMARY KEY (assay_id);
+
+
+--
+-- Name: transcriptomicsassay_sample_id transcriptomicsassay_sample_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_sample_id
+    ADD CONSTRAINT transcriptomicsassay_sample_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, sample_id_sample_id);
+
+
+--
+-- Name: transcriptomicsassay_subject_id transcriptomicsassay_subject_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_subject_id
+    ADD CONSTRAINT transcriptomicsassay_subject_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, subject_id_subject_id);
 
 
 --

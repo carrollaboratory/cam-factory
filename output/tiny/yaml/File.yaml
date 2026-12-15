@@ -7,6 +7,7 @@
   - bs-55cg5o8i0k
   - bs-dy45fxh8vr
   - bs-x1o5ezuit1
+  file_content_access_policy_id: co-ajdm9fyxxz
   filename: TRIO1.joint.vcf.gz
   file_extension: .vcf.gz
   data_category: edam:topic_0199  # Genetic variation
@@ -25,6 +26,7 @@
   - pt-nlpxyndlla
   sample_id:
   - bs-dy45fxh8vr
+  file_content_access_policy_id: co-ajdm9fyxxz
   filename: TRIO1-M.cram
   file_extension: .cram
   data_category: edam:topic_3673  # Whole genome sequencing
@@ -43,6 +45,7 @@
   - pt-r4rv0bzkwc
   sample_id:
   - bs-55cg5o8i0k
+  file_content_access_policy_id: co-ajdm9fyxxz
   filename: TRIO1-F.cram
   file_extension: .cram
   data_category: edam:topic_3673  # Whole genome sequencing
@@ -61,6 +64,7 @@
   - pt-0u4gl52nuc
   sample_id:
   - bs-x1o5ezuit1
+  file_content_access_policy_id: co-ajdm9fyxxz
   filename: TRIO1-P.cram
   file_extension: .cram
   data_category: edam:topic_3673  # Whole genome sequencing
@@ -82,6 +86,7 @@
   - pt-0u4gl52nuc
   - pt-nlpxyndlla
   - pt-r4rv0bzkwc
+  file_content_access_policy_id: co-ajdm9fyxxz
   filename: TRIO1.clinical.tsv
   file_extension: .tsv
   data_category: edam:topic_0625  # Genotype and phenotype

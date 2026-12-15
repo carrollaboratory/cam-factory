@@ -1,22 +1,23 @@
 {
   "artifacts": {
-    "csv/accesspolicy.csv": "6c21e1968dec55b4f86947a5f4bf294fcae2f2f2c6b17ecefac886e9e542b960",
-    "csv/activitydefinition.csv": "79334b9409f3b8771a00baae3d3775a0cc06b9bcd3d1791dee3fe9226a5be29c",
-    "csv/activitydefinition_external_id.csv": "c32c3cf27823f6a198d8db7c35487ca8013a1811b3d565f16b5bafe0b12ba4ed",
+    "csv/accesspolicy.csv": "938e8feb86d0c65d0a4359cab58ff71bfb38649720a87b362254e1c6caea61cc",
+    "csv/accesspolicy_data_use_modifier.csv": "cb742f84cf58f9a66ddabd3b65f34e5e3e5545d2f4a1f50b6783443ef8131286",
+    "csv/activitydefinition.csv": "4e9e91450774b4ef948aa483fec3bf1a75006349ed3b38097f84928bdb9b30b0",
+    "csv/activitydefinition_external_id.csv": "479adb197fa725c0639d9d728b5dea57e4cd0d4e023da2db664d6b4cc8ac1e70",
     "csv/aliquot.csv": "8efa08116f1e3fa226755049a133a4e7a1b5374626b4638e6f11dd33fb3eaab2",
     "csv/aliquot_external_id.csv": "d29bc05b7a6e27f80c6139a68a60662c97c160a8bdf0c24be1a699b8fa73e5b2",
-    "csv/assay.csv": "e3b547c42adf364cdce1afe115b5ad43c5475927a81ddda418610eef65236b22",
-    "csv/assay_external_id.csv": "9cecaec04fce906d900a2df937f72076a3b4bf10965c11fd4e0c886973aef37b",
-    "csv/assay_file_id.csv": "28b1a6c39f4d7d2bb9fc029134232af2b2a4e18069a9785c234675ddb17eb8f3",
-    "csv/assay_sample_id.csv": "16b864da31c263bd2024780dc85f97beafe1cce51f237d71cd9021ed5d617990",
-    "csv/assay_subject_id.csv": "dcf4c681724c8383d44d405de2b14a8499e416347616466c0c03f3ae663334db",
+    "csv/assay.csv": "3ec18603e61cfd70b6281b2d50370cc41a8dd81b705bd09a6c250d598c73c1fe",
+    "csv/assay_external_id.csv": "6f74759a6c857120394baf99bd1a1161aa0402514f2d367ea38e1980c452c53c",
+    "csv/assay_file_id.csv": "1a32fba5463f4da29b03c928721bc55afaa8c987f7627e056fa77380d4c323f4",
+    "csv/assay_sample_id.csv": "fa8e60fe8901b3f92e24e0ebd030903411562248c0055a1037127c56e4a8eb8f",
+    "csv/assay_subject_id.csv": "c2979b8432b52f9aaa1bd085d1b1c1205212892de2fa633a52f0ef04f6a84f74",
     "csv/biospecimencollection.csv": "e44cd5f6848ec62b1dfca5604b880e67da85bbee6ce51ce20681b290056a1c9f",
     "csv/biospecimencollection_external_id.csv": "b7f50f895ded81f3b938f91a41228ba8c34b0aa34762c6eab380232d6007bc7a",
-    "csv/concept.csv": "98ddcd5be043134bc93c7c8bd82181cb806dc7786c7ce2a472791b3e8aee3ba1",
+    "csv/concept.csv": "14d93d726699342a5c1c39412cb4005b0118d7f09f7dfac7c4d7c1cb72c4630b",
     "csv/conceptrelationship.csv": "b53ce6fafee37bc67b9a44b8bf92e24cae775d5f1854782d2cf587b138c427e1",
     "csv/dataset.csv": "57826669d515c3b70c796db85a2296110214808b6ddc6325cd3f61c2c62a06b9",
     "csv/dataset_external_id.csv": "6de294ccf21761456032cd1354e813f2e4d3cf8c0b729d8cd651b9590b688974",
-    "csv/dataset_file_id.csv": "a3f435d277a466adbfdb972ff8c009d88f8b01fa2c615f3d0045f27916bed7d1",
+    "csv/dataset_file_id.csv": "567298a6a6ceb978e13c43d73c048cd6b2ae2b408fa94470715de800f05f1b4f",
     "csv/dataset_publication.csv": "78749a99b77e12b190eb87b0cad5f3920d33dfa5124f61995d53d6f4d25ebc36",
     "csv/demographics.csv": "b15151692b3b9b9a5f677787640548e91ae04e611de63801e2d8a539b2ba4423",
     "csv/demographics_external_id.csv": "97b6f08303c82007446569d00bf349eecc4eca7579b8811a50afe7bcfc4a88f2",
@@ -35,12 +36,17 @@
     "csv/familymembership_external_id.csv": "2a7f088f81ffeb60552228bb3c0a7edd7ff010eda059cad25fe3a2ebaeb9e37c",
     "csv/familyrelationship.csv": "a6e3b8ba4e57577770c38b5791218ab7a36548206f3267de0f7df48a6cee7681",
     "csv/familyrelationship_external_id.csv": "fd1b356baaa1ebd0d2b3fe7f65dd2f118163b5a44a96723e45d73ddab3476f56",
-    "csv/file.csv": "9a0981568f18af40458134432d014fe5901e5a03a34f8bcb1dca1274fa05c212",
-    "csv/file_external_id.csv": "a427e48f36987bcfd7da02e785c0f2a2b2a7db727bafb7bde8691145a16048ae",
-    "csv/file_hash.csv": "cfd7840702d50e1a8a6c6a00fa834da7dfa80d3871795a96af9d3837da406adb",
-    "csv/file_sample_id.csv": "f4141c61c57dfb98cb818b4531a1d52e6eb4cee67b6bfc99f71be2bf963df96f",
-    "csv/file_subject_id.csv": "14ccf428c880a7639cc06aa86385749b44d158dc5f61da15a5e355e6fc28f336",
-    "csv/hashdigest.csv": "3654713b0f44ec8f232d7f352277a7b91a34fc47d3fbb1269dff7b250e365d99",
+    "csv/file.csv": "dff8ec203a8292f5e33569b7e0e510a98c5185eca1ab08a9484f9f9a846f47b4",
+    "csv/file_external_id.csv": "28ce8ee83d92d8a0264f157c9c4d8c8d382ca6a0c22ebd9ab08fab5f0746d178",
+    "csv/file_hash.csv": "76224d2c9669b58822b5f4425c63f031eb01a87aa7992346496681cad3754f7f",
+    "csv/file_sample_id.csv": "8b1909be00529bd17fba0f7b5dd56cdd1a8e6dae607f43e25aa941d978498638",
+    "csv/file_subject_id.csv": "af1a9b908a87eeb460093eee129a454f364f8febe5728419d40b792a2af1d447",
+    "csv/genomicsassay.csv": "d6cfeae70207bbf5b302c962969e4cee519d902e917b6eebe399dc1c1397063d",
+    "csv/genomicsassay_external_id.csv": "cb43e327d6efb8a42ab7d18f8b2f80674c2561207f8838894ae9490c3d75375e",
+    "csv/genomicsassay_file_id.csv": "f95bbd1bd973a702dd2adeac9fad6b3e8518590e7097611e846494f427324c49",
+    "csv/genomicsassay_sample_id.csv": "34610d1be69388fe292c624dcd0ccd73ae5a6b44a3892ab2ca353ea7868b5186",
+    "csv/genomicsassay_subject_id.csv": "e9c7a31b27ce5a7abba9e3600146483a902da6944e727fd081754392ea0f31da",
+    "csv/hashdigest.csv": "d5141346d1e868bd718fe5684affadd91b8a9697580a8bbd5953a00a4c915766",
     "csv/investigator.csv": "b8296ab0b20ed0298edaea6cecbed00783903cb02efd7488bb138e7054d6904a",
     "csv/investigator_external_id.csv": "c4ecb7a245c07103dbbb2ec24ab5c79dcfaecbb95b669a5e2306017319095444",
     "csv/person.csv": "34f11c2e0ce03eed849ce16e10146d2eb86d0c70a6d1c314c05b2a3253dd1706",
@@ -52,6 +58,11 @@
     "csv/sample_external_id.csv": "f9faef0e8a63af8efe9334396fb9c26543e267d5b074ca1c932543ae0a414313",
     "csv/sample_processing.csv": "ec3ac2dfa6c90c3c8183020f0f0890843799770475e330878a54bdd61ac1f470",
     "csv/sample_storage_method.csv": "edb6f06041552bcb165dd6514ad6abfc9aa0991e00b9c89c38888b67643a283e",
+    "csv/sequencingassay.csv": "7b7ca5dd26a3c7775f4306b9240e4b3b9c0e4231ec3dc55e9b22f8baa93d8782",
+    "csv/sequencingassay_external_id.csv": "d19b4dcdaf431f6e550acbffa18226c02d7fb3c97bdbc155ab69430015fdfc50",
+    "csv/sequencingassay_file_id.csv": "adb1bd83327b3baa6596994dd5470ea95a1c800eca16c5848f20b24f5ed40e5e",
+    "csv/sequencingassay_sample_id.csv": "e27b9646abac0245624449668a25792590d7843d62250e2055fbd16407a7fee7",
+    "csv/sequencingassay_subject_id.csv": "1734e222d7051a9add35b0e5aa1c1a375ddfa513ca0fce5621797099659561af",
     "csv/study.csv": "3ed48ce3076d5090fd243b4e9163a7fad3c6bae4603a26f0c6c001a09e8b9210",
     "csv/study_contact.csv": "5ab31510c3c63c082974a0a5a0202bcd42eec5dfed7b111d972daf47c540545a",
     "csv/study_external_id.csv": "b2aa095469ca8b2969756e8a5a3ee7d07edb87c8206e996ab7f9822eb3e4d3b5",
@@ -73,67 +84,96 @@
     "csv/subjectassertion_external_id.csv": "8541cafd1ae79ca1ff0668d350d9c208ec0d3c63332cb5e42341677ded1a2217",
     "csv/subjectassertion_value_concept.csv": "2c48be425f0c76e3c65345c1449fa0ff485dd563021fba83bc64cc48608ee59a",
     "csv/synonym.csv": "f92dbbb3fd68e89a03e8c7badfce0341ef15cbe3c77a98d8d0bea0cbb2cfcd33",
+    "csv/transcriptomicsassay.csv": "d4f404a113df294e4b6fb8a6b4b578f9ad109c29ad33f9ce335465fa0b45a9e3",
+    "csv/transcriptomicsassay_external_id.csv": "eb00ab8003374a3b0b86b91005ebed49bd9c58670432cdbc788c1e7ad23bf3bc",
+    "csv/transcriptomicsassay_file_id.csv": "5c933ee0b4b874731778eb3353d4df53d3ec20f8333f9bbf0f77e6d04e1442b4",
+    "csv/transcriptomicsassay_sample_id.csv": "3e1b7c6be5d9caf4fea0c652b2077991011e5604dd067d780d0373623edd0642",
+    "csv/transcriptomicsassay_subject_id.csv": "b9ea3baef1832064fe82dfe2c5953d4e2b6b57eeacb4a455a3e59087c6b20e68",
     "csv/virtualbiorepository.csv": "4d0abf5d2521a0b70eb1fa64f8c8f013c1ab919271a53fab7cb3410b33feadd8",
     "csv/virtualbiorepository_contact.csv": "5f4aa6d9d7519c25d41d1bc2418ae8703ca62d7754180fd2039d678da413dee8",
     "csv/virtualbiorepository_external_id.csv": "21b09577cab2f863bbcf875279151fdfb1967dae13eda8ac20efd20f6c1a2fc4",
     "csv/vocabulary.csv": "89a5cf29787964effaa5fadb8c7447a9d0e39843ff436d0f44fcd23a507c4f91",
-    "id_map.csv": "4df2243d895247567cc33fc0193dd0efe2f8acaa6a2033fb00343dae6fb31d5f",
-    "sql/cam_small.sql": "c49b06f371e651ef482dcf4be3186df7adb43a7ae8bc98ac639baab0d4e6f068",
-    "sql/cam_small_inserts.sql": "0067f5a916ca83204339d9fdf0c099505ab1fc8be1c5f35750cc3aab3dcd47df",
-    "yaml/AccessPolicy.yaml": "df15c7eee1526eb320c8b9dd5569d0812261a4c411429e3198f8bba8f160804e",
-    "yaml/ActivityDefinition.yaml": "132e97158a763a1d280ff0e0140a99d596ba4417997dd0984da7f4942bdb6a77",
+    "id_map.csv": "615684ec59b47cbfe47cb91b16127ab61841fc41734604b2ff63c7394530b440",
+    "sql/cam_small.sql": "931dadee81f8c8b9ffffe403b9022dfacf96933d8f5bb8220390e16af21fe8ee",
+    "sql/cam_small_inserts.sql": "bb2b23f8142a776c5b4054fc005cf96aced07c1fba022313d28c3f865fbb243d",
+    "yaml/AccessPolicy.yaml": "28959e9ed748a6408a37ac05c4fb5c7be01fbfa075be28aea6ea92e714506451",
+    "yaml/ActivityDefinition.yaml": "fb1ce8bd1654960a79bd5a93d2e873c9e98f5d8f956880f3b408b2f4a31e0367",
     "yaml/Aliquot.yaml": "13b3f890a0c06a6aa2b1cc1c651b609791cba3bc1131a012b9cd97bafd32c177",
-    "yaml/Assay.yaml": "23c16e51f2ecb21c82344ba8381ef0ae07d4f4b6f1d4e4680aba1d31c52c2029",
+    "yaml/Assay.yaml": "15d47c666c4997434d14175bb1de083014839d50cf84db90f089ab0bae17ca52",
     "yaml/BiospecimenCollection.yaml": "57b7e9e127e2049f4ffb8ef874490db4227988588325c84d1f0a77ff2353643c",
-    "yaml/Concept.yaml": "fc446f94bd358ef8dca2f26d0614055a0372b41154ee5709f58561b832060a62",
+    "yaml/Concept.yaml": "2e606f857885d7b71eb7c8278aefcd3cddb189d4fc191ab2d1678d2cf500db15",
     "yaml/DOI.yaml": "eb85e87642891fe4dda092ae0f0f6f0d512f9768b8d24231ec2eb0b01b0f542d",
-    "yaml/Dataset.yaml": "5a971845fd2dfa41aeb65bad9afdbe7196f312c88d1f55ffda01ef36f4acfd13",
+    "yaml/Dataset.yaml": "8d645cee4fc4f59a48ddaacf11f323fcc67db4404c7a283f8c6de58d5780fc10",
     "yaml/Demographics.yaml": "b64731776691cd6fd41dc1988b0d83f3840fe8c6d92e3e1684ce649f2838ec60",
     "yaml/Encounter.yaml": "25386e13a71a875411b85ec203e261ece7dd3e8f0e6c57100d8e545bd284eb90",
     "yaml/EncounterDefinition.yaml": "68f5f752f8dca5c406d306f434ed097472dac598e6abacc684976806b9cc3e57",
     "yaml/Family.yaml": "e045747edf12e0aa8f8370a38a1a29a76514849aa06041d4821d618eb0ee10f3",
     "yaml/FamilyMembership.yaml": "6f64821fbfba8c99490c3f116bafa052b29d1b32b7bb5fbdaa5c8916e1411b5f",
     "yaml/FamilyRelationship.yaml": "95cf6b23e03a9d9206565166dfc5bc47592b6e356e8993bd1cce67a2223e3d21",
-    "yaml/File.yaml": "cc2ede60044c34be73ea7ba2a2cc4548081ffee5953a063f989b36d745f4c9db",
-    "yaml/HashDigest.yaml": "0d69d33ffdd7186bb2d6878b5494495c1cc64e28cc220146214e8532aee59b87",
+    "yaml/File.yaml": "1a8099e569c1ffbaf189ce1e8cb65b09b0725b0c99493484f020752bf83072f0",
+    "yaml/GenomicsAssay.yaml": "e4da64c71256cde9a7cedbce4dc05865fc61c4c5a86cd042bc86a99f29b29f60",
+    "yaml/HashDigest.yaml": "ba19fcdc1174b3c128623c353a6dec3ed4d7d90cb12c846ead8c1473ed36b49d",
     "yaml/Investigator.yaml": "bbfb5925d469602d69b3f95b0be3e921b9a6a8fb18478fe66bdf6e5fc4f2191c",
     "yaml/Person.yaml": "66e49f0535f1417d3692d3aa39505a80107213d300ee3c7f5ac992f6cd743e99",
     "yaml/Publication.yaml": "7a30a59378f74f4fb5f2eaf9f1cd096fbbd25bdbd6434209a121d4d8f8967afb",
     "yaml/Sample.yaml": "08c19f0df16bb2234d8ba7554c84e08eec4e728eb1a7b557870b3e6d471129a8",
+    "yaml/SequencingAssay.yaml": "cf551c3709eb61c2a5042e00afd45772666505ed725ad02c14b1ecde06882e20",
     "yaml/Study.yaml": "cf1074a33455b8e4d5ec6031a1f5d9e118bf3cc972bb3b67ecd1b02ee182001f",
-    "yaml/StudyMetadata.yaml": "6dc8286b34a6fa3144b4c4e3123208f419b6c20bf5fa44377ff0d17aadb4b1d4",
+    "yaml/StudyMetadata.yaml": "8a86c62101f87496f25edd93f367a4859338a77d6a33c932c26d5c118dcc4ce1",
     "yaml/Subject.yaml": "fc69c8c5323b55719258e7764894efbbd303987cd75eac2d6a436206f95bb6f1",
     "yaml/SubjectAssertion.yaml": "267a6f5756d9c8f8f9715d3b71a917f9e5a7bb74a12ed9a7b1b40b87082ce450",
+    "yaml/TranscriptomicsAssay.yaml": "a7a364d9f3da9dd4cdbb525b4c55909787f2dd1eb03de8ae616e4e05dead65a4",
     "yaml/VirtualBiorepository.yaml": "c466bf1e520f9db1e95e6cb9f5f94509f67350bf1c5b23ab49dd776ff7ee246c",
     "yaml/Vocabulary.yaml": "1a94438f93567ab394058392a6cca1903502d630d0de91de81a895231eb736b6"
   },
   "coverage_features": {
     "assay_links_subject_sample_file": [
-      "small/Assay/s01-f0002-mother-wgs",
-      "small/Assay/s01-f0002-proband-wgs",
-      "small/Assay/s01-f0003-proband-wgs",
-      "small/Assay/s01-f0004-proband-wgs",
-      "small/Assay/s01-f0006-father-wgs",
-      "small/Assay/s01-f0011-proband-wgs",
-      "small/Assay/s01-f0012-proband-wgs",
-      "small/Assay/s02-f0001-proband-wgs",
-      "small/Assay/s02-f0002-father-wgs",
-      "small/Assay/s02-f0002-mother-wgs",
-      "small/Assay/s02-f0002-proband-wgs",
-      "small/Assay/s02-f0003-father-wgs",
-      "small/Assay/s02-f0003-proband-wgs",
-      "small/Assay/s02-f0004-father-wgs",
-      "small/Assay/s02-f0004-proband-wgs",
-      "small/Assay/s02-f0005-proband-wgs",
-      "small/Assay/s02-f0006-proband-wgs",
-      "small/Assay/s02-f0008-proband-wgs",
-      "small/Assay/s02-f0009-father-wgs",
-      "small/Assay/s02-f0010-proband-wgs",
-      "small/Assay/s02-f0011-father-wgs",
-      "small/Assay/s02-f0012-father-wgs",
-      "small/Assay/s02-f0012-mother-wgs",
-      "small/Assay/s02-f0012-proband-wgs",
-      "small/Assay/s02-returning-s01-f0005-proband-wgs"
+      "small/Assay/s01-f0002-proband-snp-array",
+      "small/Assay/s01-f0004-proband-snp-array",
+      "small/Assay/s01-f0011-mother-snp-array",
+      "small/Assay/s01-f0012-proband-snp-array",
+      "small/Assay/s02-f0001-proband-snp-array",
+      "small/Assay/s02-f0004-proband-snp-array",
+      "small/Assay/s02-f0012-father-snp-array",
+      "small/Assay/s02-returning-s01-f0011-proband-snp-array",
+      "small/GenomicsAssay/s01-f0002-mother-wgs",
+      "small/GenomicsAssay/s01-f0002-proband-wgs",
+      "small/GenomicsAssay/s01-f0003-proband-wgs",
+      "small/GenomicsAssay/s01-f0004-proband-wgs",
+      "small/GenomicsAssay/s01-f0006-father-wgs",
+      "small/GenomicsAssay/s01-f0011-proband-wgs",
+      "small/GenomicsAssay/s01-f0012-proband-wgs",
+      "small/GenomicsAssay/s02-f0001-proband-wgs",
+      "small/GenomicsAssay/s02-f0002-father-wgs",
+      "small/GenomicsAssay/s02-f0002-mother-wgs",
+      "small/GenomicsAssay/s02-f0002-proband-wgs",
+      "small/GenomicsAssay/s02-f0003-father-wgs",
+      "small/GenomicsAssay/s02-f0003-proband-wgs",
+      "small/GenomicsAssay/s02-f0004-father-wgs",
+      "small/GenomicsAssay/s02-f0004-proband-wgs",
+      "small/GenomicsAssay/s02-f0005-proband-wgs",
+      "small/GenomicsAssay/s02-f0006-proband-wgs",
+      "small/GenomicsAssay/s02-f0008-proband-wgs",
+      "small/GenomicsAssay/s02-f0009-father-wgs",
+      "small/GenomicsAssay/s02-f0010-proband-wgs",
+      "small/GenomicsAssay/s02-f0011-father-wgs",
+      "small/GenomicsAssay/s02-f0012-father-wgs",
+      "small/GenomicsAssay/s02-f0012-mother-wgs",
+      "small/GenomicsAssay/s02-f0012-proband-wgs",
+      "small/GenomicsAssay/s02-returning-s01-f0005-proband-wgs",
+      "small/SequencingAssay/s02-f0002-proband-hifi",
+      "small/SequencingAssay/s02-f0008-proband-hifi",
+      "small/SequencingAssay/s02-f0011-father-hifi",
+      "small/TranscriptomicsAssay/s01-f0002-proband-rnaseq",
+      "small/TranscriptomicsAssay/s01-f0006-father-rnaseq",
+      "small/TranscriptomicsAssay/s01-f0011-mother-rnaseq",
+      "small/TranscriptomicsAssay/s01-f0012-proband-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0003-mother-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0003-proband-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0004-father-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0010-proband-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0011-proband-rnaseq",
+      "small/TranscriptomicsAssay/s02-returning-s01-f0005-proband-rnaseq"
     ],
     "assertion_resolved": [
       "small/SubjectAssertion/s01-f0007-proband-a3"
@@ -298,6 +338,38 @@
       "small/File/s02-f0004-proband-cram",
       "small/File/s02-f0006-proband-cram"
     ],
+    "genomics_assay_metrics": [
+      "small/GenomicsAssay/s01-f0002-mother-wgs",
+      "small/GenomicsAssay/s01-f0002-proband-wgs",
+      "small/GenomicsAssay/s01-f0003-proband-wgs",
+      "small/GenomicsAssay/s01-f0004-proband-wgs",
+      "small/GenomicsAssay/s01-f0006-father-wgs",
+      "small/GenomicsAssay/s01-f0011-proband-wgs",
+      "small/GenomicsAssay/s01-f0012-proband-wgs",
+      "small/GenomicsAssay/s02-f0001-proband-wgs",
+      "small/GenomicsAssay/s02-f0002-father-wgs",
+      "small/GenomicsAssay/s02-f0002-mother-wgs",
+      "small/GenomicsAssay/s02-f0002-proband-wgs",
+      "small/GenomicsAssay/s02-f0003-father-wgs",
+      "small/GenomicsAssay/s02-f0003-proband-wgs",
+      "small/GenomicsAssay/s02-f0004-father-wgs",
+      "small/GenomicsAssay/s02-f0004-proband-wgs",
+      "small/GenomicsAssay/s02-f0005-proband-wgs",
+      "small/GenomicsAssay/s02-f0006-proband-wgs",
+      "small/GenomicsAssay/s02-f0008-proband-wgs",
+      "small/GenomicsAssay/s02-f0009-father-wgs",
+      "small/GenomicsAssay/s02-f0010-proband-wgs",
+      "small/GenomicsAssay/s02-f0011-father-wgs",
+      "small/GenomicsAssay/s02-f0012-father-wgs",
+      "small/GenomicsAssay/s02-f0012-mother-wgs",
+      "small/GenomicsAssay/s02-f0012-proband-wgs",
+      "small/GenomicsAssay/s02-returning-s01-f0005-proband-wgs"
+    ],
+    "long_read_sequencing_assay": [
+      "small/SequencingAssay/s02-f0002-proband-hifi",
+      "small/SequencingAssay/s02-f0008-proband-hifi",
+      "small/SequencingAssay/s02-f0011-father-hifi"
+    ],
     "multiple_races": [
       "small/Subject/s01-f0002-mother",
       "small/Subject/s01-f0006-mother",
@@ -346,9 +418,34 @@
       "small/Person/s01-f0009-proband",
       "small/Person/s01-f0011-proband"
     ],
+    "plain_assay": [
+      "small/Assay/s01-f0002-proband-snp-array",
+      "small/Assay/s01-f0004-proband-snp-array",
+      "small/Assay/s01-f0011-mother-snp-array",
+      "small/Assay/s01-f0012-proband-snp-array",
+      "small/Assay/s02-f0001-proband-snp-array",
+      "small/Assay/s02-f0004-proband-snp-array",
+      "small/Assay/s02-f0012-father-snp-array",
+      "small/Assay/s02-returning-s01-f0011-proband-snp-array"
+    ],
+    "policy_disease_limitation": [
+      "small/AccessPolicy/ap-s01"
+    ],
     "study_doi_cycle": [
       "small/Study/s01",
       "small/Study/s02"
+    ],
+    "transcriptomics_assay_library": [
+      "small/TranscriptomicsAssay/s01-f0002-proband-rnaseq",
+      "small/TranscriptomicsAssay/s01-f0006-father-rnaseq",
+      "small/TranscriptomicsAssay/s01-f0011-mother-rnaseq",
+      "small/TranscriptomicsAssay/s01-f0012-proband-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0003-mother-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0003-proband-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0004-father-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0010-proband-rnaseq",
+      "small/TranscriptomicsAssay/s02-f0011-proband-rnaseq",
+      "small/TranscriptomicsAssay/s02-returning-s01-f0005-proband-rnaseq"
     ],
     "unavailable_aliquot": [
       "small/Aliquot/s01-f0004-father-blood-a1",
@@ -374,11 +471,11 @@
     ]
   },
   "fhir_counts_by_prefix": {
-    "ad": 6,
+    "ad": 12,
     "bs": 67,
     "co": 3,
-    "di": 25,
-    "dr": 31,
+    "di": 46,
+    "dr": 52,
     "en": 128,
     "fm": 28,
     "gr": 24,
@@ -391,9 +488,9 @@
     "sd": 3
   },
   "model": {
-    "common_access_model": "0.2.2",
-    "schema_file": "common_access_model-0.2.2.yaml",
-    "schema_sha256": "706faa4fd18e1729c70179f14bfa01b8a06ed1bf19bcc1cdd5b5c7984ee2db19",
+    "common_access_model": "0.3.1",
+    "schema_file": "common_access_model-0.3.1.yaml",
+    "schema_sha256": "6bd5c0cb199ec062d928619272cbf14312ab23c9193d26f9423c3012d8b00fc6",
     "shape": {
       "enums": {
         "EnumAssayType": {
@@ -456,6 +553,14 @@
           "count": 5,
           "sha256": "ee1f82318e670506"
         },
+        "EnumLibrarySelection": {
+          "count": 7,
+          "sha256": "d7df7f3fdfe29b21"
+        },
+        "EnumLibraryStrand": {
+          "count": 3,
+          "sha256": "b161a88c2b44d59b"
+        },
         "EnumOrganism": {
           "count": 2,
           "sha256": "87d940b68b00899f"
@@ -476,6 +581,14 @@
           "count": 6,
           "sha256": "f769492b3132fe3c"
         },
+        "EnumReadGroupQualityScale": {
+          "count": 5,
+          "sha256": "a21db742c30086a8"
+        },
+        "EnumReferenceGenome": {
+          "count": 3,
+          "sha256": "386946a1f01fad04"
+        },
         "EnumResearchDomain": {
           "count": 8,
           "sha256": "d699a9bc9874f8a9"
@@ -483,6 +596,22 @@
         "EnumSampleCollectionMethod": {
           "count": 136,
           "sha256": "dad9a72e01faef91"
+        },
+        "EnumSequencingInstrument": {
+          "count": 1,
+          "sha256": "e40d93ee10ac86ae"
+        },
+        "EnumSequencingMode": {
+          "count": 2,
+          "sha256": "eb89fe7a674885de"
+        },
+        "EnumSequencingPlatform": {
+          "count": 7,
+          "sha256": "d149e4ee7482a066"
+        },
+        "EnumSequencingStrategy": {
+          "count": 11,
+          "sha256": "368ab7f4689df275"
         },
         "EnumSex": {
           "count": 2,
@@ -521,6 +650,7 @@
         "AccessPolicy": [
           "data_use_permission"
         ],
+        "AccessPolicy_data_use_modifier": [],
         "ActivityDefinition": [
           "access_policy_id",
           "study_id"
@@ -604,6 +734,7 @@
         "FamilyRelationship_external_id": [],
         "Family_external_id": [],
         "File": [
+          "file_content_access_policy_id",
           "file_extension",
           "access_policy_id",
           "study_id"
@@ -612,6 +743,15 @@
         "File_hash": [],
         "File_sample_id": [],
         "File_subject_id": [],
+        "GenomicsAssay": [
+          "assay_type",
+          "access_policy_id",
+          "study_id"
+        ],
+        "GenomicsAssay_external_id": [],
+        "GenomicsAssay_file_id": [],
+        "GenomicsAssay_sample_id": [],
+        "GenomicsAssay_subject_id": [],
         "HashDigest": [],
         "Investigator": [
           "access_policy_id",
@@ -638,6 +778,15 @@
         "Sample_external_id": [],
         "Sample_processing": [],
         "Sample_storage_method": [],
+        "SequencingAssay": [
+          "assay_type",
+          "access_policy_id",
+          "study_id"
+        ],
+        "SequencingAssay_external_id": [],
+        "SequencingAssay_file_id": [],
+        "SequencingAssay_sample_id": [],
+        "SequencingAssay_subject_id": [],
         "Study": [
           "study_title",
           "study_code",
@@ -676,6 +825,15 @@
         "SubjectAssertion_value_concept": [],
         "Subject_external_id": [],
         "Synonym": [],
+        "TranscriptomicsAssay": [
+          "assay_type",
+          "access_policy_id",
+          "study_id"
+        ],
+        "TranscriptomicsAssay_external_id": [],
+        "TranscriptomicsAssay_file_id": [],
+        "TranscriptomicsAssay_sample_id": [],
+        "TranscriptomicsAssay_subject_id": [],
         "VirtualBiorepository": [
           "access_policy_id",
           "study_id"
@@ -692,10 +850,15 @@
           "access_policy_id",
           "data_use_accession",
           "data_use_permission",
-          "data_use_modifier",
-          "disease_limitation",
+          "disease_limitation_source_code",
+          "disease_limitation_source_text",
+          "disease_limitation_concept",
           "access_description",
           "website"
+        ],
+        "AccessPolicy_data_use_modifier": [
+          "AccessPolicy_access_policy_id",
+          "data_use_modifier"
         ],
         "ActivityDefinition": [
           "activity_definition_id",
@@ -898,6 +1061,7 @@
         ],
         "File": [
           "file_id",
+          "file_content_access_policy_id",
           "filename",
           "file_extension",
           "data_category",
@@ -926,6 +1090,52 @@
         ],
         "File_subject_id": [
           "File_file_id",
+          "subject_id_subject_id"
+        ],
+        "GenomicsAssay": [
+          "max_insert_size",
+          "mean_insert_size",
+          "mean_depth",
+          "mean_read_length",
+          "target_capture_kit",
+          "library_name",
+          "experiment_strategy",
+          "is_paired_end",
+          "platform",
+          "instrument_model",
+          "total_reads",
+          "is_adapter_trimmed",
+          "adapter_sequencing",
+          "quality_scale",
+          "reference_genome",
+          "workflow_type",
+          "workflow_tool",
+          "workflow_version",
+          "workflow_endpoint",
+          "flow_cell",
+          "lane_number",
+          "sequencing_mode",
+          "assay_id",
+          "assay_type",
+          "assay_source",
+          "activity_definition_id",
+          "access_policy_id",
+          "study_id"
+        ],
+        "GenomicsAssay_external_id": [
+          "GenomicsAssay_assay_id",
+          "external_id"
+        ],
+        "GenomicsAssay_file_id": [
+          "GenomicsAssay_assay_id",
+          "file_id_file_id"
+        ],
+        "GenomicsAssay_sample_id": [
+          "GenomicsAssay_assay_id",
+          "sample_id_sample_id"
+        ],
+        "GenomicsAssay_subject_id": [
+          "GenomicsAssay_assay_id",
           "subject_id_subject_id"
         ],
         "HashDigest": [
@@ -993,6 +1203,47 @@
         "Sample_storage_method": [
           "Sample_sample_id",
           "storage_method"
+        ],
+        "SequencingAssay": [
+          "library_name",
+          "experiment_strategy",
+          "is_paired_end",
+          "platform",
+          "instrument_model",
+          "total_reads",
+          "is_adapter_trimmed",
+          "adapter_sequencing",
+          "quality_scale",
+          "reference_genome",
+          "workflow_type",
+          "workflow_tool",
+          "workflow_version",
+          "workflow_endpoint",
+          "flow_cell",
+          "lane_number",
+          "sequencing_mode",
+          "assay_id",
+          "assay_type",
+          "assay_source",
+          "activity_definition_id",
+          "access_policy_id",
+          "study_id"
+        ],
+        "SequencingAssay_external_id": [
+          "SequencingAssay_assay_id",
+          "external_id"
+        ],
+        "SequencingAssay_file_id": [
+          "SequencingAssay_assay_id",
+          "file_id_file_id"
+        ],
+        "SequencingAssay_sample_id": [
+          "SequencingAssay_assay_id",
+          "sample_id_sample_id"
+        ],
+        "SequencingAssay_subject_id": [
+          "SequencingAssay_assay_id",
+          "subject_id_subject_id"
         ],
         "Study": [
           "parent_study",
@@ -1110,6 +1361,49 @@
           "display_type",
           "language"
         ],
+        "TranscriptomicsAssay": [
+          "library_strand",
+          "library_selection",
+          "library_name",
+          "experiment_strategy",
+          "is_paired_end",
+          "platform",
+          "instrument_model",
+          "total_reads",
+          "is_adapter_trimmed",
+          "adapter_sequencing",
+          "quality_scale",
+          "reference_genome",
+          "workflow_type",
+          "workflow_tool",
+          "workflow_version",
+          "workflow_endpoint",
+          "flow_cell",
+          "lane_number",
+          "sequencing_mode",
+          "assay_id",
+          "assay_type",
+          "assay_source",
+          "activity_definition_id",
+          "access_policy_id",
+          "study_id"
+        ],
+        "TranscriptomicsAssay_external_id": [
+          "TranscriptomicsAssay_assay_id",
+          "external_id"
+        ],
+        "TranscriptomicsAssay_file_id": [
+          "TranscriptomicsAssay_assay_id",
+          "file_id_file_id"
+        ],
+        "TranscriptomicsAssay_sample_id": [
+          "TranscriptomicsAssay_assay_id",
+          "sample_id_sample_id"
+        ],
+        "TranscriptomicsAssay_subject_id": [
+          "TranscriptomicsAssay_assay_id",
+          "subject_id_subject_id"
+        ],
         "VirtualBiorepository": [
           "vbr_id",
           "name",
@@ -1141,7 +1435,7 @@
     }
   },
   "packages": {
-    "common-access-model": "0.2.2",
+    "common-access-model": "0.3.1",
     "factory-boy": "3.3.3",
     "faker": "40.39.0",
     "linkml": "1.11.1",
@@ -1153,22 +1447,23 @@
   "profile": "small",
   "row_counts": {
     "accesspolicy": 3,
-    "activitydefinition": 6,
-    "activitydefinition_external_id": 6,
+    "accesspolicy_data_use_modifier": 2,
+    "activitydefinition": 12,
+    "activitydefinition_external_id": 12,
     "aliquot": 103,
     "aliquot_external_id": 103,
-    "assay": 25,
-    "assay_external_id": 25,
-    "assay_file_id": 25,
-    "assay_sample_id": 25,
-    "assay_subject_id": 25,
+    "assay": 8,
+    "assay_external_id": 8,
+    "assay_file_id": 8,
+    "assay_sample_id": 8,
+    "assay_subject_id": 8,
     "biospecimencollection": 35,
     "biospecimencollection_external_id": 35,
-    "concept": 97,
+    "concept": 115,
     "conceptrelationship": 0,
     "dataset": 2,
     "dataset_external_id": 2,
-    "dataset_file_id": 31,
+    "dataset_file_id": 52,
     "dataset_publication": 2,
     "demographics": 52,
     "demographics_external_id": 52,
@@ -1187,12 +1482,17 @@
     "familymembership_external_id": 52,
     "familyrelationship": 28,
     "familyrelationship_external_id": 28,
-    "file": 31,
-    "file_external_id": 31,
-    "file_hash": 36,
-    "file_sample_id": 35,
-    "file_subject_id": 87,
-    "hashdigest": 36,
+    "file": 52,
+    "file_external_id": 52,
+    "file_hash": 57,
+    "file_sample_id": 56,
+    "file_subject_id": 108,
+    "genomicsassay": 25,
+    "genomicsassay_external_id": 25,
+    "genomicsassay_file_id": 25,
+    "genomicsassay_sample_id": 25,
+    "genomicsassay_subject_id": 25,
+    "hashdigest": 57,
     "investigator": 4,
     "investigator_external_id": 4,
     "person": 4,
@@ -1204,6 +1504,11 @@
     "sample_external_id": 67,
     "sample_processing": 32,
     "sample_storage_method": 47,
+    "sequencingassay": 3,
+    "sequencingassay_external_id": 3,
+    "sequencingassay_file_id": 3,
+    "sequencingassay_sample_id": 3,
+    "sequencingassay_subject_id": 3,
     "study": 3,
     "study_contact": 3,
     "study_external_id": 3,
@@ -1225,6 +1530,11 @@
     "subjectassertion_external_id": 97,
     "subjectassertion_value_concept": 72,
     "synonym": 0,
+    "transcriptomicsassay": 10,
+    "transcriptomicsassay_external_id": 10,
+    "transcriptomicsassay_file_id": 10,
+    "transcriptomicsassay_sample_id": 10,
+    "transcriptomicsassay_subject_id": 10,
     "virtualbiorepository": 2,
     "virtualbiorepository_contact": 2,
     "virtualbiorepository_external_id": 2,

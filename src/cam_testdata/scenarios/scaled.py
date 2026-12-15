@@ -33,7 +33,14 @@ from cam_testdata.factories.family import (
     FamilyUnit,
     make_family,
 )
-from cam_testdata.factories.files import AssayFactory, DatasetFactory, FileFactory
+from cam_testdata.factories.files import (
+    AssayFactory,
+    DatasetFactory,
+    FileFactory,
+    GenomicsAssayFactory,
+    SequencingAssayFactory,
+    TranscriptomicsAssayFactory,
+)
 from cam_testdata.factories.study import (
     AccessPolicyFactory,
     DOIFactory,
@@ -62,11 +69,23 @@ BLOOD_DRAW = "snomedct:82078001"
 UNAVAILABLE, AVAILABLE = "snomedct:103329007", "snomedct:103328004"
 ANTICOAGULANT, FREEZING, DNA_EXTRACTION = "OBI:0000819", "OBI:0000915", "OBI:0000257"
 WGS_ASSAY = "OBI:0002117"
+RNASEQ_ASSAY = "OBI:0003090"  # bulk RNA-seq assay
+DNA_SEQ_ASSAY = "OBI:0000626"  # DNA sequencing assay (the long-read run)
+SNP_ARRAY_ASSAY = "OBI:0002031"  # genotyping by SNP array assay
+SMRT, CCS = "NCIT:C146819", "CAMO:0000030"  # PacBio platform, HiFi mode
 FORMATS = {
     "cram": "edam:format_3462",
     "vcf": "edam:format_3016",
     "tsv": "edam:format_3475",
+    "bam": "edam:format_2572",
+    "idat": "edam:format_3578",
 }
+RNASEQ_TOPIC, SEQUENCING_TOPIC, POLYMORPHISM_TOPIC = (
+    "edam:topic_3170",
+    "edam:topic_3168",
+    "edam:topic_2885",
+)
+FLOW_CELL_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789"
 
 
 def profile_path(profile: str) -> Path:
@@ -129,12 +148,22 @@ class ScaledScenario:
         values = self.pools[pool]
         return sorted(self.rng(cls, key, pool).sample(values, min(k, len(values))))
 
-    def kind_bundle(self, fmt: str) -> dict[str, Any]:
+    def kind_bundle(self, fmt: str, category: str | None = None) -> dict[str, Any]:
+        """The file_kinds bundle with this format (and data category, where a
+        format has several, e.g. BAM or IDAT)."""
         return next(
             dict(k)
             for k in self.b.pools.bundles["file_kinds"]
             if k.get("File.format") == fmt
+            and (category is None or k.get("File.data_category") == category)
         )
+
+    def read_group(self, cls: str, key: str) -> dict[str, Any]:
+        """Illumina read-group fields for one run: a flow cell ID and lane.
+        Stored on the assay itself (MODEL_ISSUES #27); quality_scale stays unset (#26)."""
+        r = self.rng(cls, key, "read_group")
+        flow_cell = "H" + "".join(r.choice(FLOW_CELL_CHARS) for _ in range(4)) + "DSXY"
+        return {"flow_cell": flow_cell, "lane_number": r.randint(1, 4)}
 
     # ----- generation ------------------------------------------------------------
 
@@ -164,14 +193,16 @@ class ScaledScenario:
             ap = AccessPolicyFactory(
                 handle=self.h("AccessPolicy", f"ap-{key}"),
                 data_use_permission="DUO:0000007",
-                disease_limitation="mesh:D012919",
-                data_use_modifier="DUO:0000021",
+                disease_limitation_source_code="DS-T21-IRB",
+                disease_limitation_source_text="Disease-specific research (trisomy 21), IRB approval required",
+                disease_limitation_concept="MONDO:0008608",  # Down syndrome
+                data_use_modifier=["DUO:0000021"],
             )
         else:
             ap = AccessPolicyFactory(
                 handle=self.h("AccessPolicy", f"ap-{key}"),
                 data_use_permission="DUO:0000042",
-                data_use_modifier="DUO:0000045",
+                data_use_modifier=["DUO:0000045"],
             )
         study = StudyFactory(
             handle=self.h("Study", key),
@@ -233,6 +264,9 @@ class ScaledScenario:
                 ("clinical", "Clinical assessment"),
                 ("blood", "Blood draw"),
                 ("wgs", "Whole genome sequencing"),
+                ("rnaseq", "RNA sequencing"),
+                ("long_read", "Long-read sequencing"),
+                ("snp_array", "SNP genotyping array"),
             )
         }
         baseline = EncounterDefinitionFactory(
@@ -440,6 +474,7 @@ class ScaledScenario:
             quantity_unit="ucum:ml",
         )
         self.aliquots(f"{key}-blood", blood, dna=False)
+        self.rnaseq(ctx, key, subject, blood)
         if r.random() >= bio["dna"]:
             return None
         dna = SampleFactory(
@@ -460,17 +495,95 @@ class ScaledScenario:
                 if r.random() < 0.3
                 else ["MS:1000568"],
             )
-            AssayFactory(
-                handle=self.h("Assay", f"{key}-wgs"),
+            GenomicsAssayFactory(  # WGS: a GenomicsAssay since CAM 0.3
+                handle=self.h("GenomicsAssay", f"{key}-wgs"),
                 scope=ctx.study,
                 activity=ctx.activities["wgs"],
                 assay_type=WGS_ASSAY,
                 subject_id=[subject],
                 sample_id=[dna],
                 file_id=[cram],
+                **self.read_group("GenomicsAssay", key),
             )
             ctx.files.append(cram)
+        self.dna_assays(ctx, key, subject, dna)
         return dna
+
+    # Each assay type below draws from its own RNG, so turning one on or off (or
+    # changing its rate) never changes the other records.
+
+    def rnaseq(self, ctx: StudyContext, key: str, subject: Any, blood: Any) -> None:
+        rate = self.c["files"].get("rnaseq_per_blood", 0)
+        if self.rng("TranscriptomicsAssay", key, "rnaseq").random() >= rate:
+            return
+        bam = FileFactory(
+            handle=self.h("File", f"{key}-rnaseq-bam"),
+            scope=ctx.study,
+            kind=self.kind_bundle(FORMATS["bam"], RNASEQ_TOPIC),
+            subject_id=[subject],
+            sample_id=[blood],
+        )
+        TranscriptomicsAssayFactory(
+            handle=self.h("TranscriptomicsAssay", f"{key}-rnaseq"),
+            scope=ctx.study,
+            activity=ctx.activities["rnaseq"],
+            assay_type=RNASEQ_ASSAY,
+            subject_id=[subject],
+            sample_id=[blood],
+            file_id=[bam],
+            **self.read_group("TranscriptomicsAssay", key),
+        )
+        ctx.files.append(bam)
+
+    def dna_assays(self, ctx: StudyContext, key: str, subject: Any, dna: Any) -> None:
+        files = self.c["files"]
+        if self.rng("SequencingAssay", key, "long_read").random() < files.get(
+            "long_read_per_dna", 0
+        ):
+            reads = FileFactory(
+                handle=self.h("File", f"{key}-hifi-reads"),
+                scope=ctx.study,
+                kind=self.kind_bundle(FORMATS["bam"], SEQUENCING_TOPIC),
+                subject_id=[subject],
+                sample_id=[dna],
+            )
+            SequencingAssayFactory(  # PacBio HiFi; the instrument enum has no PacBio value
+                handle=self.h("SequencingAssay", f"{key}-hifi"),
+                scope=ctx.study,
+                activity=ctx.activities["long_read"],
+                assay_type=DNA_SEQ_ASSAY,
+                platform=SMRT,
+                instrument_model=None,
+                sequencing_mode=CCS,
+                is_paired_end=False,
+                total_reads=self.rng("SequencingAssay", key, "reads").randint(
+                    3 * 10**6, 8 * 10**6
+                ),
+                subject_id=[subject],
+                sample_id=[dna],
+                file_id=[reads],
+            )
+            ctx.files.append(reads)
+        if self.rng("Assay", key, "snp_array").random() < files.get(
+            "snp_array_per_dna", 0
+        ):
+            idat = FileFactory(
+                handle=self.h("File", f"{key}-snp-array"),
+                scope=ctx.study,
+                kind=self.kind_bundle(FORMATS["idat"], POLYMORPHISM_TOPIC),
+                subject_id=[subject],
+                sample_id=[dna],
+            )
+            AssayFactory(
+                handle=self.h("Assay", f"{key}-snp-array"),
+                scope=ctx.study,
+                activity=ctx.activities["snp_array"],
+                assay_type=SNP_ARRAY_ASSAY,
+                subject_id=[subject],
+                sample_id=[dna],
+                file_id=[idat],
+            )
+            ctx.files.append(idat)
 
     def aliquots(self, key: str, sample: Any, dna: bool) -> None:
         bio = self.c["biospecimen"]

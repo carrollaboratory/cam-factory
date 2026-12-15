@@ -1,0 +1,11 @@
+transcriptomicsassay_assay_id,external_id
+di-06jca3xq42,https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0006-father-rnaseq
+di-2izmbwf21i,https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0003-proband-rnaseq
+di-5t9wtg4dfn,https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0012-proband-rnaseq
+di-crasecn9p2,https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0004-father-rnaseq
+di-eg9up5x700,https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0002-proband-rnaseq
+di-k59lmfshxk,https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0011-mother-rnaseq
+di-nvwow0b3rz,https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0010-proband-rnaseq
+di-o7cll5v0dg,https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-returning-s01-f0005-proband-rnaseq
+di-pl0j3oioax,https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0003-mother-rnaseq
+di-v4fhtfkke0,https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0011-proband-rnaseq

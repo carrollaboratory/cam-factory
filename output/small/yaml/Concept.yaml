@@ -12,7 +12,6 @@
   vocabulary_prefix: CAMO
   concept_code: '0000007'
   display: Proband Only
-  definition: This family study includes only one or more probands.
 - concept_curie: CAMO:0000010
   vocabulary_prefix: CAMO
   concept_code: '0000010'
@@ -53,6 +52,11 @@
   concept_code: '0000025'
   display: Non-Participant
   definition: An individual not directly participating in a study, eg, the subject of a reported family history.
+- concept_curie: CAMO:0000030
+  vocabulary_prefix: CAMO
+  concept_code: '0000030'
+  display: Circular Consensus Sequencing (CCS)
+  definition: Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb).
 - concept_curie: CDCREC:1002-5
   vocabulary_prefix: CDCREC
   concept_code: 1002-5
@@ -110,11 +114,26 @@
   concept_code: data_0863
   display: Sequence alignment
   definition: Alignment of multiple molecular sequences.
+- concept_curie: edam:data_3110
+  vocabulary_prefix: edam
+  concept_code: data_3110
+  display: Raw microarray data
+  definition: Raw data (typically MIAME-compliant) for hybridisations from a microarray experiment.
+- concept_curie: edam:data_3494
+  vocabulary_prefix: edam
+  concept_code: data_3494
+  display: DNA sequence
+  definition: A DNA sequence.
 - concept_curie: edam:data_3498
   vocabulary_prefix: edam
   concept_code: data_3498
   display: Sequence variations
   definition: Data on gene sequence variations resulting large-scale genotyping and DNA sequencing projects.
+- concept_curie: edam:format_2572
+  vocabulary_prefix: edam
+  concept_code: format_2572
+  display: BAM
+  definition: BAM format, the binary, BGZF-formatted compressed version of SAM format for alignment of nucleotide sequences (e.g. sequencing reads) to (a) reference sequence(s). May contain base-call and alignment qualities and other data.
 - concept_curie: edam:format_3016
   vocabulary_prefix: edam
   concept_code: format_3016
@@ -130,6 +149,11 @@
   concept_code: format_3475
   display: TSV
   definition: Tabular data represented as tab-separated values in a text file.
+- concept_curie: edam:format_3578
+  vocabulary_prefix: edam
+  concept_code: format_3578
+  display: IDAT
+  definition: Proprietary file format for (raw) BeadArray data used by genomewide profiling platforms from Illumina Inc. This format is output directly from the scanner and stores summary intensities for each probe-type on an array.
 - concept_curie: edam:topic_0199
   vocabulary_prefix: edam
   concept_code: topic_0199
@@ -140,6 +164,16 @@
   concept_code: topic_0625
   display: Genotype and phenotype
   definition: The study of genetic constitution of a living entity, such as an individual, and organism, a cell and so on, typically with respect to a particular observable phenotypic traits, or resources concerning such traits, which might be an aspect of biochemistry, physiology, morphology, anatomy, development and so on.
+- concept_curie: edam:topic_2885
+  vocabulary_prefix: edam
+  concept_code: topic_2885
+  display: DNA polymorphism
+  definition: DNA polymorphism.
+- concept_curie: edam:topic_3168
+  vocabulary_prefix: edam
+  concept_code: topic_3168
+  display: Sequencing
+  definition: The determination of complete (typically nucleotide) sequences, including those of genomes (full genome sequencing, de novo sequencing and resequencing), amplicons and transcriptomes.
 - concept_curie: edam:topic_3170
   vocabulary_prefix: edam
   concept_code: topic_3170
@@ -266,6 +300,10 @@
   vocabulary_prefix: loinc
   concept_code: 8302-2
   display: Body Height
+- concept_curie: loinc:LA26806-2
+  vocabulary_prefix: loinc
+  concept_code: LA26806-2
+  display: GRCh38
 - concept_curie: mesh:D001520
   vocabulary_prefix: mesh
   concept_code: D001520
@@ -320,6 +358,36 @@
   concept_code: '1000569'
   display: SHA-1
   definition: SHA-1 (Secure Hash Algorithm-1) is a cryptographic hash function designed by the National Security Agency (NSA). It is also used to verify file integrity. Since 2011 it has been deprecated by the NIST as a U. S. government standard.
+- concept_curie: NCIT:C101294
+  vocabulary_prefix: NCIT
+  concept_code: C101294
+  display: Whole Genome Sequencing
+  definition: A procedure that can determine the DNA sequence for nearly the entire genome of an individual.
+- concept_curie: NCIT:C146817
+  vocabulary_prefix: NCIT
+  concept_code: C146817
+  display: Illumina Sequencing
+  definition: Illumina Sequencing
+- concept_curie: NCIT:C146819
+  vocabulary_prefix: NCIT
+  concept_code: C146819
+  display: SMRT Sequencing
+  definition: SMRT Sequencing
+- concept_curie: NCIT:C150428
+  vocabulary_prefix: NCIT
+  concept_code: C150428
+  display: First-strand Library Sequencing
+  definition: Directional sequencing, where the first read (or the only read in case of single end reads) is from the complement strand.
+- concept_curie: NCIT:C163988
+  vocabulary_prefix: NCIT
+  concept_code: C163988
+  display: Poly-A Enriched Genomic Library
+  definition: A genomic library where the sample has been subjected to enrichment via binding to immobilized poly-T oligonucleotides, which will preferentially isolate polyadenylated (poly-A) RNAs.
+- concept_curie: NCIT:C192768
+  vocabulary_prefix: NCIT
+  concept_code: C192768
+  display: RNA Sequence Analysis
+  definition: The determination of the sequence of purines and pyrimidines in a sample containing ribonucleic acid (RNA).
 - concept_curie: NCIT:C199314
   vocabulary_prefix: NCIT
   concept_code: C199314
@@ -340,6 +408,11 @@
   concept_code: '0000257'
   display: DNA extraction
   definition: A DNA extraction is a nucleic acid extraction where the desired output material is DNA.
+- concept_curie: OBI:0000626
+  vocabulary_prefix: OBI
+  concept_code: '0000626'
+  display: DNA sequencing assay
+  definition: A sequencing assay which determines information on the sequence of a DNA molecule.
 - concept_curie: OBI:0000819
   vocabulary_prefix: OBI
   concept_code: '0000819'
@@ -355,11 +428,26 @@
   concept_code: '0001051'
   display: DNA extract
   definition: The output of an extraction process in which DNA molecules are purified in order to exclude DNA from organellas.
+- concept_curie: OBI:0002031
+  vocabulary_prefix: OBI
+  concept_code: '0002031'
+  display: genotyping by SNP array assay
+  definition: A genotyping by array assay that uses SNP array technology.
 - concept_curie: OBI:0002117
   vocabulary_prefix: OBI
   concept_code: '0002117'
   display: whole genome sequencing assay
   definition: A DNA sequencing assay that intends to provide information about the sequence of an entire genome of an organism.
+- concept_curie: OBI:0002129
+  vocabulary_prefix: OBI
+  concept_code: '0002129'
+  display: Illumina HiSeq X Ten
+  definition: A DNA sequencer that consists of a set of 10 HiSeq X Sequencing Systems.
+- concept_curie: OBI:0003090
+  vocabulary_prefix: OBI
+  concept_code: '0003090'
+  display: bulk RNA-seq assay
+  definition: A transcription profiling by RNA sequencing assay in which the sample that is sequenced is derived from a collection of cells, such as a tissue sample or entire cell culture, and therefore provides results representative of the aggregate of sample cells.
 - concept_curie: snomedct:103328004
   vocabulary_prefix: snomedct
   concept_code: '103328004'

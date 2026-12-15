@@ -27,6 +27,8 @@ def test_csv_and_yaml_exports(session: Session, tmp_path: Path) -> None:
     assert rows == sorted(rows, key=lambda r: r[0])  # sorted by PK
     blood = next(r for r in rows if r[0] == data["blood"].sample_id)
     assert blood[header.index("parent_sample_id")] == ""  # NULL -> empty
+    genomics = list(csv.DictReader((tmp_path / "csv" / "genomicsassay.csv").open()))
+    assert {r["is_paired_end"] for r in genomics} == {"true"}  # booleans lowercase
     concepts = (tmp_path / "csv" / "concept.csv").read_text()
     assert ",0000024," in concepts  # leading zeros survive
 

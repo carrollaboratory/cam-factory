@@ -1,0 +1,4 @@
+genomicsassay_assay_id,external_id
+di-891qkzc59i,https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-mother-wgs
+di-itp7fw71qy,https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-proband-wgs
+di-ymmoyu5ukx,https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-father-wgs

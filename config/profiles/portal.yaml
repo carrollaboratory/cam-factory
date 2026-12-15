@@ -32,6 +32,10 @@ files:
   cram_per_dna: 0.9
   family_vcf: 0.7
   clinical_table: true
+  # one assay of each other type (DESIGN §8): its own file, ActivityDefinition and assay table
+  rnaseq_per_blood: 0.25     # TranscriptomicsAssay (RNA-seq) + BAM per blood sample
+  long_read_per_dna: 0.1    # plain SequencingAssay (PacBio HiFi, CCS) + reads BAM per DNA sample
+  snp_array_per_dna: 0.15    # plain Assay (SNP genotyping array) + IDAT per DNA sample
 
 full_reference: true        # load every vocab_content concept, not just the used ones
 record_build_time: true     # not committed, so a timing value is fine here

@@ -183,7 +183,7 @@ derive this mapping from SchemaView, don't hard-code it. The schema's
 | EncounterDefinition | encounter_definition_id | pd (PlanDefinition) |
 | ActivityDefinition | activity_definition_id | ad (ActivityDefinition) |
 | File | file_id | dr (DocumentReference) |
-| Assay | assay_id | di (DiagnosticReport) |
+| Assay, SequencingAssay, GenomicsAssay, TranscriptomicsAssay | assay_id | di (DiagnosticReport); one table per class (MODEL_ISSUES #28) |
 | Dataset | dataset_id | ls (List) |
 | Person | person_id | pn (Person) |
 
@@ -277,7 +277,8 @@ rows. Each rule has an ID so failures are easy to reference.
   generate orphans. A derived sample shares its parent's collection and subject.
 - **R5 Family coherence**: both ends of every `FamilyRelationship` are members of
   the same Family via `FamilyMembership`; no self-relationships.
-- **R6 Linkage consistency**: if a File or Assay links a Sample, it also links
+- **R6 Linkage consistency**: if a File or an Assay (any of the four assay
+  tables) links a Sample, it also links
   that Sample's Subject. If a SubjectAssertion has an `encounter_id`, the
   Encounter's subject equals the assertion's subject. `Sample.subject_id`
   equals the subject of its collection's encounter.
@@ -399,7 +400,12 @@ present, otherwise from a small `config/vocabularies_extra.yaml`.
 - **small / portal** (`scenarios/scaled.py`) are driven by
   `config/profiles/*.yaml`: number of studies, subjects per study, family
   structure mix (trio / duo / singleton), probabilities and Poisson means for
-  encounters, assertions, samples, files, and assays per subject.
+  encounters, assertions, samples, files, and assays per subject. Each assay
+  table gets data: WGS GenomicsAssays with CRAMs, and per-sample rates
+  (`files.rnaseq_per_blood`, `long_read_per_dna`, `snp_array_per_dna`) for
+  RNA-seq TranscriptomicsAssays, PacBio HiFi SequencingAssays and SNP-array
+  Assays, each with its own file, ActivityDefinition and RNG stream. Illumina
+  assays carry seeded flow cell and lane values (MODEL_ISSUES #27).
 
 ### 8.1 Tiny scenario (target ≈220 non-reference rows, about a third of them `*_external_id`)
 
@@ -407,8 +413,10 @@ Designed so every FHIR mapping path and every nullable/edge branch is exercised
 at least once.
 
 - **Program**: INCLUDE.
-- **Access policies (2)**: controlled (DS, disease limitation Down syndrome, one
-  modifier) and open (GRU).
+- **Access policies (2, plus the Farm's)**: controlled (DS; disease limitation
+  as source code, source text and the Down syndrome concept; one modifier) and
+  open (GRU, one modifier). Modifiers are a join table since CAM 0.3. Every
+  File's `file_content_access_policy_id` is its own policy.
 - **Study S1 "Trio study"** (controlled): StudyMetadata, DOI, 1 Publication,
   2 Investigators (PI, contact), 1 VirtualBiorepository, external IDs.
 - **Study S2** (open), `parent_study = S1`, minimal metadata.
@@ -431,7 +439,12 @@ at least once.
 - **Files (5)**: 3 CRAM (one per DNA sample), 1 joint VCF linked to all 3
   subjects and samples, 1 clinical TSV linked to subjects only. Each has MD5; one
   also has SHA-1. Hash values are the real digest of a deterministic string.
-- **Assays (3)**: WGS per DNA sample, linked to sample, subject, and CRAM.
+- **Assays (6)**, one per assay table at least (each class has its own table):
+  3 GenomicsAssay (WGS per DNA sample, linked to sample, subject and CRAM, with
+  seeded metrics; one carries a flow cell and lane), 1 TranscriptomicsAssay
+  (RNA-seq of the proband's blood, no file), 1 plain SequencingAssay (the
+  mother's PacBio HiFi, `sequencing_mode` CCS, no instrument), 1 plain Assay
+  (the proband's SNP array). `quality_scale` stays unset (MODEL_ISSUES #26).
 - **Dataset (1)**: S1 files, DOI, publication.
 - **Farm (umbrella study) + Person (1)**: Person derives from Record, so it
   needs a study. It belongs to an umbrella "Farm" Study with its own open
@@ -524,8 +537,8 @@ All written under `output/<profile>/`, sorted and formatted for stable diffs.
 the warehouse schema. File name and header are the lowercase warehouse names
 (`study_program.csv`, `study_study_id`), header in model column order, rows
 sorted by PK (enum columns are text there, so they sort as text, not in enum
-declaration order), NULL written as empty, UTF-8, `\n` line endings, RFC 4180
-quoting. The CSVs are enough to load DuckDB (ACR runs on DuckDB in Terra); no
+declaration order), NULL written as empty, booleans as `true`/`false`, UTF-8,
+`\n` line endings, RFC 4180 quoting. The CSVs are enough to load DuckDB (ACR runs on DuckDB in Terra); no
 `.duckdb` file is produced.
 
 **dbt properties** are not produced here (Q10). The-caddie's `gen-dbtmodel`

@@ -5,7 +5,7 @@ fully synthetic: no real people, studies or samples.
 
 ## Getting it
 
-- **tiny** (~330 rows) and **small** (~2,100 rows): in this repo under
+- **tiny** (~380 rows) and **small** (~2,500 rows): in this repo under
   `output/<profile>/`, and as release archives (`cam-testdata-<profile>-<model version>.tar.gz`).
 - **portal** (~75,000 rows, 5 studies, ~1,700 subjects, full reference
   vocabulary): release archive only.
@@ -47,26 +47,30 @@ tables and its tests pass on this data.
 
 ## Schema overview
 
-77 tables in `cam` (in the overview below, the CamelCase names are the LinkML
+93 tables in `cam` (in the overview below, the CamelCase names are the LinkML
 classes; the tables are the same names lowercased):
 
-- **24 entity tables**:
+- **27 entity tables**:
   - Study and access: AccessPolicy, Study, StudyMetadata, VirtualBiorepository, DOI, Investigator, Publication
   - Participants: Subject, Demographics, Family, FamilyMembership, FamilyRelationship
   - Clinical: EncounterDefinition, ActivityDefinition, Encounter, SubjectAssertion
   - Biospecimens: BiospecimenCollection, Sample, Aliquot
-  - Data: File, HashDigest, Assay, Dataset
+  - Data: File, HashDigest, Assay, SequencingAssay, GenomicsAssay (WGS/WXS),
+    TranscriptomicsAssay (RNA-seq), Dataset. The assay subclasses each have their
+    own table with Assay's columns plus their own; an assay is in exactly one.
   - Linking: Person (one individual across studies)
-- **48 join tables** for multivalued slots, named `<class>_<slot>`:
+- **61 join tables** for multivalued slots, named `<class>_<slot>`:
   - `*_external_id` on every record (external IDs are URIs)
   - entity links: `Study_principal_investigator`, `File_subject_id`, `Assay_file_id`, …
-  - coded values: `Demographics_race`, `SubjectAssertion_concept`, `StudyMetadata_study_design`, …
+  - coded values: `AccessPolicy_data_use_modifier`, `Demographics_race`, `SubjectAssertion_concept`, `StudyMetadata_study_design`, …
 - **5 reference tables**: `Vocabulary`, `Concept` (every coded value used
   resolves to a Concept row with a display string), and `Synonym`,
   `ConceptRelationship`, `DeprecatedConcept` (empty).
 
 Most records carry `study_id` and `access_policy_id` (the Record mixin), and
-children always share their parent's study. Typical paths:
+children always share their parent's study. Files also carry
+`file_content_access_policy_id`, the policy for the file's content as opposed
+to its metadata; in this data it's always the file's own policy. Typical paths:
 
 ```
 Study ─< Subject ─< Encounter ─< BiospecimenCollection ─< Sample ─< Aliquot
@@ -117,7 +121,7 @@ resource, a hyphen, and 10 characters of `[0-9a-z]`. `manifest.json` →
 | `pd` | PlanDefinition | EncounterDefinition.encounter_definition_id |
 | `ad` | ActivityDefinition | ActivityDefinition.activity_definition_id |
 | `dr` | DocumentReference | File.file_id |
-| `di` | DiagnosticReport | Assay.assay_id |
+| `di` | DiagnosticReport | assay_id of Assay, SequencingAssay, GenomicsAssay, TranscriptomicsAssay (union all four) |
 | `ls` | List | Dataset.dataset_id |
 | `pn` | Person | Person.person_id |
 

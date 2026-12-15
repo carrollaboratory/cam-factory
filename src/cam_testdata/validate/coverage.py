@@ -10,6 +10,7 @@ from sqlalchemy import Connection, Table, exists, func, select
 
 from cam_testdata import db
 from cam_testdata.factories.base import ABSENT, PRESENT
+from cam_testdata.schema_introspect import get_model
 
 NON_PARTICIPANT = "CAMO:0000025"
 UNKNOWN = "snomedct:261665006"
@@ -169,19 +170,72 @@ def file_with_two_hashes(conn: Connection) -> list[str]:
     )
 
 
-def assay_links_subject_sample_file(conn: Connection) -> list[str]:
-    a, su, sa, fi = (
-        _t("Assay"),
-        _t("Assay_subject_id"),
-        _t("Assay_sample_id"),
-        _t("Assay_file_id"),
+def assay_classes() -> list[str]:
+    """Assay and its is_a descendants: each has its own table (no inheritance)."""
+    model = get_model()
+    return sorted(
+        c for c in model.sv.class_descendants("Assay") if c in model.table_classes
     )
+
+
+def assay_links_subject_sample_file(conn: Connection) -> list[str]:
+    keys: list[str] = []
+    for cls in assay_classes():
+        a = _t(cls)
+        owner = f"{cls}_assay_id"
+        su, sa, fi = (
+            _t(f"{cls}_{slot}") for slot in ("subject_id", "sample_id", "file_id")
+        )
+        keys += _keys(
+            conn,
+            select(a.c.assay_id).where(
+                exists().where(su.c[owner] == a.c.assay_id),
+                exists().where(sa.c[owner] == a.c.assay_id),
+                exists().where(fi.c[owner] == a.c.assay_id),
+            ),
+        )
+    return sorted(keys)
+
+
+def genomics_assay_metrics(conn: Connection) -> list[str]:
+    g = _t("GenomicsAssay")
     return _keys(
         conn,
-        select(a.c.assay_id).where(
-            exists().where(su.c.Assay_assay_id == a.c.assay_id),
-            exists().where(sa.c.Assay_assay_id == a.c.assay_id),
-            exists().where(fi.c.Assay_assay_id == a.c.assay_id),
+        select(g.c.assay_id).where(
+            g.c.mean_depth.is_not(None), g.c.experiment_strategy.is_not(None)
+        ),
+    )
+
+
+def transcriptomics_assay_library(conn: Connection) -> list[str]:
+    t = _t("TranscriptomicsAssay")
+    return _keys(
+        conn,
+        select(t.c.assay_id).where(
+            t.c.library_strand.is_not(None), t.c.library_selection.is_not(None)
+        ),
+    )
+
+
+def long_read_sequencing_assay(conn: Connection) -> list[str]:
+    """A plain SequencingAssay (no subclass) with a long-read sequencing_mode."""
+    s = _t("SequencingAssay")
+    return _keys(conn, select(s.c.assay_id).where(s.c.sequencing_mode.is_not(None)))
+
+
+def plain_assay(conn: Connection) -> list[str]:
+    """An Assay that isn't sequencing: the base table still gets rows."""
+    return _keys(conn, select(_t("Assay").c.assay_id))
+
+
+def policy_disease_limitation(conn: Connection) -> list[str]:
+    p = _t("AccessPolicy")
+    return _keys(
+        conn,
+        select(p.c.access_policy_id).where(
+            p.c.disease_limitation_concept.is_not(None),
+            p.c.disease_limitation_source_code.is_not(None),
+            p.c.disease_limitation_source_text.is_not(None),
         ),
     )
 
@@ -238,6 +292,11 @@ FEATURES: dict[str, Feature] = {
         file_subjects_only,
         file_with_two_hashes,
         assay_links_subject_sample_file,
+        genomics_assay_metrics,
+        transcriptomics_assay_library,
+        long_read_sequencing_assay,
+        plain_assay,
+        policy_disease_limitation,
         dataset_with_doi_and_publication,
         person_record,
         person_across_studies,

@@ -273,12 +273,18 @@ def r5_family_coherence(conn: Connection, model: Model) -> list[Violation]:
 def r6_linkage(conn: Connection, model: Model) -> list[Violation]:
     out: list[Violation] = []
     sample = _t(model, "Sample")
-    for cls in ("File", "Assay"):
+    # every class linking samples and subjects through join tables (File, Assay
+    # and its subclasses)
+    for cls in model.table_classes:
+        slots = model.slots(cls)
+        if "sample_id" not in slots or "subject_id" not in slots:
+            continue
         s_store, p_store = (
             model.storage(cls, "sample_id"),
             model.storage(cls, "subject_id"),
         )
-        assert isinstance(s_store, JoinStorage) and isinstance(p_store, JoinStorage)
+        if not (isinstance(s_store, JoinStorage) and isinstance(p_store, JoinStorage)):
+            continue
         st, pt = s_store.table, p_store.table
         stmt = (
             select(s_store.owner_column, s_store.value_column)

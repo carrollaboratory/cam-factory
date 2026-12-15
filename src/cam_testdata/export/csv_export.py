@@ -20,6 +20,8 @@ from cam_testdata.settings import Settings
 def _cell(value: Any) -> str:
     if value is None:
         return ""
+    if isinstance(value, bool):
+        return "true" if value else "false"  # read as boolean by Postgres, DuckDB, dbt
     if isinstance(value, float):
         return repr(value)  # shortest round-tripping form, stable across runs
     return str(value)

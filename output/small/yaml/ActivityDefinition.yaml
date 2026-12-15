@@ -1,3 +1,9 @@
+- activity_definition_id: ad-1yrfxczm23
+  name: RNA sequencing
+  external_id:
+  - https://example.org/cam-testdata/small/ActivityDefinition/s02-rnaseq
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
 - activity_definition_id: ad-4b1di32cvz
   name: Whole genome sequencing
   external_id:
@@ -22,6 +28,18 @@
   - https://example.org/cam-testdata/small/ActivityDefinition/s02-clinical
   access_policy_id: co-yly4xno8c0
   study_id: sd-2lx98atcp0
+- activity_definition_id: ad-ml3u7ib0d9
+  name: Long-read sequencing
+  external_id:
+  - https://example.org/cam-testdata/small/ActivityDefinition/s02-long_read
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
+- activity_definition_id: ad-r1t90t7s00
+  name: SNP genotyping array
+  external_id:
+  - https://example.org/cam-testdata/small/ActivityDefinition/s02-snp_array
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
 - activity_definition_id: ad-rnprvso173
   name: Clinical assessment
   external_id:
@@ -32,5 +50,23 @@
   name: Blood draw
   external_id:
   - https://example.org/cam-testdata/small/ActivityDefinition/s01-blood
+  access_policy_id: co-tam2ciyi45
+  study_id: sd-3s8wpdnf71
+- activity_definition_id: ad-stpfly5fo7
+  name: SNP genotyping array
+  external_id:
+  - https://example.org/cam-testdata/small/ActivityDefinition/s01-snp_array
+  access_policy_id: co-tam2ciyi45
+  study_id: sd-3s8wpdnf71
+- activity_definition_id: ad-x5ubww6slu
+  name: RNA sequencing
+  external_id:
+  - https://example.org/cam-testdata/small/ActivityDefinition/s01-rnaseq
+  access_policy_id: co-tam2ciyi45
+  study_id: sd-3s8wpdnf71
+- activity_definition_id: ad-zurd182jco
+  name: Long-read sequencing
+  external_id:
+  - https://example.org/cam-testdata/small/ActivityDefinition/s01-long_read
   access_policy_id: co-tam2ciyi45
   study_id: sd-3s8wpdnf71

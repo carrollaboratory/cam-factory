@@ -126,6 +126,9 @@ bundles:
     - {File.format: edam:format_1930, File.data_type: edam:data_3494, File.data_category: edam:topic_3673, File.file_extension: .fastq.gz}   # FASTQ reads
     - {File.format: edam:format_3475, File.data_category: edam:topic_0625, File.file_extension: .tsv}                                         # clinical table
     - {File.format: edam:format_3578, File.data_category: edam:topic_3173, File.file_extension: .idat}                                        # methylation array
+    - {File.format: edam:format_2572, File.data_type: edam:data_0863, File.data_category: edam:topic_3170, File.file_extension: .bam}         # RNA-seq alignment
+    - {File.format: edam:format_2572, File.data_type: edam:data_3494, File.data_category: edam:topic_3168, File.file_extension: .hifi_reads.bam}   # long-read (HiFi) reads
+    - {File.format: edam:format_3578, File.data_type: edam:data_3110, File.data_category: edam:topic_2885, File.file_extension: .idat}        # SNP genotyping array
   measurements:
     - {SubjectAssertion.concept: loinc:8302-2, SubjectAssertion.value_unit: ucum:cm, min: 45, max: 200}       # Body Height
     - {SubjectAssertion.concept: loinc:29463-7, SubjectAssertion.value_unit: ucum:kg, min: 2, max: 150}      # Body Weight

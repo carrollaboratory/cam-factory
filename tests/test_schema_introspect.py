@@ -23,6 +23,9 @@ EXPECTED_GLOBAL_IDS = {
     "ActivityDefinition": ("activity_definition_id", ("ad",)),
     "File": ("file_id", ("dr",)),
     "Assay": ("assay_id", ("di",)),
+    "GenomicsAssay": ("assay_id", ("di",)),  # Assay subclasses (CAM 0.3)
+    "SequencingAssay": ("assay_id", ("di",)),
+    "TranscriptomicsAssay": ("assay_id", ("di",)),
     "Dataset": ("dataset_id", ("ls",)),
     "Person": ("person_id", ("pn",)),
 }

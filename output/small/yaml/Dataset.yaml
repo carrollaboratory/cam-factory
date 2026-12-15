@@ -2,27 +2,40 @@
   name: NeighNeigh Equine data release 5
   do_id: https://doi.org/10.5072/cam-testdata.grdggrel
   file_id:
+  - dr-1edr5zycs7
   - dr-57nzhcprk0
   - dr-6rz35r1dcn
   - dr-7cmrrchrb2
   - dr-9gn7m31rwj
+  - dr-a646k39w4v
   - dr-am7lr2y8ef
+  - dr-bwpj4xsv97
   - dr-czqmekc4k9
+  - dr-da1l8qnc4u
   - dr-dv899gzt40
+  - dr-fb5r2gqpkq
   - dr-gfqyfal0g4
+  - dr-i5ngklk1au
   - dr-jttmffjdeu
   - dr-ko8n1f4o85
   - dr-kxejd1xust
   - dr-l4caxcumdx
+  - dr-lb7czn3uvn
+  - dr-lfd2ffwz7e
   - dr-lix3bceyj5
+  - dr-mkn4epe5c0
   - dr-nt2q04ykzv
   - dr-pl4h7luiyj
   - dr-q8dppwlx74
   - dr-rthti3h8qh
+  - dr-s6g0aglj4v
   - dr-u9la8l8rae
   - dr-vqp87va56v
   - dr-wjooqqfn1g
   - dr-wyy6htjq29
+  - dr-yayajfc9i6
+  - dr-yfikl8pkvb
+  - dr-z2ep1dtny2
   - dr-zmk9npxmdg
   publication:
   - bibliographic_reference: Baa F, Neigh E, Neigh N. Social behavior in sheep varies with the season. J Barnyard Sci. 2020;28(10):167-174.
@@ -39,14 +52,22 @@
   do_id: https://doi.org/10.5072/cam-testdata.jiktz896
   file_id:
   - dr-3ay88rjpq7
+  - dr-4i1ocaghm9
+  - dr-4x0djz0v9g
   - dr-5u4yj6t1qz
   - dr-a5t68p77a3
   - dr-ay99mw28h9
   - dr-fdxdtru8l2
   - dr-fpe7cm9118
+  - dr-h3cznz0cii
   - dr-l2tutwpe1u
+  - dr-m3hvhbjfcp
+  - dr-p5qqgqi01e
   - dr-pasezan1az
+  - dr-r0ne5bv7k4
+  - dr-rqz27f28ok
   - dr-w6fcc1x2x3
+  - dr-yquublihfe
   publication:
   - bibliographic_reference: Meow M, Hum B, Cluck C. Coat color in llamas tracks with diet. Proc Farmstead Soc. 2022;3(5):29-40.
     external_id:

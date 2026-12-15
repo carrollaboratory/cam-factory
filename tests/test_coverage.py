@@ -20,6 +20,11 @@ def test_every_feature_shows_up_in_the_valid_dataset(session: Session) -> None:
     assert found["file_with_two_hashes"] == [data["cram"].file_id]
     assert found["file_subjects_only"] == [data["tsv"].file_id]
     assert found["assay_links_subject_sample_file"] == [data["assay"].assay_id]
+    assert found["plain_assay"] == [data["assay"].assay_id]
+    assert found["genomics_assay_metrics"] == [data["wgs"].assay_id]
+    assert found["transcriptomics_assay_library"] == [data["rnaseq"].assay_id]
+    assert found["long_read_sequencing_assay"] == [data["hifi"].assay_id]
+    assert found["policy_disease_limitation"] == [data["ap"].access_policy_id]
     assert (
         found["person_record"]
         == found["person_across_studies"]

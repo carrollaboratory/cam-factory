@@ -1,0 +1,280 @@
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S01-F0006-FATHER-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 99373471
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: HWJWRDSXY
+  lane_number: 2
+  assay_id: di-06jca3xq42
+  subject_id:
+  - pt-9gk8jq9c8a
+  sample_id:
+  - bs-mmwh4u6xgb
+  file_id:
+  - dr-p5qqgqi01e
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-x5ubww6slu
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0006-father-rnaseq
+  access_policy_id: co-tam2ciyi45
+  study_id: sd-3s8wpdnf71
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S02-F0003-PROBAND-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 52258683
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: H8H5ZDSXY
+  lane_number: 4
+  assay_id: di-2izmbwf21i
+  subject_id:
+  - pt-9mylk1ozmd
+  sample_id:
+  - bs-8yrxmmgyc3
+  file_id:
+  - dr-fb5r2gqpkq
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-1yrfxczm23
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0003-proband-rnaseq
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S01-F0012-PROBAND-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 78362192
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: H3H4ZDSXY
+  lane_number: 1
+  assay_id: di-5t9wtg4dfn
+  subject_id:
+  - pt-z07ixekmp1
+  sample_id:
+  - bs-q5a6b9u1zn
+  file_id:
+  - dr-rqz27f28ok
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-x5ubww6slu
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0012-proband-rnaseq
+  access_policy_id: co-tam2ciyi45
+  study_id: sd-3s8wpdnf71
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S02-F0004-FATHER-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 86507410
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: HK56DDSXY
+  lane_number: 2
+  assay_id: di-crasecn9p2
+  subject_id:
+  - pt-yuolgzovn5
+  sample_id:
+  - bs-lvyp2a2swe
+  file_id:
+  - dr-a646k39w4v
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-1yrfxczm23
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0004-father-rnaseq
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S01-F0002-PROBAND-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 81685858
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: H4VU9DSXY
+  lane_number: 3
+  assay_id: di-eg9up5x700
+  subject_id:
+  - pt-p8lz6kia0j
+  sample_id:
+  - bs-8w1pmyml8t
+  file_id:
+  - dr-4i1ocaghm9
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-x5ubww6slu
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0002-proband-rnaseq
+  access_policy_id: co-tam2ciyi45
+  study_id: sd-3s8wpdnf71
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S01-F0011-MOTHER-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 93112580
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: HJHVKDSXY
+  lane_number: 1
+  assay_id: di-k59lmfshxk
+  subject_id:
+  - pt-455yp3stzr
+  sample_id:
+  - bs-xfa4h8iruu
+  file_id:
+  - dr-r0ne5bv7k4
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-x5ubww6slu
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0011-mother-rnaseq
+  access_policy_id: co-tam2ciyi45
+  study_id: sd-3s8wpdnf71
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S02-F0010-PROBAND-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 70603727
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: H9PC1DSXY
+  lane_number: 4
+  assay_id: di-nvwow0b3rz
+  subject_id:
+  - pt-2qhnztec9g
+  sample_id:
+  - bs-fgxpylqpw2
+  file_id:
+  - dr-z2ep1dtny2
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-1yrfxczm23
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0010-proband-rnaseq
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S02-RETURNING-S01-F0005-PROBAND-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 85398268
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: HUX2CDSXY
+  lane_number: 1
+  assay_id: di-o7cll5v0dg
+  subject_id:
+  - pt-g7k8bawahu
+  sample_id:
+  - bs-y8mi9al2z2
+  file_id:
+  - dr-1edr5zycs7
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-1yrfxczm23
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-returning-s01-f0005-proband-rnaseq
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S02-F0003-MOTHER-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 98880638
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: H2RQXDSXY
+  lane_number: 2
+  assay_id: di-pl0j3oioax
+  subject_id:
+  - pt-2tcvf9d0mr
+  sample_id:
+  - bs-z08ja02mb2
+  file_id:
+  - dr-lb7czn3uvn
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-1yrfxczm23
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0003-mother-rnaseq
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
+- library_strand: NCIT:C150428  # First-strand Library Sequencing
+  library_selection: NCIT:C163988  # Poly-A Enriched Genomic Library
+  library_name: LIB-S02-F0011-PROBAND-RNASEQ
+  experiment_strategy: NCIT:C192768  # RNA Sequence Analysis
+  is_paired_end: true
+  platform: NCIT:C146817  # Illumina Sequencing
+  instrument_model: OBI:0002129  # Illumina HiSeq X Ten
+  total_reads: 64726719
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: rna-seq
+  workflow_tool: kfdrc-rnaseq-workflow
+  workflow_version: v4.0.0
+  flow_cell: HJ91CDSXY
+  lane_number: 2
+  assay_id: di-v4fhtfkke0
+  subject_id:
+  - pt-54i7xpb3so
+  sample_id:
+  - bs-wjfv7ftvkq
+  file_id:
+  - dr-yfikl8pkvb
+  assay_type: OBI:0003090  # bulk RNA-seq assay
+  activity_definition_id: ad-1yrfxczm23
+  external_id:
+  - https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0011-proband-rnaseq
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0

@@ -64,7 +64,7 @@ Source: `scenarios/tiny.yaml`. IDs are minted from handles (`tiny/<Class>/<key>`
 | `ad` | 3 |
 | `bs` | 6 |
 | `co` | 3 |
-| `di` | 3 |
+| `di` | 6 |
 | `dr` | 5 |
 | `en` | 5 |
 | `fm` | 3 |
@@ -95,12 +95,17 @@ Source: `scenarios/tiny.yaml`. IDs are minted from handles (`tiny/<Class>/<key>`
 | file_multi_subject | trio1-clinical-tsv, trio1-joint-vcf |
 | file_subjects_only | trio1-clinical-tsv |
 | file_with_two_hashes | trio1-proband-cram |
+| genomics_assay_metrics | trio1-father-wgs, trio1-mother-wgs, trio1-proband-wgs |
+| long_read_sequencing_assay | trio1-mother-hifi |
 | multiple_races | trio1-proband |
 | non_participant_without_demographics | trio1-sibling |
 | numeric_assertion_ucum | trio1-proband-height |
 | person_across_studies |  |
 | person_record | trio1-proband |
+| plain_assay | trio1-proband-snp-array |
+| policy_disease_limitation | ap-controlled |
 | study_doi_cycle | s1 |
+| transcriptomics_assay_library | trio1-proband-rnaseq |
 | unavailable_aliquot | trio1-father-blood-a1 |
 | unknown_ethnicity | trio1-father |
 | unknown_sex | s2-p1 |
@@ -110,18 +115,18 @@ Source: `scenarios/tiny.yaml`. IDs are minted from handles (`tiny/<Class>/<key>`
 | table | rows |
 |---|---|
 | accesspolicy | 3 |
+| accesspolicy_data_use_modifier | 2 |
 | activitydefinition | 3 |
 | activitydefinition_external_id | 3 |
 | aliquot | 7 |
 | aliquot_external_id | 7 |
-| assay | 3 |
-| assay_external_id | 3 |
-| assay_file_id | 3 |
-| assay_sample_id | 3 |
-| assay_subject_id | 3 |
+| assay | 1 |
+| assay_external_id | 1 |
+| assay_sample_id | 1 |
+| assay_subject_id | 1 |
 | biospecimencollection | 3 |
 | biospecimencollection_external_id | 3 |
-| concept | 90 |
+| concept | 104 |
 | doi | 1 |
 | doi_external_id | 1 |
 | dataset | 1 |
@@ -147,6 +152,11 @@ Source: `scenarios/tiny.yaml`. IDs are minted from handles (`tiny/<Class>/<key>`
 | file_hash | 6 |
 | file_sample_id | 6 |
 | file_subject_id | 9 |
+| genomicsassay | 3 |
+| genomicsassay_external_id | 3 |
+| genomicsassay_file_id | 3 |
+| genomicsassay_sample_id | 3 |
+| genomicsassay_subject_id | 3 |
 | hashdigest | 6 |
 | investigator | 2 |
 | investigator_external_id | 2 |
@@ -159,6 +169,10 @@ Source: `scenarios/tiny.yaml`. IDs are minted from handles (`tiny/<Class>/<key>`
 | sample_external_id | 6 |
 | sample_processing | 3 |
 | sample_storage_method | 2 |
+| sequencingassay | 1 |
+| sequencingassay_external_id | 1 |
+| sequencingassay_sample_id | 1 |
+| sequencingassay_subject_id | 1 |
 | study | 3 |
 | studymetadata | 3 |
 | studymetadata_clinical_data_source_type | 4 |
@@ -179,6 +193,10 @@ Source: `scenarios/tiny.yaml`. IDs are minted from handles (`tiny/<Class>/<key>`
 | subjectassertion_external_id | 6 |
 | subjectassertion_value_concept | 5 |
 | subject_external_id | 5 |
+| transcriptomicsassay | 1 |
+| transcriptomicsassay_external_id | 1 |
+| transcriptomicsassay_sample_id | 1 |
+| transcriptomicsassay_subject_id | 1 |
 | virtualbiorepository | 1 |
 | virtualbiorepository_contact | 1 |
 | virtualbiorepository_external_id | 1 |

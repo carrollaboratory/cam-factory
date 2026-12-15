@@ -12,9 +12,7 @@ tiny/Aliquot/trio1-mother-dna-a1,Aliquot,alq-tmb9u0qdvt,https://example.org/cam-
 tiny/Aliquot/trio1-proband-blood-a1,Aliquot,alq-qdsvqrfurt,https://example.org/cam-testdata/tiny/Aliquot/trio1-proband-blood-a1
 tiny/Aliquot/trio1-proband-dna-a1,Aliquot,alq-grqrv6jfp2,https://example.org/cam-testdata/tiny/Aliquot/trio1-proband-dna-a1
 tiny/Aliquot/trio1-proband-dna-a2,Aliquot,alq-nyzjx7514x,https://example.org/cam-testdata/tiny/Aliquot/trio1-proband-dna-a2
-tiny/Assay/trio1-father-wgs,Assay,di-9dukh3vbqc,https://example.org/cam-testdata/tiny/Assay/trio1-father-wgs
-tiny/Assay/trio1-mother-wgs,Assay,di-se45mku9cl,https://example.org/cam-testdata/tiny/Assay/trio1-mother-wgs
-tiny/Assay/trio1-proband-wgs,Assay,di-m3z7cpc2we,https://example.org/cam-testdata/tiny/Assay/trio1-proband-wgs
+tiny/Assay/trio1-proband-snp-array,Assay,di-amesoaj6zl,https://example.org/cam-testdata/tiny/Assay/trio1-proband-snp-array
 tiny/BiospecimenCollection/trio1-father-blood-draw,BiospecimenCollection,bsc-rbwuuy21ne,https://example.org/cam-testdata/tiny/BiospecimenCollection/trio1-father-blood-draw
 tiny/BiospecimenCollection/trio1-mother-blood-draw,BiospecimenCollection,bsc-8bf58h4x9t,https://example.org/cam-testdata/tiny/BiospecimenCollection/trio1-mother-blood-draw
 tiny/BiospecimenCollection/trio1-proband-blood-draw,BiospecimenCollection,bsc-v721ubzcsj,https://example.org/cam-testdata/tiny/BiospecimenCollection/trio1-proband-blood-draw
@@ -50,6 +48,9 @@ tiny/File/trio1-mother-cram#MS:1000568,HashDigest,185892121,
 tiny/File/trio1-proband-cram,File,dr-mabd0lfbmq,https://example.org/cam-testdata/tiny/File/trio1-proband-cram
 tiny/File/trio1-proband-cram#MS:1000568,HashDigest,94578652,
 tiny/File/trio1-proband-cram#MS:1000569,HashDigest,752654469,
+tiny/GenomicsAssay/trio1-father-wgs,GenomicsAssay,di-ymmoyu5ukx,https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-father-wgs
+tiny/GenomicsAssay/trio1-mother-wgs,GenomicsAssay,di-891qkzc59i,https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-mother-wgs
+tiny/GenomicsAssay/trio1-proband-wgs,GenomicsAssay,di-itp7fw71qy,https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-proband-wgs
 tiny/Investigator/s1-contact,Investigator,184571446,https://example.org/cam-testdata/tiny/Investigator/s1-contact
 tiny/Investigator/s1-pi,Investigator,1874742071,https://example.org/cam-testdata/tiny/Investigator/s1-pi
 tiny/Person/trio1-proband,Person,pn-qhhalhdrfd,https://example.org/cam-testdata/tiny/Person/trio1-proband
@@ -60,6 +61,7 @@ tiny/Sample/trio1-mother-blood,Sample,bs-zkbwm6i1ez,https://example.org/cam-test
 tiny/Sample/trio1-mother-dna,Sample,bs-dy45fxh8vr,https://example.org/cam-testdata/tiny/Sample/trio1-mother-dna
 tiny/Sample/trio1-proband-blood,Sample,bs-1zcz596f79,https://example.org/cam-testdata/tiny/Sample/trio1-proband-blood
 tiny/Sample/trio1-proband-dna,Sample,bs-x1o5ezuit1,https://example.org/cam-testdata/tiny/Sample/trio1-proband-dna
+tiny/SequencingAssay/trio1-mother-hifi,SequencingAssay,di-dx75tcacyi,https://example.org/cam-testdata/tiny/SequencingAssay/trio1-mother-hifi
 tiny/Study/farm,Study,sd-8kurbmb04j,https://example.org/cam-testdata/tiny/Study/farm
 tiny/Study/s1,Study,sd-7hwpqzc2yr,https://studies.cows-come-home.gov/cud?id=M00M00-01
 tiny/Study/s2,Study,sd-upp74psk4k,https://example.org/cam-testdata/tiny/Study/s2
@@ -77,4 +79,5 @@ tiny/SubjectAssertion/trio1-proband-avsd,SubjectAssertion,ob-48tbqcc1jp,https://
 tiny/SubjectAssertion/trio1-proband-ds,SubjectAssertion,ob-sczo3hb6fu,https://example.org/cam-testdata/tiny/SubjectAssertion/trio1-proband-ds
 tiny/SubjectAssertion/trio1-proband-height,SubjectAssertion,ob-5h0mfs0vx9,https://example.org/cam-testdata/tiny/SubjectAssertion/trio1-proband-height
 tiny/SubjectAssertion/trio1-proband-hypothyroid-absent,SubjectAssertion,ob-bul4oi10uq,https://example.org/cam-testdata/tiny/SubjectAssertion/trio1-proband-hypothyroid-absent
+tiny/TranscriptomicsAssay/trio1-proband-rnaseq,TranscriptomicsAssay,di-rpcv9tvqwj,https://example.org/cam-testdata/tiny/TranscriptomicsAssay/trio1-proband-rnaseq
 tiny/VirtualBiorepository/s1-vbr,VirtualBiorepository,or-t6jcy1rgzy,https://example.org/cam-testdata/tiny/VirtualBiorepository/s1-vbr
