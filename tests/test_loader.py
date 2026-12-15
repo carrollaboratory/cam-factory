@@ -112,7 +112,7 @@ TINY_ENTITY_COUNTS = {
     "AccessPolicy": 3,  # controlled, open, Farm
     "ActivityDefinition": 3,
     "Aliquot": 7,
-    "Assay": 3,
+    "Assay": 1,  # SNP array; the sequencing assays are in their subclass tables
     "BiospecimenCollection": 3,
     "DOI": 1,
     "Dataset": 1,
@@ -123,15 +123,18 @@ TINY_ENTITY_COUNTS = {
     "FamilyMembership": 4,
     "FamilyRelationship": 3,
     "File": 5,
+    "GenomicsAssay": 3,  # trio WGS
     "HashDigest": 6,
     "Investigator": 2,
     "Person": 1,  # one subject so far (first study ingested)
     "Publication": 1,
+    "SequencingAssay": 1,  # long-read (HiFi)
     "Sample": 6,
     "Study": 3,  # S1, S2, Farm umbrella
     "StudyMetadata": 3,
     "Subject": 5,
     "SubjectAssertion": 6,
+    "TranscriptomicsAssay": 1,  # RNA-seq
     "VirtualBiorepository": 1,
 }
 
@@ -143,7 +146,7 @@ def test_tiny_builds_valid_and_covers_every_feature(session: Session) -> None:
     assert {
         t: n for t, n in counts.items() if t in TINY_ENTITY_COUNTS
     } == TINY_ENTITY_COUNTS
-    assert sum(counts.values()) == 242
+    assert sum(counts.values()) == 256
     assert {rule: v for rule, v in run_all(session.connection()).items() if v} == {}
     missing = set(missing_features(session.connection()))
     assert missing <= NOT_REQUIRED_IN_TINY

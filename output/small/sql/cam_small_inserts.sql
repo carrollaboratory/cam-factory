@@ -38,10 +38,21 @@ CREATE TABLE cam.accesspolicy (
     access_policy_id text NOT NULL,
     data_use_accession text,
     data_use_permission text NOT NULL,
-    data_use_modifier text,
-    disease_limitation text,
+    disease_limitation_source_code text,
+    disease_limitation_source_text text,
+    disease_limitation_concept text,
     access_description text,
     website text
+);
+
+
+--
+-- Name: accesspolicy_data_use_modifier; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.accesspolicy_data_use_modifier (
+    accesspolicy_access_policy_id text CONSTRAINT accesspolicy_data_use_modif_accesspolicy_access_policy_not_null NOT NULL,
+    data_use_modifier text NOT NULL
 );
 
 
@@ -454,6 +465,7 @@ CREATE TABLE cam.familyrelationship_external_id (
 
 CREATE TABLE cam.file (
     file_id text NOT NULL,
+    file_content_access_policy_id text NOT NULL,
     filename text,
     file_extension text NOT NULL,
     data_category text,
@@ -506,6 +518,82 @@ CREATE TABLE cam.file_sample_id (
 
 CREATE TABLE cam.file_subject_id (
     file_file_id text NOT NULL,
+    subject_id_subject_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay (
+    max_insert_size integer,
+    mean_insert_size double precision,
+    mean_depth double precision,
+    mean_read_length integer,
+    target_capture_kit text,
+    library_name text,
+    experiment_strategy text,
+    is_paired_end boolean,
+    platform text,
+    instrument_model text,
+    total_reads integer,
+    is_adapter_trimmed boolean,
+    adapter_sequencing text,
+    quality_scale text,
+    reference_genome text,
+    workflow_type text,
+    workflow_tool text,
+    workflow_version text,
+    workflow_endpoint text,
+    flow_cell text,
+    lane_number integer,
+    sequencing_mode text,
+    assay_id text NOT NULL,
+    assay_type text NOT NULL,
+    assay_source text,
+    activity_definition_id text,
+    access_policy_id text NOT NULL,
+    study_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_external_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_external_id (
+    genomicsassay_assay_id text NOT NULL,
+    external_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_file_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_file_id (
+    genomicsassay_assay_id text NOT NULL,
+    file_id_file_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_sample_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_sample_id (
+    genomicsassay_assay_id text NOT NULL,
+    sample_id_sample_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_subject_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_subject_id (
+    genomicsassay_assay_id text NOT NULL,
     subject_id_subject_id text NOT NULL
 );
 
@@ -645,6 +733,77 @@ CREATE TABLE cam.sample_processing (
 CREATE TABLE cam.sample_storage_method (
     sample_sample_id text NOT NULL,
     storage_method text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay (
+    library_name text,
+    experiment_strategy text,
+    is_paired_end boolean,
+    platform text,
+    instrument_model text,
+    total_reads integer,
+    is_adapter_trimmed boolean,
+    adapter_sequencing text,
+    quality_scale text,
+    reference_genome text,
+    workflow_type text,
+    workflow_tool text,
+    workflow_version text,
+    workflow_endpoint text,
+    flow_cell text,
+    lane_number integer,
+    sequencing_mode text,
+    assay_id text NOT NULL,
+    assay_type text NOT NULL,
+    assay_source text,
+    activity_definition_id text,
+    access_policy_id text NOT NULL,
+    study_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_external_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_external_id (
+    sequencingassay_assay_id text NOT NULL,
+    external_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_file_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_file_id (
+    sequencingassay_assay_id text NOT NULL,
+    file_id_file_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_sample_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_sample_id (
+    sequencingassay_assay_id text NOT NULL,
+    sample_id_sample_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_subject_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_subject_id (
+    sequencingassay_assay_id text NOT NULL,
+    subject_id_subject_id text NOT NULL
 );
 
 
@@ -891,6 +1050,79 @@ CREATE TABLE cam.synonym (
 
 
 --
+-- Name: transcriptomicsassay; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay (
+    library_strand text,
+    library_selection text,
+    library_name text,
+    experiment_strategy text,
+    is_paired_end boolean,
+    platform text,
+    instrument_model text,
+    total_reads integer,
+    is_adapter_trimmed boolean,
+    adapter_sequencing text,
+    quality_scale text,
+    reference_genome text,
+    workflow_type text,
+    workflow_tool text,
+    workflow_version text,
+    workflow_endpoint text,
+    flow_cell text,
+    lane_number integer,
+    sequencing_mode text,
+    assay_id text NOT NULL,
+    assay_type text NOT NULL,
+    assay_source text,
+    activity_definition_id text,
+    access_policy_id text NOT NULL,
+    study_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_external_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_external_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_extern_transcriptomicsassay_assay_not_null NOT NULL,
+    external_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_file_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_file_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_file_i_transcriptomicsassay_assay_not_null NOT NULL,
+    file_id_file_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_sample_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_sample_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_sample_transcriptomicsassay_assay_not_null NOT NULL,
+    sample_id_sample_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_subject_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_subject_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_subjec_transcriptomicsassay_assay_not_null NOT NULL,
+    subject_id_subject_id text NOT NULL
+);
+
+
+--
 -- Name: virtualbiorepository; Type: TABLE; Schema: cam; Owner: -
 --
 
@@ -945,33 +1177,53 @@ CREATE TABLE cam.vocabulary (
 -- Data for Name: accesspolicy; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, data_use_modifier, disease_limitation, access_description, website) VALUES ('co-4rbnrtd218', NULL, 'DUO:0000042', NULL, NULL, 'Open to general research use; please credit the farm.', NULL);
-INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, data_use_modifier, disease_limitation, access_description, website) VALUES ('co-tam2ciyi45', NULL, 'DUO:0000007', 'DUO:0000021', 'mesh:D012919', 'Data may be used for any research on feline health.', NULL);
-INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, data_use_modifier, disease_limitation, access_description, website) VALUES ('co-yly4xno8c0', NULL, 'DUO:0000042', 'DUO:0000045', NULL, 'Use limited to studies of sleep quality.', NULL);
+INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, disease_limitation_source_code, disease_limitation_source_text, disease_limitation_concept, access_description, website) VALUES ('co-4rbnrtd218', NULL, 'DUO:0000042', NULL, NULL, NULL, 'Open to general research use; please credit the farm.', NULL);
+INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, disease_limitation_source_code, disease_limitation_source_text, disease_limitation_concept, access_description, website) VALUES ('co-tam2ciyi45', NULL, 'DUO:0000007', 'DS-T21-IRB', 'Disease-specific research (trisomy 21), IRB approval required', 'MONDO:0008608', 'Data may be used for any research on feline health.', NULL);
+INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, disease_limitation_source_code, disease_limitation_source_text, disease_limitation_concept, access_description, website) VALUES ('co-yly4xno8c0', NULL, 'DUO:0000042', NULL, NULL, NULL, 'Use limited to studies of sleep quality.', NULL);
+
+
+--
+-- Data for Name: accesspolicy_data_use_modifier; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.accesspolicy_data_use_modifier (accesspolicy_access_policy_id, data_use_modifier) VALUES ('co-tam2ciyi45', 'DUO:0000021');
+INSERT INTO cam.accesspolicy_data_use_modifier (accesspolicy_access_policy_id, data_use_modifier) VALUES ('co-yly4xno8c0', 'DUO:0000045');
 
 
 --
 -- Data for Name: activitydefinition; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
+INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-1yrfxczm23', 'RNA sequencing', NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
 INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-4b1di32cvz', 'Whole genome sequencing', NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
 INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-9xi4otnkl6', 'Whole genome sequencing', NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
 INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-azluglneak', 'Blood draw', NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
 INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-it89pg9x4j', 'Clinical assessment', NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-ml3u7ib0d9', 'Long-read sequencing', NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-r1t90t7s00', 'SNP genotyping array', NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
 INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-rnprvso173', 'Clinical assessment', NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
 INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-scd0u18qye', 'Blood draw', NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-stpfly5fo7', 'SNP genotyping array', NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-x5ubww6slu', 'RNA sequencing', NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.activitydefinition (activity_definition_id, name, description, access_policy_id, study_id) VALUES ('ad-zurd182jco', 'Long-read sequencing', NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
 
 
 --
 -- Data for Name: activitydefinition_external_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
+INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-1yrfxczm23', 'https://example.org/cam-testdata/small/ActivityDefinition/s02-rnaseq');
 INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-4b1di32cvz', 'https://example.org/cam-testdata/small/ActivityDefinition/s02-wgs');
 INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-9xi4otnkl6', 'https://example.org/cam-testdata/small/ActivityDefinition/s01-wgs');
 INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-azluglneak', 'https://example.org/cam-testdata/small/ActivityDefinition/s02-blood');
 INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-it89pg9x4j', 'https://example.org/cam-testdata/small/ActivityDefinition/s02-clinical');
+INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-ml3u7ib0d9', 'https://example.org/cam-testdata/small/ActivityDefinition/s02-long_read');
+INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-r1t90t7s00', 'https://example.org/cam-testdata/small/ActivityDefinition/s02-snp_array');
 INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-rnprvso173', 'https://example.org/cam-testdata/small/ActivityDefinition/s01-clinical');
 INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-scd0u18qye', 'https://example.org/cam-testdata/small/ActivityDefinition/s01-blood');
+INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-stpfly5fo7', 'https://example.org/cam-testdata/small/ActivityDefinition/s01-snp_array');
+INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-x5ubww6slu', 'https://example.org/cam-testdata/small/ActivityDefinition/s01-rnaseq');
+INSERT INTO cam.activitydefinition_external_id (activitydefinition_activity_definition_id, external_id) VALUES ('ad-zurd182jco', 'https://example.org/cam-testdata/small/ActivityDefinition/s01-long_read');
 
 
 --
@@ -1196,155 +1448,70 @@ INSERT INTO cam.aliquot_external_id (aliquot_aliquot_id, external_id) VALUES ('a
 -- Data for Name: assay; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-018qhpluzl', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-0n7dsy0tyc', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-16frwrlysi', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-1jo2sftayh', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-3dn314uc1d', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-45r2fzatnx', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-7hdgeh8rot', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-7qkin056xq', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-b3mk7stiyy', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-czd318r37n', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-h0on72u78a', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-h9yo7zy94v', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-irzjjnw0ce', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-jghb877uoy', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-jlzmfkyal6', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-ku2rnndv9w', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-m1rh7xcrkk', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-mlikcevyh5', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-nnl2zbna2g', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-ovs1r8dvcj', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-st5xpa2b5u', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-xo5iwut0hd', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-y4hf8r7mk6', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-ydpzk6dspm', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-zlhxt3hvlm', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-b7dqapbbit', 'OBI:0002031', NULL, 'ad-stpfly5fo7', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-emmbkaxklg', 'OBI:0002031', NULL, 'ad-r1t90t7s00', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-h3gjoejca1', 'OBI:0002031', NULL, 'ad-stpfly5fo7', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-k720dcuxxe', 'OBI:0002031', NULL, 'ad-r1t90t7s00', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-orygaajj2v', 'OBI:0002031', NULL, 'ad-r1t90t7s00', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-rbzbiezzk7', 'OBI:0002031', NULL, 'ad-stpfly5fo7', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-s2zvdak7k9', 'OBI:0002031', NULL, 'ad-r1t90t7s00', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-wbukuxg5eg', 'OBI:0002031', NULL, 'ad-stpfly5fo7', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
 
 
 --
 -- Data for Name: assay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-018qhpluzl', 'https://example.org/cam-testdata/small/Assay/s01-f0006-father-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-0n7dsy0tyc', 'https://example.org/cam-testdata/small/Assay/s02-f0006-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-16frwrlysi', 'https://example.org/cam-testdata/small/Assay/s02-returning-s01-f0005-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-1jo2sftayh', 'https://example.org/cam-testdata/small/Assay/s02-f0004-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-3dn314uc1d', 'https://example.org/cam-testdata/small/Assay/s01-f0002-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-45r2fzatnx', 'https://example.org/cam-testdata/small/Assay/s01-f0002-mother-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-7hdgeh8rot', 'https://example.org/cam-testdata/small/Assay/s02-f0005-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-7qkin056xq', 'https://example.org/cam-testdata/small/Assay/s01-f0011-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-b3mk7stiyy', 'https://example.org/cam-testdata/small/Assay/s02-f0001-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-czd318r37n', 'https://example.org/cam-testdata/small/Assay/s02-f0012-father-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-h0on72u78a', 'https://example.org/cam-testdata/small/Assay/s02-f0010-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-h9yo7zy94v', 'https://example.org/cam-testdata/small/Assay/s02-f0012-mother-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-irzjjnw0ce', 'https://example.org/cam-testdata/small/Assay/s02-f0012-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-jghb877uoy', 'https://example.org/cam-testdata/small/Assay/s02-f0002-mother-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-jlzmfkyal6', 'https://example.org/cam-testdata/small/Assay/s02-f0003-father-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-ku2rnndv9w', 'https://example.org/cam-testdata/small/Assay/s02-f0008-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-m1rh7xcrkk', 'https://example.org/cam-testdata/small/Assay/s02-f0011-father-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-mlikcevyh5', 'https://example.org/cam-testdata/small/Assay/s01-f0004-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-nnl2zbna2g', 'https://example.org/cam-testdata/small/Assay/s01-f0012-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-ovs1r8dvcj', 'https://example.org/cam-testdata/small/Assay/s02-f0004-father-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-st5xpa2b5u', 'https://example.org/cam-testdata/small/Assay/s01-f0003-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-xo5iwut0hd', 'https://example.org/cam-testdata/small/Assay/s02-f0002-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-y4hf8r7mk6', 'https://example.org/cam-testdata/small/Assay/s02-f0002-father-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-ydpzk6dspm', 'https://example.org/cam-testdata/small/Assay/s02-f0003-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-zlhxt3hvlm', 'https://example.org/cam-testdata/small/Assay/s02-f0009-father-wgs');
+INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-b7dqapbbit', 'https://example.org/cam-testdata/small/Assay/s01-f0011-mother-snp-array');
+INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-emmbkaxklg', 'https://example.org/cam-testdata/small/Assay/s02-returning-s01-f0011-proband-snp-array');
+INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-h3gjoejca1', 'https://example.org/cam-testdata/small/Assay/s01-f0002-proband-snp-array');
+INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-k720dcuxxe', 'https://example.org/cam-testdata/small/Assay/s02-f0012-father-snp-array');
+INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-orygaajj2v', 'https://example.org/cam-testdata/small/Assay/s02-f0001-proband-snp-array');
+INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-rbzbiezzk7', 'https://example.org/cam-testdata/small/Assay/s01-f0012-proband-snp-array');
+INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-s2zvdak7k9', 'https://example.org/cam-testdata/small/Assay/s02-f0004-proband-snp-array');
+INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-wbukuxg5eg', 'https://example.org/cam-testdata/small/Assay/s01-f0004-proband-snp-array');
 
 
 --
 -- Data for Name: assay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-018qhpluzl', 'dr-l2tutwpe1u');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-0n7dsy0tyc', 'dr-wjooqqfn1g');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-16frwrlysi', 'dr-57nzhcprk0');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-1jo2sftayh', 'dr-vqp87va56v');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-3dn314uc1d', 'dr-3ay88rjpq7');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-45r2fzatnx', 'dr-fpe7cm9118');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-7hdgeh8rot', 'dr-nt2q04ykzv');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-7qkin056xq', 'dr-w6fcc1x2x3');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-b3mk7stiyy', 'dr-gfqyfal0g4');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-czd318r37n', 'dr-am7lr2y8ef');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-h0on72u78a', 'dr-q8dppwlx74');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-h9yo7zy94v', 'dr-rthti3h8qh');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-irzjjnw0ce', 'dr-kxejd1xust');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-jghb877uoy', 'dr-l4caxcumdx');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-jlzmfkyal6', 'dr-wyy6htjq29');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-ku2rnndv9w', 'dr-dv899gzt40');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-m1rh7xcrkk', 'dr-jttmffjdeu');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-mlikcevyh5', 'dr-fdxdtru8l2');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-nnl2zbna2g', 'dr-a5t68p77a3');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-ovs1r8dvcj', 'dr-7cmrrchrb2');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-st5xpa2b5u', 'dr-ay99mw28h9');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-xo5iwut0hd', 'dr-zmk9npxmdg');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-y4hf8r7mk6', 'dr-6rz35r1dcn');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-ydpzk6dspm', 'dr-czqmekc4k9');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-zlhxt3hvlm', 'dr-ko8n1f4o85');
+INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-b7dqapbbit', 'dr-4x0djz0v9g');
+INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-emmbkaxklg', 'dr-s6g0aglj4v');
+INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-h3gjoejca1', 'dr-yquublihfe');
+INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-k720dcuxxe', 'dr-bwpj4xsv97');
+INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-orygaajj2v', 'dr-da1l8qnc4u');
+INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-rbzbiezzk7', 'dr-h3cznz0cii');
+INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-s2zvdak7k9', 'dr-lfd2ffwz7e');
+INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-wbukuxg5eg', 'dr-m3hvhbjfcp');
 
 
 --
 -- Data for Name: assay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-018qhpluzl', 'bs-po7nbit95v');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-0n7dsy0tyc', 'bs-o1smndjojs');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-16frwrlysi', 'bs-2lujybqhao');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-1jo2sftayh', 'bs-08dyug60bv');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-3dn314uc1d', 'bs-mkwfg60t6o');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-45r2fzatnx', 'bs-fpd4arpkia');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-7hdgeh8rot', 'bs-5rgzjle102');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-7qkin056xq', 'bs-i68v99tbwy');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-b3mk7stiyy', 'bs-ownnxjyr9y');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-czd318r37n', 'bs-c9m3animcq');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-h0on72u78a', 'bs-qm0dlp7ik5');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-h9yo7zy94v', 'bs-debyobor67');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-irzjjnw0ce', 'bs-qfaoo63s3j');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-jghb877uoy', 'bs-aq1hmsfl13');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-jlzmfkyal6', 'bs-8oa86ma9ot');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-ku2rnndv9w', 'bs-pu48nhp9on');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-m1rh7xcrkk', 'bs-x12ulavrim');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-mlikcevyh5', 'bs-4ez6za4vnj');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-nnl2zbna2g', 'bs-20483amku9');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-ovs1r8dvcj', 'bs-4738chr6tm');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-st5xpa2b5u', 'bs-bm46zush6y');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-xo5iwut0hd', 'bs-xl9a6llxio');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-y4hf8r7mk6', 'bs-zznq3y70wq');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-ydpzk6dspm', 'bs-7i4ai02qm7');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-zlhxt3hvlm', 'bs-k29u6tlui0');
+INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-b7dqapbbit', 'bs-21qpxwci7x');
+INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-emmbkaxklg', 'bs-xtttky72oh');
+INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-h3gjoejca1', 'bs-mkwfg60t6o');
+INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-k720dcuxxe', 'bs-c9m3animcq');
+INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-orygaajj2v', 'bs-ownnxjyr9y');
+INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-rbzbiezzk7', 'bs-20483amku9');
+INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-s2zvdak7k9', 'bs-08dyug60bv');
+INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-wbukuxg5eg', 'bs-4ez6za4vnj');
 
 
 --
 -- Data for Name: assay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-018qhpluzl', 'pt-9gk8jq9c8a');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-0n7dsy0tyc', 'pt-pkqb7v1zxd');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-16frwrlysi', 'pt-g7k8bawahu');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-1jo2sftayh', 'pt-tyk26seuny');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-3dn314uc1d', 'pt-p8lz6kia0j');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-45r2fzatnx', 'pt-rxqwqab2pf');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-7hdgeh8rot', 'pt-vvn9rj70ad');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-7qkin056xq', 'pt-e1qowyg6qe');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-b3mk7stiyy', 'pt-r22hejnzwv');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-czd318r37n', 'pt-j86rjc1yiy');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-h0on72u78a', 'pt-2qhnztec9g');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-h9yo7zy94v', 'pt-wjcidufzz8');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-irzjjnw0ce', 'pt-f39hc6n8dq');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-jghb877uoy', 'pt-0y0gjl36rz');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-jlzmfkyal6', 'pt-6vj8yjqt9f');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-ku2rnndv9w', 'pt-fhfb8mfhx3');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-m1rh7xcrkk', 'pt-3heturwy6c');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-mlikcevyh5', 'pt-x2oc43ni3s');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-nnl2zbna2g', 'pt-z07ixekmp1');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-ovs1r8dvcj', 'pt-yuolgzovn5');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-st5xpa2b5u', 'pt-xoyf6cflcc');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-xo5iwut0hd', 'pt-l98koluj11');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-y4hf8r7mk6', 'pt-undm70vrd3');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-ydpzk6dspm', 'pt-9mylk1ozmd');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-zlhxt3hvlm', 'pt-r8x9pj0tys');
+INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-b7dqapbbit', 'pt-455yp3stzr');
+INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-emmbkaxklg', 'pt-ljkuzx3y8h');
+INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-h3gjoejca1', 'pt-p8lz6kia0j');
+INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-k720dcuxxe', 'pt-j86rjc1yiy');
+INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-orygaajj2v', 'pt-r22hejnzwv');
+INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-rbzbiezzk7', 'pt-z07ixekmp1');
+INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-s2zvdak7k9', 'pt-tyk26seuny');
+INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-wbukuxg5eg', 'pt-x2oc43ni3s');
 
 
 --
@@ -1435,7 +1602,7 @@ INSERT INTO cam.biospecimencollection_external_id (biospecimencollection_biospec
 
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000003', NULL, 'CAMO', '0000003', 'Duo', 'This family study includes at a minimum one parent and one affected child.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000004', NULL, 'CAMO', '0000004', 'Trio', 'This family study includes at a minimum two parents of one affected child.');
-INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000007', NULL, 'CAMO', '0000007', 'Proband Only', 'This family study includes only one or more probands.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000007', NULL, 'CAMO', '0000007', 'Proband Only', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000010', NULL, 'CAMO', '0000010', 'Survey', 'Data obtained from a survey or questionnaire given to a participant or their representative.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000011', NULL, 'CAMO', '0000011', 'Research Assessment', 'Data obtained by research staff for the study.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000014', NULL, 'CAMO', '0000014', 'Electronic Health Record', 'Data obtained directly from an Electronic Health Record.');
@@ -1444,6 +1611,7 @@ INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_c
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000019', NULL, 'CAMO', '0000019', 'Participant Asserted', 'Assertion made by a study participant.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000024', NULL, 'CAMO', '0000024', 'Participant', 'Study participant with consent, assent, or waiver of consent.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000025', NULL, 'CAMO', '0000025', 'Non-Participant', 'An individual not directly participating in a study, eg, the subject of a reported family history.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000030', NULL, 'CAMO', '0000030', 'Circular Consensus Sequencing (CCS)', 'Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb).');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CDCREC:1002-5', NULL, 'CDCREC', '1002-5', 'American Indian or Alaska Native', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CDCREC:2028-9', NULL, 'CDCREC', '2028-9', 'Asian', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CDCREC:2054-5', NULL, 'CDCREC', '2054-5', 'Black or African American', NULL);
@@ -1481,28 +1649,45 @@ INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_c
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('MONDO:0008608', NULL, 'MONDO', '0008608', 'Down syndrome', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('MS:1000568', NULL, 'MS', '1000568', 'MD5', 'MD5 (Message-Digest algorithm 5) is a (now deprecated) cryptographic hash function with a 128-bit hash value used to check the integrity of files.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('MS:1000569', NULL, 'MS', '1000569', 'SHA-1', 'SHA-1 (Secure Hash Algorithm-1) is a cryptographic hash function designed by the National Security Agency (NSA). It is also used to verify file integrity. Since 2011 it has been deprecated by the NIST as a U. S. government standard.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C101294', NULL, 'NCIT', 'C101294', 'Whole Genome Sequencing', 'A procedure that can determine the DNA sequence for nearly the entire genome of an individual.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C146817', NULL, 'NCIT', 'C146817', 'Illumina Sequencing', 'Illumina Sequencing');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C146819', NULL, 'NCIT', 'C146819', 'SMRT Sequencing', 'SMRT Sequencing');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C150428', NULL, 'NCIT', 'C150428', 'First-strand Library Sequencing', 'Directional sequencing, where the first read (or the only read in case of single end reads) is from the complement strand.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C163988', NULL, 'NCIT', 'C163988', 'Poly-A Enriched Genomic Library', 'A genomic library where the sample has been subjected to enrichment via binding to immobilized poly-T oligonucleotides, which will preferentially isolate polyadenylated (poly-A) RNAs.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C192768', NULL, 'NCIT', 'C192768', 'RNA Sequence Analysis', 'The determination of the sequence of purines and pyrimidines in a sample containing ribonucleic acid (RNA).');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C199314', NULL, 'NCIT', 'C199314', 'Adulthood', 'A time period in the human lifespan when full physical and intellectual maturity have been attained, which generally follows adolescence.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C89345', NULL, 'NCIT', 'C89345', 'Childhood', 'A time period that begins at the beginning of the human embryonic stage and continues until the end of adolescence.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C89889', NULL, 'NCIT', 'C89889', 'Infancy', 'A human life stage that begins at birth and continues until twelve complete months of age.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0000257', NULL, 'OBI', '0000257', 'DNA extraction', 'A DNA extraction is a nucleic acid extraction where the desired output material is DNA.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0000626', NULL, 'OBI', '0000626', 'DNA sequencing assay', 'A sequencing assay which determines information on the sequence of a DNA molecule.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0000819', NULL, 'OBI', '0000819', 'anticoagulant tube storage of blood specimen', 'Storage of a blood specimen in a tube with anticoagulant');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0000915', NULL, 'OBI', '0000915', 'freezing storage', 'A storage process in temperature that maintenance the frozen status of the stored entities.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0001051', NULL, 'OBI', '0001051', 'DNA extract', 'The output of an extraction process in which DNA molecules are purified in order to exclude DNA from organellas.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0002031', NULL, 'OBI', '0002031', 'genotyping by SNP array assay', 'A genotyping by array assay that uses SNP array technology.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0002117', NULL, 'OBI', '0002117', 'whole genome sequencing assay', 'A DNA sequencing assay that intends to provide information about the sequence of an entire genome of an organism.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0002129', NULL, 'OBI', '0002129', 'Illumina HiSeq X Ten', 'A DNA sequencer that consists of a set of 10 HiSeq X Sequencing Systems.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0003090', NULL, 'OBI', '0003090', 'bulk RNA-seq assay', 'A transcription profiling by RNA sequencing assay in which the sample that is sequenced is derived from a collection of cells, such as a tissue sample or entire cell culture, and therefore provides results representative of the aggregate of sample cells.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('UBERON:0000178', NULL, 'UBERON', '0000178', 'blood', 'A fluid that is composed of blood plasma and erythrocytes.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:data_0863', NULL, 'edam', 'data_0863', 'Sequence alignment', 'Alignment of multiple molecular sequences.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:data_3110', NULL, 'edam', 'data_3110', 'Raw microarray data', 'Raw data (typically MIAME-compliant) for hybridisations from a microarray experiment.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:data_3494', NULL, 'edam', 'data_3494', 'DNA sequence', 'A DNA sequence.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:data_3498', NULL, 'edam', 'data_3498', 'Sequence variations', 'Data on gene sequence variations resulting large-scale genotyping and DNA sequencing projects.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:format_2572', NULL, 'edam', 'format_2572', 'BAM', 'BAM format, the binary, BGZF-formatted compressed version of SAM format for alignment of nucleotide sequences (e.g. sequencing reads) to (a) reference sequence(s). May contain base-call and alignment qualities and other data.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:format_3016', NULL, 'edam', 'format_3016', 'VCF', 'Variant Call Format (VCF) is tabular format for storing genomic sequence variations.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:format_3462', NULL, 'edam', 'format_3462', 'CRAM', 'Reference-based compression of alignment format.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:format_3475', NULL, 'edam', 'format_3475', 'TSV', 'Tabular data represented as tab-separated values in a text file.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:format_3578', NULL, 'edam', 'format_3578', 'IDAT', 'Proprietary file format for (raw) BeadArray data used by genomewide profiling platforms from Illumina Inc. This format is output directly from the scanner and stores summary intensities for each probe-type on an array.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_0199', NULL, 'edam', 'topic_0199', 'Genetic variation', 'Stable, naturally occurring mutations in a nucleotide sequence including alleles, naturally occurring mutations such as single base nucleotide substitutions, deletions and insertions, RFLPs and other polymorphisms.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_0625', NULL, 'edam', 'topic_0625', 'Genotype and phenotype', 'The study of genetic constitution of a living entity, such as an individual, and organism, a cell and so on, typically with respect to a particular observable phenotypic traits, or resources concerning such traits, which might be an aspect of biochemistry, physiology, morphology, anatomy, development and so on.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_2885', NULL, 'edam', 'topic_2885', 'DNA polymorphism', 'DNA polymorphism.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_3168', NULL, 'edam', 'topic_3168', 'Sequencing', 'The determination of complete (typically nucleotide) sequences, including those of genomes (full genome sequencing, de novo sequencing and resequencing), amplicons and transcriptomes.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_3170', NULL, 'edam', 'topic_3170', 'RNA-Seq', 'A topic concerning high-throughput sequencing of cDNA to measure the RNA content (transcriptome) of a sample, for example, to investigate how different alleles of a gene are expressed, detect post-transcriptional mutations or identify gene fusions.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_3173', NULL, 'edam', 'topic_3173', 'Epigenomics', 'The study of the epigenetic modifications of a whole cell, tissue, organism etc.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_3673', NULL, 'edam', 'topic_3673', 'Whole genome sequencing', 'Laboratory technique to sequence the complete DNA sequence of an organism''s genome at a single time.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('loinc:29463-7', NULL, 'loinc', '29463-7', 'Body Weight', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('loinc:39156-5', NULL, 'loinc', '39156-5', 'Body Mass Index', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('loinc:8302-2', NULL, 'loinc', '8302-2', 'Body Height', NULL);
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('loinc:LA26806-2', NULL, 'loinc', 'LA26806-2', 'GRCh38', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('mesh:D001520', NULL, 'mesh', 'D001520', 'Behavior and Behavior Mechanisms', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('mesh:D003430', NULL, 'mesh', 'D003430', 'Cross-Sectional Studies', 'Studies in which the presence or absence of disease or other health-related variables are determined in each member of the study population or in a representative sample at one particular time. This contrasts with LONGITUDINAL STUDIES which are followed over a period of time.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('mesh:D006330', NULL, 'mesh', 'D006330', 'Congenital Heart Defects', NULL);
@@ -1558,37 +1743,58 @@ INSERT INTO cam.dataset_external_id (dataset_dataset_id, external_id) VALUES ('l
 -- Data for Name: dataset_file_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-1edr5zycs7');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-57nzhcprk0');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-6rz35r1dcn');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-7cmrrchrb2');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-9gn7m31rwj');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-a646k39w4v');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-am7lr2y8ef');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-bwpj4xsv97');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-czqmekc4k9');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-da1l8qnc4u');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-dv899gzt40');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-fb5r2gqpkq');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-gfqyfal0g4');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-i5ngklk1au');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-jttmffjdeu');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-ko8n1f4o85');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-kxejd1xust');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-l4caxcumdx');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-lb7czn3uvn');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-lfd2ffwz7e');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-lix3bceyj5');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-mkn4epe5c0');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-nt2q04ykzv');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-pl4h7luiyj');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-q8dppwlx74');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-rthti3h8qh');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-s6g0aglj4v');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-u9la8l8rae');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-vqp87va56v');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-wjooqqfn1g');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-wyy6htjq29');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-yayajfc9i6');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-yfikl8pkvb');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-z2ep1dtny2');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-1154czjcje', 'dr-zmk9npxmdg');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-3ay88rjpq7');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-4i1ocaghm9');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-4x0djz0v9g');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-5u4yj6t1qz');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-a5t68p77a3');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-ay99mw28h9');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-fdxdtru8l2');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-fpe7cm9118');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-h3cznz0cii');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-l2tutwpe1u');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-m3hvhbjfcp');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-p5qqgqi01e');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-pasezan1az');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-r0ne5bv7k4');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-rqz27f28ok');
 INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-w6fcc1x2x3');
+INSERT INTO cam.dataset_file_id (dataset_dataset_id, file_id_file_id) VALUES ('ls-ba4m1f3o7k', 'dr-yquublihfe');
 
 
 --
@@ -2348,73 +2554,115 @@ INSERT INTO cam.familyrelationship_external_id (familyrelationship_family_relati
 -- Data for Name: file; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-3ay88rjpq7', 's01-f0002-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 269148449, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-57nzhcprk0', 's02-returning-s01-f0005-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1759646869, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-5u4yj6t1qz', 's01-f0002-joint-vcf.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 241393766, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-6rz35r1dcn', 's02-f0002-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 2030818155, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-7cmrrchrb2', 's02-f0004-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1617726871, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-9gn7m31rwj', 's02-f0002-joint-vcf.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 3867325, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-a5t68p77a3', 's01-f0012-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 63999109, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-am7lr2y8ef', 's02-f0012-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1630338093, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-ay99mw28h9', 's01-f0003-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 2131530439, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-czqmekc4k9', 's02-f0003-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1824847113, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-dv899gzt40', 's02-f0008-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1818952457, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-fdxdtru8l2', 's01-f0004-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1191594557, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-fpe7cm9118', 's01-f0002-mother-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 29118500, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-gfqyfal0g4', 's02-f0001-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1164088167, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-jttmffjdeu', 's02-f0011-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1973164776, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-ko8n1f4o85', 's02-f0009-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 293628947, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-kxejd1xust', 's02-f0012-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1149591326, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-l2tutwpe1u', 's01-f0006-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 722882313, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-l4caxcumdx', 's02-f0002-mother-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1615136916, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-lix3bceyj5', 's02-clinical.tsv', '.tsv', 'edam:topic_0625', NULL, 'edam:format_3475', 1990331037, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-nt2q04ykzv', 's02-f0005-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 617469313, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-pasezan1az', 's01-clinical.tsv', '.tsv', 'edam:topic_0625', NULL, 'edam:format_3475', 806508016, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-pl4h7luiyj', 's02-f0012-joint-vcf.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 425507732, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-q8dppwlx74', 's02-f0010-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1976321380, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-rthti3h8qh', 's02-f0012-mother-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1203977945, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-u9la8l8rae', 's02-f0004-joint-vcf.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 1355106419, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-vqp87va56v', 's02-f0004-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 229597494, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-w6fcc1x2x3', 's01-f0011-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 906440326, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-wjooqqfn1g', 's02-f0006-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1204933874, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-wyy6htjq29', 's02-f0003-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 935296599, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-zmk9npxmdg', 's02-f0002-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 182732917, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-1edr5zycs7', 'co-yly4xno8c0', 's02-returning-s01-f0005-proband-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 736607084, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-3ay88rjpq7', 'co-tam2ciyi45', 's01-f0002-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 269148449, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-4i1ocaghm9', 'co-tam2ciyi45', 's01-f0002-proband-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 1082029030, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-4x0djz0v9g', 'co-tam2ciyi45', 's01-f0011-mother-snp-array.idat', '.idat', 'edam:topic_2885', 'edam:data_3110', 'edam:format_3578', 1832084879, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-57nzhcprk0', 'co-yly4xno8c0', 's02-returning-s01-f0005-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1759646869, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-5u4yj6t1qz', 'co-tam2ciyi45', 's01-f0002-joint-vcf.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 241393766, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-6rz35r1dcn', 'co-yly4xno8c0', 's02-f0002-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 2030818155, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-7cmrrchrb2', 'co-yly4xno8c0', 's02-f0004-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1617726871, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-9gn7m31rwj', 'co-yly4xno8c0', 's02-f0002-joint-vcf.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 3867325, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-a5t68p77a3', 'co-tam2ciyi45', 's01-f0012-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 63999109, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-a646k39w4v', 'co-yly4xno8c0', 's02-f0004-father-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 1394903401, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-am7lr2y8ef', 'co-yly4xno8c0', 's02-f0012-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1630338093, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-ay99mw28h9', 'co-tam2ciyi45', 's01-f0003-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 2131530439, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-bwpj4xsv97', 'co-yly4xno8c0', 's02-f0012-father-snp-array.idat', '.idat', 'edam:topic_2885', 'edam:data_3110', 'edam:format_3578', 2000687111, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-czqmekc4k9', 'co-yly4xno8c0', 's02-f0003-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1824847113, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-da1l8qnc4u', 'co-yly4xno8c0', 's02-f0001-proband-snp-array.idat', '.idat', 'edam:topic_2885', 'edam:data_3110', 'edam:format_3578', 1822986074, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-dv899gzt40', 'co-yly4xno8c0', 's02-f0008-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1818952457, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-fb5r2gqpkq', 'co-yly4xno8c0', 's02-f0003-proband-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 1466986413, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-fdxdtru8l2', 'co-tam2ciyi45', 's01-f0004-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1191594557, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-fpe7cm9118', 'co-tam2ciyi45', 's01-f0002-mother-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 29118500, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-gfqyfal0g4', 'co-yly4xno8c0', 's02-f0001-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1164088167, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-h3cznz0cii', 'co-tam2ciyi45', 's01-f0012-proband-snp-array.idat', '.idat', 'edam:topic_2885', 'edam:data_3110', 'edam:format_3578', 1318102054, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-i5ngklk1au', 'co-yly4xno8c0', 's02-f0011-father-hifi-reads.hifi_reads.bam', '.hifi_reads.bam', 'edam:topic_3168', 'edam:data_3494', 'edam:format_2572', 1416525817, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-jttmffjdeu', 'co-yly4xno8c0', 's02-f0011-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1973164776, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-ko8n1f4o85', 'co-yly4xno8c0', 's02-f0009-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 293628947, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-kxejd1xust', 'co-yly4xno8c0', 's02-f0012-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1149591326, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-l2tutwpe1u', 'co-tam2ciyi45', 's01-f0006-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 722882313, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-l4caxcumdx', 'co-yly4xno8c0', 's02-f0002-mother-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1615136916, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-lb7czn3uvn', 'co-yly4xno8c0', 's02-f0003-mother-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 1296731329, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-lfd2ffwz7e', 'co-yly4xno8c0', 's02-f0004-proband-snp-array.idat', '.idat', 'edam:topic_2885', 'edam:data_3110', 'edam:format_3578', 2031400197, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-lix3bceyj5', 'co-yly4xno8c0', 's02-clinical.tsv', '.tsv', 'edam:topic_0625', NULL, 'edam:format_3475', 1990331037, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-m3hvhbjfcp', 'co-tam2ciyi45', 's01-f0004-proband-snp-array.idat', '.idat', 'edam:topic_2885', 'edam:data_3110', 'edam:format_3578', 615771525, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-mkn4epe5c0', 'co-yly4xno8c0', 's02-f0008-proband-hifi-reads.hifi_reads.bam', '.hifi_reads.bam', 'edam:topic_3168', 'edam:data_3494', 'edam:format_2572', 1581814137, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-nt2q04ykzv', 'co-yly4xno8c0', 's02-f0005-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 617469313, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-p5qqgqi01e', 'co-tam2ciyi45', 's01-f0006-father-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 755115238, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-pasezan1az', 'co-tam2ciyi45', 's01-clinical.tsv', '.tsv', 'edam:topic_0625', NULL, 'edam:format_3475', 806508016, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-pl4h7luiyj', 'co-yly4xno8c0', 's02-f0012-joint-vcf.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 425507732, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-q8dppwlx74', 'co-yly4xno8c0', 's02-f0010-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1976321380, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-r0ne5bv7k4', 'co-tam2ciyi45', 's01-f0011-mother-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 469739612, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-rqz27f28ok', 'co-tam2ciyi45', 's01-f0012-proband-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 2084914281, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-rthti3h8qh', 'co-yly4xno8c0', 's02-f0012-mother-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1203977945, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-s6g0aglj4v', 'co-yly4xno8c0', 's02-returning-s01-f0011-proband-snp-array.idat', '.idat', 'edam:topic_2885', 'edam:data_3110', 'edam:format_3578', 1955360799, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-u9la8l8rae', 'co-yly4xno8c0', 's02-f0004-joint-vcf.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 1355106419, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-vqp87va56v', 'co-yly4xno8c0', 's02-f0004-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 229597494, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-w6fcc1x2x3', 'co-tam2ciyi45', 's01-f0011-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 906440326, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-wjooqqfn1g', 'co-yly4xno8c0', 's02-f0006-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 1204933874, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-wyy6htjq29', 'co-yly4xno8c0', 's02-f0003-father-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 935296599, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-yayajfc9i6', 'co-yly4xno8c0', 's02-f0002-proband-hifi-reads.hifi_reads.bam', '.hifi_reads.bam', 'edam:topic_3168', 'edam:data_3494', 'edam:format_2572', 433753254, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-yfikl8pkvb', 'co-yly4xno8c0', 's02-f0011-proband-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 2024808694, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-yquublihfe', 'co-tam2ciyi45', 's01-f0002-proband-snp-array.idat', '.idat', 'edam:topic_2885', 'edam:data_3110', 'edam:format_3578', 80090011, NULL, NULL, NULL, NULL, NULL, 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-z2ep1dtny2', 'co-yly4xno8c0', 's02-f0010-proband-rnaseq-bam.bam', '.bam', 'edam:topic_3170', 'edam:data_0863', 'edam:format_2572', 1665609441, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-zmk9npxmdg', 'co-yly4xno8c0', 's02-f0002-proband-cram.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 182732917, NULL, NULL, NULL, NULL, NULL, 'co-yly4xno8c0', 'sd-2lx98atcp0');
 
 
 --
 -- Data for Name: file_external_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-1edr5zycs7', 'https://example.org/cam-testdata/small/File/s02-returning-s01-f0005-proband-rnaseq-bam');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-3ay88rjpq7', 'https://example.org/cam-testdata/small/File/s01-f0002-proband-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-4i1ocaghm9', 'https://example.org/cam-testdata/small/File/s01-f0002-proband-rnaseq-bam');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-4x0djz0v9g', 'https://example.org/cam-testdata/small/File/s01-f0011-mother-snp-array');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-57nzhcprk0', 'https://example.org/cam-testdata/small/File/s02-returning-s01-f0005-proband-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-5u4yj6t1qz', 'https://example.org/cam-testdata/small/File/s01-f0002-joint-vcf');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-6rz35r1dcn', 'https://example.org/cam-testdata/small/File/s02-f0002-father-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-7cmrrchrb2', 'https://example.org/cam-testdata/small/File/s02-f0004-father-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-9gn7m31rwj', 'https://example.org/cam-testdata/small/File/s02-f0002-joint-vcf');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-a5t68p77a3', 'https://example.org/cam-testdata/small/File/s01-f0012-proband-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-a646k39w4v', 'https://example.org/cam-testdata/small/File/s02-f0004-father-rnaseq-bam');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-am7lr2y8ef', 'https://example.org/cam-testdata/small/File/s02-f0012-father-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-ay99mw28h9', 'https://example.org/cam-testdata/small/File/s01-f0003-proband-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-bwpj4xsv97', 'https://example.org/cam-testdata/small/File/s02-f0012-father-snp-array');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-czqmekc4k9', 'https://example.org/cam-testdata/small/File/s02-f0003-proband-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-da1l8qnc4u', 'https://example.org/cam-testdata/small/File/s02-f0001-proband-snp-array');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-dv899gzt40', 'https://example.org/cam-testdata/small/File/s02-f0008-proband-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-fb5r2gqpkq', 'https://example.org/cam-testdata/small/File/s02-f0003-proband-rnaseq-bam');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-fdxdtru8l2', 'https://example.org/cam-testdata/small/File/s01-f0004-proband-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-fpe7cm9118', 'https://example.org/cam-testdata/small/File/s01-f0002-mother-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-gfqyfal0g4', 'https://example.org/cam-testdata/small/File/s02-f0001-proband-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-h3cznz0cii', 'https://example.org/cam-testdata/small/File/s01-f0012-proband-snp-array');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-i5ngklk1au', 'https://example.org/cam-testdata/small/File/s02-f0011-father-hifi-reads');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-jttmffjdeu', 'https://example.org/cam-testdata/small/File/s02-f0011-father-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-ko8n1f4o85', 'https://example.org/cam-testdata/small/File/s02-f0009-father-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-kxejd1xust', 'https://example.org/cam-testdata/small/File/s02-f0012-proband-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-l2tutwpe1u', 'https://example.org/cam-testdata/small/File/s01-f0006-father-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-l4caxcumdx', 'https://example.org/cam-testdata/small/File/s02-f0002-mother-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-lb7czn3uvn', 'https://example.org/cam-testdata/small/File/s02-f0003-mother-rnaseq-bam');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-lfd2ffwz7e', 'https://example.org/cam-testdata/small/File/s02-f0004-proband-snp-array');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-lix3bceyj5', 'https://example.org/cam-testdata/small/File/s02-clinical');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-m3hvhbjfcp', 'https://example.org/cam-testdata/small/File/s01-f0004-proband-snp-array');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-mkn4epe5c0', 'https://example.org/cam-testdata/small/File/s02-f0008-proband-hifi-reads');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-nt2q04ykzv', 'https://example.org/cam-testdata/small/File/s02-f0005-proband-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-p5qqgqi01e', 'https://example.org/cam-testdata/small/File/s01-f0006-father-rnaseq-bam');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-pasezan1az', 'https://example.org/cam-testdata/small/File/s01-clinical');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-pl4h7luiyj', 'https://example.org/cam-testdata/small/File/s02-f0012-joint-vcf');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-q8dppwlx74', 'https://example.org/cam-testdata/small/File/s02-f0010-proband-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-r0ne5bv7k4', 'https://example.org/cam-testdata/small/File/s01-f0011-mother-rnaseq-bam');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-rqz27f28ok', 'https://example.org/cam-testdata/small/File/s01-f0012-proband-rnaseq-bam');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-rthti3h8qh', 'https://example.org/cam-testdata/small/File/s02-f0012-mother-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-s6g0aglj4v', 'https://example.org/cam-testdata/small/File/s02-returning-s01-f0011-proband-snp-array');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-u9la8l8rae', 'https://example.org/cam-testdata/small/File/s02-f0004-joint-vcf');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-vqp87va56v', 'https://example.org/cam-testdata/small/File/s02-f0004-proband-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-w6fcc1x2x3', 'https://example.org/cam-testdata/small/File/s01-f0011-proband-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-wjooqqfn1g', 'https://example.org/cam-testdata/small/File/s02-f0006-proband-cram');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-wyy6htjq29', 'https://example.org/cam-testdata/small/File/s02-f0003-father-cram');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-yayajfc9i6', 'https://example.org/cam-testdata/small/File/s02-f0002-proband-hifi-reads');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-yfikl8pkvb', 'https://example.org/cam-testdata/small/File/s02-f0011-proband-rnaseq-bam');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-yquublihfe', 'https://example.org/cam-testdata/small/File/s01-f0002-proband-snp-array');
+INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-z2ep1dtny2', 'https://example.org/cam-testdata/small/File/s02-f0010-proband-rnaseq-bam');
 INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-zmk9npxmdg', 'https://example.org/cam-testdata/small/File/s02-f0002-proband-cram');
 
 
@@ -2422,33 +2670,50 @@ INSERT INTO cam.file_external_id (file_file_id, external_id) VALUES ('dr-zmk9npx
 -- Data for Name: file_hash; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-1edr5zycs7', 718043767);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-3ay88rjpq7', 1646318231);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-3ay88rjpq7', 454235717);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-4i1ocaghm9', 597792039);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-4x0djz0v9g', 140940035);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-57nzhcprk0', 1265009556);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-5u4yj6t1qz', 1811443486);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-6rz35r1dcn', 998471853);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-7cmrrchrb2', 610082337);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-9gn7m31rwj', 918934343);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-a5t68p77a3', 897388706);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-a646k39w4v', 1103332127);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-am7lr2y8ef', 2648435);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-ay99mw28h9', 5831559);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-bwpj4xsv97', 888202545);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-czqmekc4k9', 818513915);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-da1l8qnc4u', 1199321690);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-dv899gzt40', 100398029);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-fb5r2gqpkq', 1343341539);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-fdxdtru8l2', 698577365);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-fpe7cm9118', 38094842);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-gfqyfal0g4', 1713912543);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-h3cznz0cii', 2074631325);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-i5ngklk1au', 1789807970);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-jttmffjdeu', 1857147887);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-ko8n1f4o85', 253728629);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-kxejd1xust', 501180582);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-l2tutwpe1u', 407092195);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-l4caxcumdx', 1134906529);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-l4caxcumdx', 1310446253);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-lb7czn3uvn', 1678423249);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-lfd2ffwz7e', 281343037);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-lix3bceyj5', 564956558);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-m3hvhbjfcp', 540734665);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-mkn4epe5c0', 1709197861);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-nt2q04ykzv', 1456863985);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-p5qqgqi01e', 46272352);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-pasezan1az', 1871384782);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-pl4h7luiyj', 884686414);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-q8dppwlx74', 1448894435);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-r0ne5bv7k4', 865944501);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-rqz27f28ok', 528903536);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-rthti3h8qh', 241957505);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-s6g0aglj4v', 2097829642);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-u9la8l8rae', 1544623169);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-vqp87va56v', 549134048);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-vqp87va56v', 953888607);
@@ -2457,6 +2722,10 @@ INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-w6fcc1x2x3', 49979
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-wjooqqfn1g', 226023833);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-wjooqqfn1g', 526448442);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-wyy6htjq29', 1590602476);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-yayajfc9i6', 621880040);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-yfikl8pkvb', 793094578);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-yquublihfe', 1736106584);
+INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-z2ep1dtny2', 1643754301);
 INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-zmk9npxmdg', 73171820);
 
 
@@ -2464,7 +2733,10 @@ INSERT INTO cam.file_hash (file_file_id, hash_id) VALUES ('dr-zmk9npxmdg', 73171
 -- Data for Name: file_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-1edr5zycs7', 'bs-y8mi9al2z2');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-3ay88rjpq7', 'bs-mkwfg60t6o');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-4i1ocaghm9', 'bs-8w1pmyml8t');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-4x0djz0v9g', 'bs-21qpxwci7x');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-57nzhcprk0', 'bs-2lujybqhao');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-5u4yj6t1qz', 'bs-fpd4arpkia');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-5u4yj6t1qz', 'bs-mkwfg60t6o');
@@ -2474,30 +2746,48 @@ INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-9
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-9gn7m31rwj', 'bs-xl9a6llxio');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-9gn7m31rwj', 'bs-zznq3y70wq');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-a5t68p77a3', 'bs-20483amku9');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-a646k39w4v', 'bs-lvyp2a2swe');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-am7lr2y8ef', 'bs-c9m3animcq');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-ay99mw28h9', 'bs-bm46zush6y');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-bwpj4xsv97', 'bs-c9m3animcq');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-czqmekc4k9', 'bs-7i4ai02qm7');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-da1l8qnc4u', 'bs-ownnxjyr9y');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-dv899gzt40', 'bs-pu48nhp9on');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-fb5r2gqpkq', 'bs-8yrxmmgyc3');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-fdxdtru8l2', 'bs-4ez6za4vnj');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-fpe7cm9118', 'bs-fpd4arpkia');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-gfqyfal0g4', 'bs-ownnxjyr9y');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-h3cznz0cii', 'bs-20483amku9');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-i5ngklk1au', 'bs-x12ulavrim');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-jttmffjdeu', 'bs-x12ulavrim');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-ko8n1f4o85', 'bs-k29u6tlui0');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-kxejd1xust', 'bs-qfaoo63s3j');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-l2tutwpe1u', 'bs-po7nbit95v');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-l4caxcumdx', 'bs-aq1hmsfl13');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-lb7czn3uvn', 'bs-z08ja02mb2');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-lfd2ffwz7e', 'bs-08dyug60bv');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-m3hvhbjfcp', 'bs-4ez6za4vnj');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-mkn4epe5c0', 'bs-pu48nhp9on');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-nt2q04ykzv', 'bs-5rgzjle102');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-p5qqgqi01e', 'bs-mmwh4u6xgb');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-pl4h7luiyj', 'bs-c9m3animcq');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-pl4h7luiyj', 'bs-debyobor67');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-pl4h7luiyj', 'bs-qfaoo63s3j');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-q8dppwlx74', 'bs-qm0dlp7ik5');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-r0ne5bv7k4', 'bs-xfa4h8iruu');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-rqz27f28ok', 'bs-q5a6b9u1zn');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-rthti3h8qh', 'bs-debyobor67');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-s6g0aglj4v', 'bs-xtttky72oh');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-u9la8l8rae', 'bs-08dyug60bv');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-u9la8l8rae', 'bs-4738chr6tm');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-vqp87va56v', 'bs-08dyug60bv');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-w6fcc1x2x3', 'bs-i68v99tbwy');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-wjooqqfn1g', 'bs-o1smndjojs');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-wyy6htjq29', 'bs-8oa86ma9ot');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-yayajfc9i6', 'bs-xl9a6llxio');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-yfikl8pkvb', 'bs-wjfv7ftvkq');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-yquublihfe', 'bs-mkwfg60t6o');
+INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-z2ep1dtny2', 'bs-fgxpylqpw2');
 INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-zmk9npxmdg', 'bs-xl9a6llxio');
 
 
@@ -2505,7 +2795,10 @@ INSERT INTO cam.file_sample_id (file_file_id, sample_id_sample_id) VALUES ('dr-z
 -- Data for Name: file_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-1edr5zycs7', 'pt-g7k8bawahu');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-3ay88rjpq7', 'pt-p8lz6kia0j');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-4i1ocaghm9', 'pt-p8lz6kia0j');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-4x0djz0v9g', 'pt-455yp3stzr');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-57nzhcprk0', 'pt-g7k8bawahu');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-5u4yj6t1qz', 'pt-p8lz6kia0j');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-5u4yj6t1qz', 'pt-rxqwqab2pf');
@@ -2515,18 +2808,26 @@ INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('d
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-9gn7m31rwj', 'pt-l98koluj11');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-9gn7m31rwj', 'pt-undm70vrd3');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-a5t68p77a3', 'pt-z07ixekmp1');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-a646k39w4v', 'pt-yuolgzovn5');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-am7lr2y8ef', 'pt-j86rjc1yiy');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-ay99mw28h9', 'pt-xoyf6cflcc');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-bwpj4xsv97', 'pt-j86rjc1yiy');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-czqmekc4k9', 'pt-9mylk1ozmd');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-da1l8qnc4u', 'pt-r22hejnzwv');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-dv899gzt40', 'pt-fhfb8mfhx3');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-fb5r2gqpkq', 'pt-9mylk1ozmd');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-fdxdtru8l2', 'pt-x2oc43ni3s');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-fpe7cm9118', 'pt-rxqwqab2pf');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-gfqyfal0g4', 'pt-r22hejnzwv');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-h3cznz0cii', 'pt-z07ixekmp1');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-i5ngklk1au', 'pt-3heturwy6c');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-jttmffjdeu', 'pt-3heturwy6c');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-ko8n1f4o85', 'pt-r8x9pj0tys');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-kxejd1xust', 'pt-f39hc6n8dq');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-l2tutwpe1u', 'pt-9gk8jq9c8a');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-l4caxcumdx', 'pt-0y0gjl36rz');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-lb7czn3uvn', 'pt-2tcvf9d0mr');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-lfd2ffwz7e', 'pt-tyk26seuny');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-lix3bceyj5', 'pt-0mz8ptoiqy');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-lix3bceyj5', 'pt-0y0gjl36rz');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-lix3bceyj5', 'pt-0yxamgf21w');
@@ -2557,7 +2858,10 @@ INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('d
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-lix3bceyj5', 'pt-vvn9rj70ad');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-lix3bceyj5', 'pt-wjcidufzz8');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-lix3bceyj5', 'pt-yuolgzovn5');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-m3hvhbjfcp', 'pt-x2oc43ni3s');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-mkn4epe5c0', 'pt-fhfb8mfhx3');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-nt2q04ykzv', 'pt-vvn9rj70ad');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-p5qqgqi01e', 'pt-9gk8jq9c8a');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-pasezan1az', 'pt-223dzfx7g4');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-pasezan1az', 'pt-3746e85sta');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-pasezan1az', 'pt-455yp3stzr');
@@ -2584,14 +2888,176 @@ INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('d
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-pl4h7luiyj', 'pt-j86rjc1yiy');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-pl4h7luiyj', 'pt-wjcidufzz8');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-q8dppwlx74', 'pt-2qhnztec9g');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-r0ne5bv7k4', 'pt-455yp3stzr');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-rqz27f28ok', 'pt-z07ixekmp1');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-rthti3h8qh', 'pt-wjcidufzz8');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-s6g0aglj4v', 'pt-ljkuzx3y8h');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-u9la8l8rae', 'pt-tyk26seuny');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-u9la8l8rae', 'pt-yuolgzovn5');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-vqp87va56v', 'pt-tyk26seuny');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-w6fcc1x2x3', 'pt-e1qowyg6qe');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-wjooqqfn1g', 'pt-pkqb7v1zxd');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-wyy6htjq29', 'pt-6vj8yjqt9f');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-yayajfc9i6', 'pt-l98koluj11');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-yfikl8pkvb', 'pt-54i7xpb3so');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-yquublihfe', 'pt-p8lz6kia0j');
+INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-z2ep1dtny2', 'pt-2qhnztec9g');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-zmk9npxmdg', 'pt-l98koluj11');
+
+
+--
+-- Data for Name: genomicsassay; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1004, 422.8, 43.08, 150, NULL, 'LIB-S02-F0004-FATHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 622497018, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H4S0BDSXY', 2, NULL, 'di-0dku7utnnn', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1016, 399.3, 36.5, 150, NULL, 'LIB-S02-F0012-MOTHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 770307701, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H254RDSXY', 3, NULL, 'di-1spnpbvtso', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1176, 421.8, 36.82, 150, NULL, 'LIB-S02-F0012-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 616266139, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H5AMFDSXY', 1, NULL, 'di-25ehssr86c', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1084, 400.7, 39.08, 150, NULL, 'LIB-S01-F0002-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 488546567, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H6JHADSXY', 1, NULL, 'di-34ao57nmnq', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (960, 403, 39.48, 150, NULL, 'LIB-S01-F0006-FATHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 529919243, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HUN2QDSXY', 3, NULL, 'di-48730kokyp', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1137, 380.2, 32.67, 150, NULL, 'LIB-S02-F0003-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 740044746, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HYC97DSXY', 3, NULL, 'di-7mkg18ca72', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1153, 430.6, 34.47, 150, NULL, 'LIB-S01-F0011-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 783900986, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HZMXEDSXY', 2, NULL, 'di-bjm3lstvjk', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1176, 430.4, 31.64, 150, NULL, 'LIB-S02-F0010-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 413216511, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HUNP5DSXY', 3, NULL, 'di-br21k7zuna', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1146, 384.6, 37.05, 150, NULL, 'LIB-S02-F0001-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 830680872, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HN7WSDSXY', 2, NULL, 'di-bruv702mlq', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (963, 427.7, 43.85, 150, NULL, 'LIB-S02-F0008-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 854968816, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HCTC2DSXY', 3, NULL, 'di-cgj44o5utp', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1109, 402.9, 38.85, 150, NULL, 'LIB-S02-F0012-FATHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 515054260, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H2FE7DSXY', 1, NULL, 'di-chjks71yts', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (989, 392.9, 30.33, 150, NULL, 'LIB-S01-F0004-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 740363473, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HT1EQDSXY', 2, NULL, 'di-firw2yrr6p', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1186, 456.6, 41.56, 150, NULL, 'LIB-S02-F0011-FATHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 803179943, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HU0MWDSXY', 1, NULL, 'di-fto7s7q4tl', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (954, 430.6, 36.04, 150, NULL, 'LIB-S02-F0006-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 735808473, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H82XRDSXY', 2, NULL, 'di-g12ozs6dqx', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1003, 441, 34.97, 150, NULL, 'LIB-S02-F0003-FATHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 790731596, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HG327DSXY', 1, NULL, 'di-g8y9nnmgql', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1052, 441.7, 35.11, 150, NULL, 'LIB-S02-F0009-FATHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 701341489, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HN2K4DSXY', 2, NULL, 'di-iu2ppejj5j', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1113, 388.7, 32.53, 150, NULL, 'LIB-S02-RETURNING-S01-F0005-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 722296859, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HC2M0DSXY', 1, NULL, 'di-l8nqjq5rtc', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (937, 452.9, 37.67, 150, NULL, 'LIB-S02-F0002-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 412134604, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H9P4FDSXY', 1, NULL, 'di-luqa2rjvrf', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (911, 434.7, 33.19, 150, NULL, 'LIB-S01-F0002-MOTHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 714338469, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HZVSCDSXY', 2, NULL, 'di-n90gaezge3', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1014, 424.1, 30.26, 150, NULL, 'LIB-S02-F0005-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 580555849, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HJ803DSXY', 3, NULL, 'di-ntkzgdlb44', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1008, 448.8, 31.43, 150, NULL, 'LIB-S02-F0002-FATHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 721433111, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HH89WDSXY', 3, NULL, 'di-qxj69yihiy', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1059, 384.3, 44.38, 150, NULL, 'LIB-S02-F0004-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 620230217, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H8TJ6DSXY', 3, NULL, 'di-rijsqtfmyl', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1126, 384.4, 39.86, 150, NULL, 'LIB-S01-F0012-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 762036516, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H4NQDDSXY', 3, NULL, 'di-rojmiyaaas', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1042, 410.8, 38.44, 150, NULL, 'LIB-S01-F0003-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 419390634, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HVG4DDSXY', 4, NULL, 'di-sq6fmdk6yr', 'OBI:0002117', NULL, 'ad-9xi4otnkl6', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (921, 427.5, 38.44, 150, NULL, 'LIB-S02-F0002-MOTHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 629336193, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'H7RD6DSXY', 2, NULL, 'di-xktzywg9an', 'OBI:0002117', NULL, 'ad-4b1di32cvz', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+
+
+--
+-- Data for Name: genomicsassay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-0dku7utnnn', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0004-father-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-1spnpbvtso', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0012-mother-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-25ehssr86c', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0012-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-34ao57nmnq', 'https://example.org/cam-testdata/small/GenomicsAssay/s01-f0002-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-48730kokyp', 'https://example.org/cam-testdata/small/GenomicsAssay/s01-f0006-father-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-7mkg18ca72', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0003-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-bjm3lstvjk', 'https://example.org/cam-testdata/small/GenomicsAssay/s01-f0011-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-br21k7zuna', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0010-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-bruv702mlq', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0001-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-cgj44o5utp', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0008-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-chjks71yts', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0012-father-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-firw2yrr6p', 'https://example.org/cam-testdata/small/GenomicsAssay/s01-f0004-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-fto7s7q4tl', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0011-father-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-g12ozs6dqx', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0006-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-g8y9nnmgql', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0003-father-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-iu2ppejj5j', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0009-father-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-l8nqjq5rtc', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-returning-s01-f0005-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-luqa2rjvrf', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0002-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-n90gaezge3', 'https://example.org/cam-testdata/small/GenomicsAssay/s01-f0002-mother-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-ntkzgdlb44', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0005-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-qxj69yihiy', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0002-father-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-rijsqtfmyl', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0004-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-rojmiyaaas', 'https://example.org/cam-testdata/small/GenomicsAssay/s01-f0012-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-sq6fmdk6yr', 'https://example.org/cam-testdata/small/GenomicsAssay/s01-f0003-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-xktzywg9an', 'https://example.org/cam-testdata/small/GenomicsAssay/s02-f0002-mother-wgs');
+
+
+--
+-- Data for Name: genomicsassay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-0dku7utnnn', 'dr-7cmrrchrb2');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-1spnpbvtso', 'dr-rthti3h8qh');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-25ehssr86c', 'dr-kxejd1xust');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-34ao57nmnq', 'dr-3ay88rjpq7');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-48730kokyp', 'dr-l2tutwpe1u');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-7mkg18ca72', 'dr-czqmekc4k9');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-bjm3lstvjk', 'dr-w6fcc1x2x3');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-br21k7zuna', 'dr-q8dppwlx74');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-bruv702mlq', 'dr-gfqyfal0g4');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-cgj44o5utp', 'dr-dv899gzt40');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-chjks71yts', 'dr-am7lr2y8ef');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-firw2yrr6p', 'dr-fdxdtru8l2');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-fto7s7q4tl', 'dr-jttmffjdeu');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-g12ozs6dqx', 'dr-wjooqqfn1g');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-g8y9nnmgql', 'dr-wyy6htjq29');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-iu2ppejj5j', 'dr-ko8n1f4o85');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-l8nqjq5rtc', 'dr-57nzhcprk0');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-luqa2rjvrf', 'dr-zmk9npxmdg');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-n90gaezge3', 'dr-fpe7cm9118');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-ntkzgdlb44', 'dr-nt2q04ykzv');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-qxj69yihiy', 'dr-6rz35r1dcn');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-rijsqtfmyl', 'dr-vqp87va56v');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-rojmiyaaas', 'dr-a5t68p77a3');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-sq6fmdk6yr', 'dr-ay99mw28h9');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-xktzywg9an', 'dr-l4caxcumdx');
+
+
+--
+-- Data for Name: genomicsassay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-0dku7utnnn', 'bs-4738chr6tm');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-1spnpbvtso', 'bs-debyobor67');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-25ehssr86c', 'bs-qfaoo63s3j');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-34ao57nmnq', 'bs-mkwfg60t6o');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-48730kokyp', 'bs-po7nbit95v');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-7mkg18ca72', 'bs-7i4ai02qm7');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-bjm3lstvjk', 'bs-i68v99tbwy');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-br21k7zuna', 'bs-qm0dlp7ik5');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-bruv702mlq', 'bs-ownnxjyr9y');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-cgj44o5utp', 'bs-pu48nhp9on');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-chjks71yts', 'bs-c9m3animcq');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-firw2yrr6p', 'bs-4ez6za4vnj');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-fto7s7q4tl', 'bs-x12ulavrim');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-g12ozs6dqx', 'bs-o1smndjojs');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-g8y9nnmgql', 'bs-8oa86ma9ot');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-iu2ppejj5j', 'bs-k29u6tlui0');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-l8nqjq5rtc', 'bs-2lujybqhao');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-luqa2rjvrf', 'bs-xl9a6llxio');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-n90gaezge3', 'bs-fpd4arpkia');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-ntkzgdlb44', 'bs-5rgzjle102');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-qxj69yihiy', 'bs-zznq3y70wq');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-rijsqtfmyl', 'bs-08dyug60bv');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-rojmiyaaas', 'bs-20483amku9');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-sq6fmdk6yr', 'bs-bm46zush6y');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-xktzywg9an', 'bs-aq1hmsfl13');
+
+
+--
+-- Data for Name: genomicsassay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-0dku7utnnn', 'pt-yuolgzovn5');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-1spnpbvtso', 'pt-wjcidufzz8');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-25ehssr86c', 'pt-f39hc6n8dq');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-34ao57nmnq', 'pt-p8lz6kia0j');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-48730kokyp', 'pt-9gk8jq9c8a');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-7mkg18ca72', 'pt-9mylk1ozmd');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-bjm3lstvjk', 'pt-e1qowyg6qe');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-br21k7zuna', 'pt-2qhnztec9g');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-bruv702mlq', 'pt-r22hejnzwv');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-cgj44o5utp', 'pt-fhfb8mfhx3');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-chjks71yts', 'pt-j86rjc1yiy');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-firw2yrr6p', 'pt-x2oc43ni3s');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-fto7s7q4tl', 'pt-3heturwy6c');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-g12ozs6dqx', 'pt-pkqb7v1zxd');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-g8y9nnmgql', 'pt-6vj8yjqt9f');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-iu2ppejj5j', 'pt-r8x9pj0tys');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-l8nqjq5rtc', 'pt-g7k8bawahu');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-luqa2rjvrf', 'pt-l98koluj11');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-n90gaezge3', 'pt-rxqwqab2pf');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-ntkzgdlb44', 'pt-vvn9rj70ad');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-qxj69yihiy', 'pt-undm70vrd3');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-rijsqtfmyl', 'pt-tyk26seuny');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-rojmiyaaas', 'pt-z07ixekmp1');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-sq6fmdk6yr', 'pt-xoyf6cflcc');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-xktzywg9an', 'pt-0y0gjl36rz');
 
 
 --
@@ -2599,37 +3065,58 @@ INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('d
 --
 
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (100398029, 'MS:1000568', 'd42b5d50485308a6d4d2f69a4fa9c9d1');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1103332127, 'MS:1000568', '96ee45dc1ed1efc6ba356027a7c27648');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1134906529, 'MS:1000569', '3cd66e5ca74760db7562f171b73f1aa18d9c467b');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1199321690, 'MS:1000568', '63f6cae73366b128c03c08a40f214af1');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1265009556, 'MS:1000568', '1c518bc65e8081f3009680496ba6980d');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1310446253, 'MS:1000568', 'eb27359b7290f1d3b506add5b6fb0e4b');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1343341539, 'MS:1000568', '394e98cdac1c2216d5586f8d49a1012b');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (140940035, 'MS:1000568', 'ebb618957ac29cb0d8ac8c187707a9f0');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1448894435, 'MS:1000568', '9e77f8a008469cef6a034fd28f26d876');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1456863985, 'MS:1000568', '7b08955ef57d8785cef93f07655b8169');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1544623169, 'MS:1000568', '4514d0cf128413b063af03e5a67d4770');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1590602476, 'MS:1000568', 'bcda5e72812931775167eb952b4c7eb2');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1643754301, 'MS:1000568', '5fc551e285e3336094ce909a95f68e79');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1646318231, 'MS:1000568', 'a3be416d6d8295ee629c9dd6b953187a');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (166049792, 'MS:1000568', 'b01cc90cb0cbb54e4790afc1c991d1f9');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1678423249, 'MS:1000568', '74f602c7382b0c81ea371542a677887c');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1709197861, 'MS:1000568', 'f13c316adf65c0c3079f6c2d8e0fccd6');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1713912543, 'MS:1000568', '6e98191a5267d584a7bad3f721d9addd');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1736106584, 'MS:1000568', '5389ff4ce69df7c40ef1a7c1ae0517ad');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1789807970, 'MS:1000568', 'e15e35712606c4ebb5e24686a986bd75');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1811443486, 'MS:1000568', 'a2786eb5d29000526eb1eb812cdd4902');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1857147887, 'MS:1000568', '100939f550ae01d446fa1e72c9f7180a');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (1871384782, 'MS:1000568', '5798f78bc6479fb66a752b2b2b7ac168');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (2074631325, 'MS:1000568', '9772ca77a0b1c30ea74320756a6bbc81');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (2097829642, 'MS:1000568', 'a06c69bf25fba5e72011ac66c7c963bb');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (226023833, 'MS:1000569', '9f49014628a8929cdcf316210f6ae4c42474bb19');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (241957505, 'MS:1000568', 'a722f8e36358eb7d86996a0c23fc2dd9');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (253728629, 'MS:1000568', '1d545d25448131f82340cbaede782e2f');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (2648435, 'MS:1000568', '20c9ff43dbd127b052a799c8ef1881a9');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (281343037, 'MS:1000568', '5cf5bed774b80ffd3db913037a3ed074');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (38094842, 'MS:1000568', '2b3bbd21879470f178a7d845a72865f7');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (407092195, 'MS:1000568', '2e7dfb13e7db1bdc76df2552b3157210');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (454235717, 'MS:1000569', '3448fa9a9acaeada864c58d81c12f14852fcd745');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (46272352, 'MS:1000568', 'f8a01b172a2b25a76fb78dc0bf18561c');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (499796144, 'MS:1000569', '6257261af4d88fdbb700859ece9f1f392e80ff0d');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (501180582, 'MS:1000568', '36fafacecec39f6d2c5e114cd59ae222');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (526448442, 'MS:1000568', '36ecfc28cd9e7981ff39f89d00d73207');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (528903536, 'MS:1000568', '55c2c9ee0b78a3f74b6f4a5812d648ca');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (540734665, 'MS:1000568', '4bf872b9afbce5fa3e130917c004c5e9');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (549134048, 'MS:1000568', 'bb7bd159c39dd4ebf13bc97737d3caa5');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (564956558, 'MS:1000568', 'c23a48d39c4db1c019e5196a6c331dfd');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (5831559, 'MS:1000568', '96e8c8b67baaf49d8443961249ec281a');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (597792039, 'MS:1000568', '80116635b858f0a03a31cb84ad9ce315');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (610082337, 'MS:1000568', 'e252c03596782a8d1663a7ba6f23de69');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (621880040, 'MS:1000568', 'cb36850f678d7bbcede363b470c78900');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (698577365, 'MS:1000568', 'd9d56493bd5ef4e1110d25753e1d46d1');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (718043767, 'MS:1000568', 'b552b016509bf70a999e9d0c31bcceec');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (73171820, 'MS:1000568', '25cb5fba61e42686d51b11c0e0392841');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (793094578, 'MS:1000568', 'd7ec12c75a3bced8eeafe5a6da38a802');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (818513915, 'MS:1000568', '525c596bf89948c56890721066137c4c');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (865944501, 'MS:1000568', '115b91629a6edc707d1014464d9249c5');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (884686414, 'MS:1000568', 'ac5c73e79795e6cb49510d6fd78f9384');
+INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (888202545, 'MS:1000568', 'a0e52fb042af009025b63a2d82bc4404');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (897388706, 'MS:1000568', '461bbe425c3a22422cf2b9cbcad5a868');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (918934343, 'MS:1000568', '354346173ea4dec48d98a4983ae47457');
 INSERT INTO cam.hashdigest (id, hash_type, hash_value) VALUES (953888607, 'MS:1000569', 'c1cc45c991e8b8d7e965f766042ead6ecdbd1d88');
@@ -2939,6 +3426,51 @@ INSERT INTO cam.sample_storage_method (sample_sample_id, storage_method) VALUES 
 INSERT INTO cam.sample_storage_method (sample_sample_id, storage_method) VALUES ('bs-z08ja02mb2', 'OBI:0000819');
 INSERT INTO cam.sample_storage_method (sample_sample_id, storage_method) VALUES ('bs-zgjm1sylgy', 'OBI:0000819');
 INSERT INTO cam.sample_storage_method (sample_sample_id, storage_method) VALUES ('bs-zznq3y70wq', 'OBI:0000915');
+
+
+--
+-- Data for Name: sequencingassay; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.sequencingassay (library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('LIB-S02-F0011-FATHER-HIFI', NULL, false, 'NCIT:C146819', NULL, 4752412, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, NULL, NULL, 'CAMO:0000030', 'di-2r5ffpqdw0', 'OBI:0000626', NULL, 'ad-ml3u7ib0d9', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.sequencingassay (library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('LIB-S02-F0008-PROBAND-HIFI', NULL, false, 'NCIT:C146819', NULL, 4260269, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, NULL, NULL, 'CAMO:0000030', 'di-4zl7v0wc9e', 'OBI:0000626', NULL, 'ad-ml3u7ib0d9', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.sequencingassay (library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('LIB-S02-F0002-PROBAND-HIFI', NULL, false, 'NCIT:C146819', NULL, 6000634, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, NULL, NULL, 'CAMO:0000030', 'di-rjmh5kyj4e', 'OBI:0000626', NULL, 'ad-ml3u7ib0d9', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+
+
+--
+-- Data for Name: sequencingassay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.sequencingassay_external_id (sequencingassay_assay_id, external_id) VALUES ('di-2r5ffpqdw0', 'https://example.org/cam-testdata/small/SequencingAssay/s02-f0011-father-hifi');
+INSERT INTO cam.sequencingassay_external_id (sequencingassay_assay_id, external_id) VALUES ('di-4zl7v0wc9e', 'https://example.org/cam-testdata/small/SequencingAssay/s02-f0008-proband-hifi');
+INSERT INTO cam.sequencingassay_external_id (sequencingassay_assay_id, external_id) VALUES ('di-rjmh5kyj4e', 'https://example.org/cam-testdata/small/SequencingAssay/s02-f0002-proband-hifi');
+
+
+--
+-- Data for Name: sequencingassay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.sequencingassay_file_id (sequencingassay_assay_id, file_id_file_id) VALUES ('di-2r5ffpqdw0', 'dr-i5ngklk1au');
+INSERT INTO cam.sequencingassay_file_id (sequencingassay_assay_id, file_id_file_id) VALUES ('di-4zl7v0wc9e', 'dr-mkn4epe5c0');
+INSERT INTO cam.sequencingassay_file_id (sequencingassay_assay_id, file_id_file_id) VALUES ('di-rjmh5kyj4e', 'dr-yayajfc9i6');
+
+
+--
+-- Data for Name: sequencingassay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.sequencingassay_sample_id (sequencingassay_assay_id, sample_id_sample_id) VALUES ('di-2r5ffpqdw0', 'bs-x12ulavrim');
+INSERT INTO cam.sequencingassay_sample_id (sequencingassay_assay_id, sample_id_sample_id) VALUES ('di-4zl7v0wc9e', 'bs-pu48nhp9on');
+INSERT INTO cam.sequencingassay_sample_id (sequencingassay_assay_id, sample_id_sample_id) VALUES ('di-rjmh5kyj4e', 'bs-xl9a6llxio');
+
+
+--
+-- Data for Name: sequencingassay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.sequencingassay_subject_id (sequencingassay_assay_id, subject_id_subject_id) VALUES ('di-2r5ffpqdw0', 'pt-3heturwy6c');
+INSERT INTO cam.sequencingassay_subject_id (sequencingassay_assay_id, subject_id_subject_id) VALUES ('di-4zl7v0wc9e', 'pt-fhfb8mfhx3');
+INSERT INTO cam.sequencingassay_subject_id (sequencingassay_assay_id, subject_id_subject_id) VALUES ('di-rjmh5kyj4e', 'pt-l98koluj11');
 
 
 --
@@ -3587,6 +4119,86 @@ INSERT INTO cam.subjectassertion_value_concept (subjectassertion_assertion_id, v
 
 
 --
+-- Data for Name: transcriptomicsassay; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S01-F0006-FATHER-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 99373471, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'HWJWRDSXY', 2, NULL, 'di-06jca3xq42', 'OBI:0003090', NULL, 'ad-x5ubww6slu', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S02-F0003-PROBAND-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 52258683, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'H8H5ZDSXY', 4, NULL, 'di-2izmbwf21i', 'OBI:0003090', NULL, 'ad-1yrfxczm23', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S01-F0012-PROBAND-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 78362192, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'H3H4ZDSXY', 1, NULL, 'di-5t9wtg4dfn', 'OBI:0003090', NULL, 'ad-x5ubww6slu', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S02-F0004-FATHER-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 86507410, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'HK56DDSXY', 2, NULL, 'di-crasecn9p2', 'OBI:0003090', NULL, 'ad-1yrfxczm23', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S01-F0002-PROBAND-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 81685858, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'H4VU9DSXY', 3, NULL, 'di-eg9up5x700', 'OBI:0003090', NULL, 'ad-x5ubww6slu', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S01-F0011-MOTHER-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 93112580, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'HJHVKDSXY', 1, NULL, 'di-k59lmfshxk', 'OBI:0003090', NULL, 'ad-x5ubww6slu', 'co-tam2ciyi45', 'sd-3s8wpdnf71');
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S02-F0010-PROBAND-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 70603727, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'H9PC1DSXY', 4, NULL, 'di-nvwow0b3rz', 'OBI:0003090', NULL, 'ad-1yrfxczm23', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S02-RETURNING-S01-F0005-PROBAND-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 85398268, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'HUX2CDSXY', 1, NULL, 'di-o7cll5v0dg', 'OBI:0003090', NULL, 'ad-1yrfxczm23', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S02-F0003-MOTHER-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 98880638, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'H2RQXDSXY', 2, NULL, 'di-pl0j3oioax', 'OBI:0003090', NULL, 'ad-1yrfxczm23', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-S02-F0011-PROBAND-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 64726719, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, 'HJ91CDSXY', 2, NULL, 'di-v4fhtfkke0', 'OBI:0003090', NULL, 'ad-1yrfxczm23', 'co-yly4xno8c0', 'sd-2lx98atcp0');
+
+
+--
+-- Data for Name: transcriptomicsassay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-06jca3xq42', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0006-father-rnaseq');
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-2izmbwf21i', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0003-proband-rnaseq');
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-5t9wtg4dfn', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0012-proband-rnaseq');
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-crasecn9p2', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0004-father-rnaseq');
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-eg9up5x700', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0002-proband-rnaseq');
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-k59lmfshxk', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s01-f0011-mother-rnaseq');
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-nvwow0b3rz', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0010-proband-rnaseq');
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-o7cll5v0dg', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-returning-s01-f0005-proband-rnaseq');
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-pl0j3oioax', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0003-mother-rnaseq');
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-v4fhtfkke0', 'https://example.org/cam-testdata/small/TranscriptomicsAssay/s02-f0011-proband-rnaseq');
+
+
+--
+-- Data for Name: transcriptomicsassay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-06jca3xq42', 'dr-p5qqgqi01e');
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-2izmbwf21i', 'dr-fb5r2gqpkq');
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-5t9wtg4dfn', 'dr-rqz27f28ok');
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-crasecn9p2', 'dr-a646k39w4v');
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-eg9up5x700', 'dr-4i1ocaghm9');
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-k59lmfshxk', 'dr-r0ne5bv7k4');
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-nvwow0b3rz', 'dr-z2ep1dtny2');
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-o7cll5v0dg', 'dr-1edr5zycs7');
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-pl0j3oioax', 'dr-lb7czn3uvn');
+INSERT INTO cam.transcriptomicsassay_file_id (transcriptomicsassay_assay_id, file_id_file_id) VALUES ('di-v4fhtfkke0', 'dr-yfikl8pkvb');
+
+
+--
+-- Data for Name: transcriptomicsassay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-06jca3xq42', 'bs-mmwh4u6xgb');
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-2izmbwf21i', 'bs-8yrxmmgyc3');
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-5t9wtg4dfn', 'bs-q5a6b9u1zn');
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-crasecn9p2', 'bs-lvyp2a2swe');
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-eg9up5x700', 'bs-8w1pmyml8t');
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-k59lmfshxk', 'bs-xfa4h8iruu');
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-nvwow0b3rz', 'bs-fgxpylqpw2');
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-o7cll5v0dg', 'bs-y8mi9al2z2');
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-pl0j3oioax', 'bs-z08ja02mb2');
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-v4fhtfkke0', 'bs-wjfv7ftvkq');
+
+
+--
+-- Data for Name: transcriptomicsassay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-06jca3xq42', 'pt-9gk8jq9c8a');
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-2izmbwf21i', 'pt-9mylk1ozmd');
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-5t9wtg4dfn', 'pt-z07ixekmp1');
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-crasecn9p2', 'pt-yuolgzovn5');
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-eg9up5x700', 'pt-p8lz6kia0j');
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-k59lmfshxk', 'pt-455yp3stzr');
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-nvwow0b3rz', 'pt-2qhnztec9g');
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-o7cll5v0dg', 'pt-g7k8bawahu');
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-pl0j3oioax', 'pt-2tcvf9d0mr');
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-v4fhtfkke0', 'pt-54i7xpb3so');
+
+
+--
 -- Data for Name: virtualbiorepository; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
@@ -3629,6 +4241,14 @@ INSERT INTO cam.vocabulary (vocabulary_prefix, name, vocabulary_uri, vocabulary_
 INSERT INTO cam.vocabulary (vocabulary_prefix, name, vocabulary_uri, vocabulary_id, fhir_system, description, version, vocabulary_source) VALUES ('mesh', 'Medical Subject Headings', 'http://id.nlm.nih.gov/mesh/', NULL, 'http://terminology.hl7.org/CodeSystem/MSH', 'MeSH (Medical Subject Headings) is the National Library of Medicine''s controlled vocabulary thesaurus. It consists of sets of terms naming descriptors in a hierarchical structure that permits searching at various levels of specificity. This thesaurus is used by NLM for indexing articles from biomedical journals, cataloguing of books, documents, etc.', NULL, NULL);
 INSERT INTO cam.vocabulary (vocabulary_prefix, name, vocabulary_uri, vocabulary_id, fhir_system, description, version, vocabulary_source) VALUES ('snomedct', 'Systematized Nomenclature of Medicine - Clinical Terms', 'http://snomed.info/id/', NULL, 'http://snomed.info/sct', 'SNOMED CT (Systematized Nomenclature of Medicine -- Clinical Terms), is a systematically organized computer processable collection of medical terminology covering most areas of clinical information such as diseases, findings, procedures, microorganisms, pharmaceuticals, etc.', NULL, NULL);
 INSERT INTO cam.vocabulary (vocabulary_prefix, name, vocabulary_uri, vocabulary_id, fhir_system, description, version, vocabulary_source) VALUES ('ucum', 'Unified Code for Units of Measure', 'https://units-of-measurement.org/', NULL, 'http://unitsofmeasure.org', 'Unified Code for Units of Measure (UCUM) is a code system intended to include all units of measures being contemporarily used in international science, engineering, and business.', NULL, NULL);
+
+
+--
+-- Name: accesspolicy_data_use_modifier accesspolicy_data_use_modifier_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.accesspolicy_data_use_modifier
+    ADD CONSTRAINT accesspolicy_data_use_modifier_pkey PRIMARY KEY (accesspolicy_access_policy_id, data_use_modifier);
 
 
 --
@@ -3952,6 +4572,46 @@ ALTER TABLE ONLY cam.file_subject_id
 
 
 --
+-- Name: genomicsassay_external_id genomicsassay_external_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_external_id
+    ADD CONSTRAINT genomicsassay_external_id_pkey PRIMARY KEY (genomicsassay_assay_id, external_id);
+
+
+--
+-- Name: genomicsassay_file_id genomicsassay_file_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_file_id
+    ADD CONSTRAINT genomicsassay_file_id_pkey PRIMARY KEY (genomicsassay_assay_id, file_id_file_id);
+
+
+--
+-- Name: genomicsassay genomicsassay_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay
+    ADD CONSTRAINT genomicsassay_pkey PRIMARY KEY (assay_id);
+
+
+--
+-- Name: genomicsassay_sample_id genomicsassay_sample_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_sample_id
+    ADD CONSTRAINT genomicsassay_sample_id_pkey PRIMARY KEY (genomicsassay_assay_id, sample_id_sample_id);
+
+
+--
+-- Name: genomicsassay_subject_id genomicsassay_subject_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_subject_id
+    ADD CONSTRAINT genomicsassay_subject_id_pkey PRIMARY KEY (genomicsassay_assay_id, subject_id_subject_id);
+
+
+--
 -- Name: hashdigest hashdigest_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
 --
 
@@ -4045,6 +4705,46 @@ ALTER TABLE ONLY cam.sample_processing
 
 ALTER TABLE ONLY cam.sample_storage_method
     ADD CONSTRAINT sample_storage_method_pkey PRIMARY KEY (sample_sample_id, storage_method);
+
+
+--
+-- Name: sequencingassay_external_id sequencingassay_external_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_external_id
+    ADD CONSTRAINT sequencingassay_external_id_pkey PRIMARY KEY (sequencingassay_assay_id, external_id);
+
+
+--
+-- Name: sequencingassay_file_id sequencingassay_file_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_file_id
+    ADD CONSTRAINT sequencingassay_file_id_pkey PRIMARY KEY (sequencingassay_assay_id, file_id_file_id);
+
+
+--
+-- Name: sequencingassay sequencingassay_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay
+    ADD CONSTRAINT sequencingassay_pkey PRIMARY KEY (assay_id);
+
+
+--
+-- Name: sequencingassay_sample_id sequencingassay_sample_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_sample_id
+    ADD CONSTRAINT sequencingassay_sample_id_pkey PRIMARY KEY (sequencingassay_assay_id, sample_id_sample_id);
+
+
+--
+-- Name: sequencingassay_subject_id sequencingassay_subject_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_subject_id
+    ADD CONSTRAINT sequencingassay_subject_id_pkey PRIMARY KEY (sequencingassay_assay_id, subject_id_subject_id);
 
 
 --
@@ -4213,6 +4913,46 @@ ALTER TABLE ONLY cam.subjectassertion_value_concept
 
 ALTER TABLE ONLY cam.synonym
     ADD CONSTRAINT synonym_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: transcriptomicsassay_external_id transcriptomicsassay_external_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_external_id
+    ADD CONSTRAINT transcriptomicsassay_external_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, external_id);
+
+
+--
+-- Name: transcriptomicsassay_file_id transcriptomicsassay_file_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_file_id
+    ADD CONSTRAINT transcriptomicsassay_file_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, file_id_file_id);
+
+
+--
+-- Name: transcriptomicsassay transcriptomicsassay_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay
+    ADD CONSTRAINT transcriptomicsassay_pkey PRIMARY KEY (assay_id);
+
+
+--
+-- Name: transcriptomicsassay_sample_id transcriptomicsassay_sample_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_sample_id
+    ADD CONSTRAINT transcriptomicsassay_sample_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, sample_id_sample_id);
+
+
+--
+-- Name: transcriptomicsassay_subject_id transcriptomicsassay_subject_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_subject_id
+    ADD CONSTRAINT transcriptomicsassay_subject_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, subject_id_subject_id);
 
 
 --

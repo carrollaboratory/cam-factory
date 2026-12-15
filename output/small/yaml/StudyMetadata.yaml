@@ -6,8 +6,8 @@
   - mesh:D008137  # Longitudinal Studies
   - mesh:D016022  # Case-Control Studies
   clinical_data_source_type:
-  - CAMO:0000014  # Electronic Health Record
   - CAMO:0000011  # Research Assessment
+  - CAMO:0000014  # Electronic Health Record
   data_category:
   - edam:topic_0625  # Genotype and phenotype
   - edam:topic_3673  # Whole genome sequencing

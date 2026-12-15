@@ -38,10 +38,21 @@ CREATE TABLE cam.accesspolicy (
     access_policy_id text NOT NULL,
     data_use_accession text,
     data_use_permission text NOT NULL,
-    data_use_modifier text,
-    disease_limitation text,
+    disease_limitation_source_code text,
+    disease_limitation_source_text text,
+    disease_limitation_concept text,
     access_description text,
     website text
+);
+
+
+--
+-- Name: accesspolicy_data_use_modifier; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.accesspolicy_data_use_modifier (
+    accesspolicy_access_policy_id text CONSTRAINT accesspolicy_data_use_modif_accesspolicy_access_policy_not_null NOT NULL,
+    data_use_modifier text NOT NULL
 );
 
 
@@ -454,6 +465,7 @@ CREATE TABLE cam.familyrelationship_external_id (
 
 CREATE TABLE cam.file (
     file_id text NOT NULL,
+    file_content_access_policy_id text NOT NULL,
     filename text,
     file_extension text NOT NULL,
     data_category text,
@@ -506,6 +518,82 @@ CREATE TABLE cam.file_sample_id (
 
 CREATE TABLE cam.file_subject_id (
     file_file_id text NOT NULL,
+    subject_id_subject_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay (
+    max_insert_size integer,
+    mean_insert_size double precision,
+    mean_depth double precision,
+    mean_read_length integer,
+    target_capture_kit text,
+    library_name text,
+    experiment_strategy text,
+    is_paired_end boolean,
+    platform text,
+    instrument_model text,
+    total_reads integer,
+    is_adapter_trimmed boolean,
+    adapter_sequencing text,
+    quality_scale text,
+    reference_genome text,
+    workflow_type text,
+    workflow_tool text,
+    workflow_version text,
+    workflow_endpoint text,
+    flow_cell text,
+    lane_number integer,
+    sequencing_mode text,
+    assay_id text NOT NULL,
+    assay_type text NOT NULL,
+    assay_source text,
+    activity_definition_id text,
+    access_policy_id text NOT NULL,
+    study_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_external_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_external_id (
+    genomicsassay_assay_id text NOT NULL,
+    external_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_file_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_file_id (
+    genomicsassay_assay_id text NOT NULL,
+    file_id_file_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_sample_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_sample_id (
+    genomicsassay_assay_id text NOT NULL,
+    sample_id_sample_id text NOT NULL
+);
+
+
+--
+-- Name: genomicsassay_subject_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.genomicsassay_subject_id (
+    genomicsassay_assay_id text NOT NULL,
     subject_id_subject_id text NOT NULL
 );
 
@@ -645,6 +733,77 @@ CREATE TABLE cam.sample_processing (
 CREATE TABLE cam.sample_storage_method (
     sample_sample_id text NOT NULL,
     storage_method text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay (
+    library_name text,
+    experiment_strategy text,
+    is_paired_end boolean,
+    platform text,
+    instrument_model text,
+    total_reads integer,
+    is_adapter_trimmed boolean,
+    adapter_sequencing text,
+    quality_scale text,
+    reference_genome text,
+    workflow_type text,
+    workflow_tool text,
+    workflow_version text,
+    workflow_endpoint text,
+    flow_cell text,
+    lane_number integer,
+    sequencing_mode text,
+    assay_id text NOT NULL,
+    assay_type text NOT NULL,
+    assay_source text,
+    activity_definition_id text,
+    access_policy_id text NOT NULL,
+    study_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_external_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_external_id (
+    sequencingassay_assay_id text NOT NULL,
+    external_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_file_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_file_id (
+    sequencingassay_assay_id text NOT NULL,
+    file_id_file_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_sample_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_sample_id (
+    sequencingassay_assay_id text NOT NULL,
+    sample_id_sample_id text NOT NULL
+);
+
+
+--
+-- Name: sequencingassay_subject_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.sequencingassay_subject_id (
+    sequencingassay_assay_id text NOT NULL,
+    subject_id_subject_id text NOT NULL
 );
 
 
@@ -891,6 +1050,79 @@ CREATE TABLE cam.synonym (
 
 
 --
+-- Name: transcriptomicsassay; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay (
+    library_strand text,
+    library_selection text,
+    library_name text,
+    experiment_strategy text,
+    is_paired_end boolean,
+    platform text,
+    instrument_model text,
+    total_reads integer,
+    is_adapter_trimmed boolean,
+    adapter_sequencing text,
+    quality_scale text,
+    reference_genome text,
+    workflow_type text,
+    workflow_tool text,
+    workflow_version text,
+    workflow_endpoint text,
+    flow_cell text,
+    lane_number integer,
+    sequencing_mode text,
+    assay_id text NOT NULL,
+    assay_type text NOT NULL,
+    assay_source text,
+    activity_definition_id text,
+    access_policy_id text NOT NULL,
+    study_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_external_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_external_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_extern_transcriptomicsassay_assay_not_null NOT NULL,
+    external_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_file_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_file_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_file_i_transcriptomicsassay_assay_not_null NOT NULL,
+    file_id_file_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_sample_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_sample_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_sample_transcriptomicsassay_assay_not_null NOT NULL,
+    sample_id_sample_id text NOT NULL
+);
+
+
+--
+-- Name: transcriptomicsassay_subject_id; Type: TABLE; Schema: cam; Owner: -
+--
+
+CREATE TABLE cam.transcriptomicsassay_subject_id (
+    transcriptomicsassay_assay_id text CONSTRAINT transcriptomicsassay_subjec_transcriptomicsassay_assay_not_null NOT NULL,
+    subject_id_subject_id text NOT NULL
+);
+
+
+--
 -- Name: virtualbiorepository; Type: TABLE; Schema: cam; Owner: -
 --
 
@@ -945,9 +1177,17 @@ CREATE TABLE cam.vocabulary (
 -- Data for Name: accesspolicy; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, data_use_modifier, disease_limitation, access_description, website) VALUES ('co-ajdm9fyxxz', 'DBGAP:phs000000', 'DUO:0000007', 'DUO:0000021', 'mesh:D012919', 'Use limited to studies of growth rate.', NULL);
-INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, data_use_modifier, disease_limitation, access_description, website) VALUES ('co-puem3gdzaf', NULL, 'DUO:0000042', NULL, NULL, 'Data may be used for any research on anatine health.', NULL);
-INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, data_use_modifier, disease_limitation, access_description, website) VALUES ('co-t869rg8xx6', NULL, 'DUO:0000042', 'DUO:0000045', NULL, 'Open to general research use; please credit the farm.', NULL);
+INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, disease_limitation_source_code, disease_limitation_source_text, disease_limitation_concept, access_description, website) VALUES ('co-ajdm9fyxxz', 'DBGAP:phs000000', 'DUO:0000007', 'DS-T21-IRB', 'Disease-specific research (trisomy 21), IRB approval required', 'MONDO:0008608', 'Use limited to studies of growth rate.', NULL);
+INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, disease_limitation_source_code, disease_limitation_source_text, disease_limitation_concept, access_description, website) VALUES ('co-puem3gdzaf', NULL, 'DUO:0000042', NULL, NULL, NULL, 'Data may be used for any research on anatine health.', NULL);
+INSERT INTO cam.accesspolicy (access_policy_id, data_use_accession, data_use_permission, disease_limitation_source_code, disease_limitation_source_text, disease_limitation_concept, access_description, website) VALUES ('co-t869rg8xx6', NULL, 'DUO:0000042', NULL, NULL, NULL, 'Open to general research use; please credit the farm.', NULL);
+
+
+--
+-- Data for Name: accesspolicy_data_use_modifier; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.accesspolicy_data_use_modifier (accesspolicy_access_policy_id, data_use_modifier) VALUES ('co-ajdm9fyxxz', 'DUO:0000021');
+INSERT INTO cam.accesspolicy_data_use_modifier (accesspolicy_access_policy_id, data_use_modifier) VALUES ('co-t869rg8xx6', 'DUO:0000045');
 
 
 --
@@ -998,45 +1238,34 @@ INSERT INTO cam.aliquot_external_id (aliquot_aliquot_id, external_id) VALUES ('a
 -- Data for Name: assay; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-9dukh3vbqc', 'OBI:0002117', NULL, 'ad-9uamjmgmeq', 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-m3z7cpc2we', 'OBI:0002117', NULL, 'ad-9uamjmgmeq', 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
-INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-se45mku9cl', 'OBI:0002117', NULL, 'ad-9uamjmgmeq', 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+INSERT INTO cam.assay (assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('di-amesoaj6zl', 'OBI:0002031', NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
 
 
 --
 -- Data for Name: assay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-9dukh3vbqc', 'https://example.org/cam-testdata/tiny/Assay/trio1-father-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-m3z7cpc2we', 'https://example.org/cam-testdata/tiny/Assay/trio1-proband-wgs');
-INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-se45mku9cl', 'https://example.org/cam-testdata/tiny/Assay/trio1-mother-wgs');
+INSERT INTO cam.assay_external_id (assay_assay_id, external_id) VALUES ('di-amesoaj6zl', 'https://example.org/cam-testdata/tiny/Assay/trio1-proband-snp-array');
 
 
 --
 -- Data for Name: assay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-9dukh3vbqc', 'dr-bpfgefc86h');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-m3z7cpc2we', 'dr-mabd0lfbmq');
-INSERT INTO cam.assay_file_id (assay_assay_id, file_id_file_id) VALUES ('di-se45mku9cl', 'dr-8racu3r89t');
 
 
 --
 -- Data for Name: assay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-9dukh3vbqc', 'bs-55cg5o8i0k');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-m3z7cpc2we', 'bs-x1o5ezuit1');
-INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-se45mku9cl', 'bs-dy45fxh8vr');
+INSERT INTO cam.assay_sample_id (assay_assay_id, sample_id_sample_id) VALUES ('di-amesoaj6zl', 'bs-x1o5ezuit1');
 
 
 --
 -- Data for Name: assay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-9dukh3vbqc', 'pt-r4rv0bzkwc');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-m3z7cpc2we', 'pt-0u4gl52nuc');
-INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-se45mku9cl', 'pt-nlpxyndlla');
+INSERT INTO cam.assay_subject_id (assay_assay_id, subject_id_subject_id) VALUES ('di-amesoaj6zl', 'pt-0u4gl52nuc');
 
 
 --
@@ -1069,6 +1298,7 @@ INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_c
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000019', NULL, 'CAMO', '0000019', 'Participant Asserted', 'Assertion made by a study participant.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000024', NULL, 'CAMO', '0000024', 'Participant', 'Study participant with consent, assent, or waiver of consent.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000025', NULL, 'CAMO', '0000025', 'Non-Participant', 'An individual not directly participating in a study, eg, the subject of a reported family history.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CAMO:0000030', NULL, 'CAMO', '0000030', 'Circular Consensus Sequencing (CCS)', 'Multi-pass reads of libraries with shorter DNA inserts (10kb-30kb).');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CDCREC:2054-5', NULL, 'CDCREC', '2054-5', 'Black or African American', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CDCREC:2106-3', NULL, 'CDCREC', '2106-3', 'White', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('CDCREC:2135-2', NULL, 'CDCREC', '2135-2', 'Hispanic or Latino', NULL);
@@ -1103,13 +1333,23 @@ INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_c
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('MS:1000568', NULL, 'MS', '1000568', 'MD5', 'MD5 (Message-Digest algorithm 5) is a (now deprecated) cryptographic hash function with a 128-bit hash value used to check the integrity of files.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('MS:1000569', NULL, 'MS', '1000569', 'SHA-1', 'SHA-1 (Secure Hash Algorithm-1) is a cryptographic hash function designed by the National Security Agency (NSA). It is also used to verify file integrity. Since 2011 it has been deprecated by the NIST as a U. S. government standard.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCBITaxon:9606', NULL, 'NCBITaxon', '9606', 'Homo sapiens', NULL);
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C101294', NULL, 'NCIT', 'C101294', 'Whole Genome Sequencing', 'A procedure that can determine the DNA sequence for nearly the entire genome of an individual.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C146817', NULL, 'NCIT', 'C146817', 'Illumina Sequencing', 'Illumina Sequencing');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C146819', NULL, 'NCIT', 'C146819', 'SMRT Sequencing', 'SMRT Sequencing');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C150428', NULL, 'NCIT', 'C150428', 'First-strand Library Sequencing', 'Directional sequencing, where the first read (or the only read in case of single end reads) is from the complement strand.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C163988', NULL, 'NCIT', 'C163988', 'Poly-A Enriched Genomic Library', 'A genomic library where the sample has been subjected to enrichment via binding to immobilized poly-T oligonucleotides, which will preferentially isolate polyadenylated (poly-A) RNAs.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C192768', NULL, 'NCIT', 'C192768', 'RNA Sequence Analysis', 'The determination of the sequence of purines and pyrimidines in a sample containing ribonucleic acid (RNA).');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C199314', NULL, 'NCIT', 'C199314', 'Adulthood', 'A time period in the human lifespan when full physical and intellectual maturity have been attained, which generally follows adolescence.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('NCIT:C89345', NULL, 'NCIT', 'C89345', 'Childhood', 'A time period that begins at the beginning of the human embryonic stage and continues until the end of adolescence.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0000257', NULL, 'OBI', '0000257', 'DNA extraction', 'A DNA extraction is a nucleic acid extraction where the desired output material is DNA.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0000626', NULL, 'OBI', '0000626', 'DNA sequencing assay', 'A sequencing assay which determines information on the sequence of a DNA molecule.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0000819', NULL, 'OBI', '0000819', 'anticoagulant tube storage of blood specimen', 'Storage of a blood specimen in a tube with anticoagulant');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0000915', NULL, 'OBI', '0000915', 'freezing storage', 'A storage process in temperature that maintenance the frozen status of the stored entities.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0001051', NULL, 'OBI', '0001051', 'DNA extract', 'The output of an extraction process in which DNA molecules are purified in order to exclude DNA from organellas.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0002031', NULL, 'OBI', '0002031', 'genotyping by SNP array assay', 'A genotyping by array assay that uses SNP array technology.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0002117', NULL, 'OBI', '0002117', 'whole genome sequencing assay', 'A DNA sequencing assay that intends to provide information about the sequence of an entire genome of an organism.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0002129', NULL, 'OBI', '0002129', 'Illumina HiSeq X Ten', 'A DNA sequencer that consists of a set of 10 HiSeq X Sequencing Systems.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('OBI:0003090', NULL, 'OBI', '0003090', 'bulk RNA-seq assay', 'A transcription profiling by RNA sequencing assay in which the sample that is sequenced is derived from a collection of cells, such as a tissue sample or entire cell culture, and therefore provides results representative of the aggregate of sample cells.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('UBERON:0000178', NULL, 'UBERON', '0000178', 'blood', 'A fluid that is composed of blood plasma and erythrocytes.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:data_0863', NULL, 'edam', 'data_0863', 'Sequence alignment', 'Alignment of multiple molecular sequences.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:data_3498', NULL, 'edam', 'data_3498', 'Sequence variations', 'Data on gene sequence variations resulting large-scale genotyping and DNA sequencing projects.');
@@ -1118,12 +1358,15 @@ INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_c
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:format_3475', NULL, 'edam', 'format_3475', 'TSV', 'Tabular data represented as tab-separated values in a text file.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_0199', NULL, 'edam', 'topic_0199', 'Genetic variation', 'Stable, naturally occurring mutations in a nucleotide sequence including alleles, naturally occurring mutations such as single base nucleotide substitutions, deletions and insertions, RFLPs and other polymorphisms.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_0625', NULL, 'edam', 'topic_0625', 'Genotype and phenotype', 'The study of genetic constitution of a living entity, such as an individual, and organism, a cell and so on, typically with respect to a particular observable phenotypic traits, or resources concerning such traits, which might be an aspect of biochemistry, physiology, morphology, anatomy, development and so on.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_2885', NULL, 'edam', 'topic_2885', 'DNA polymorphism', 'DNA polymorphism.');
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_3168', NULL, 'edam', 'topic_3168', 'Sequencing', 'The determination of complete (typically nucleotide) sequences, including those of genomes (full genome sequencing, de novo sequencing and resequencing), amplicons and transcriptomes.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_3170', NULL, 'edam', 'topic_3170', 'RNA-Seq', 'A topic concerning high-throughput sequencing of cDNA to measure the RNA content (transcriptome) of a sample, for example, to investigate how different alleles of a gene are expressed, detect post-transcriptional mutations or identify gene fusions.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_3173', NULL, 'edam', 'topic_3173', 'Epigenomics', 'The study of the epigenetic modifications of a whole cell, tissue, organism etc.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('edam:topic_3673', NULL, 'edam', 'topic_3673', 'Whole genome sequencing', 'Laboratory technique to sequence the complete DNA sequence of an organism''s genome at a single time.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('loinc:29463-7', NULL, 'loinc', '29463-7', 'Body Weight', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('loinc:39156-5', NULL, 'loinc', '39156-5', 'Body Mass Index', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('loinc:8302-2', NULL, 'loinc', '8302-2', 'Body Height', NULL);
+INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('loinc:LA26806-2', NULL, 'loinc', 'LA26806-2', 'GRCh38', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('mesh:D001520', NULL, 'mesh', 'D001520', 'Behavior and Behavior Mechanisms', NULL);
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('mesh:D003430', NULL, 'mesh', 'D003430', 'Cross-Sectional Studies', 'Studies in which the presence or absence of disease or other health-related variables are determined in each member of the study population or in a representative sample at one particular time. This contrasts with LONGITUDINAL STUDIES which are followed over a period of time.');
 INSERT INTO cam.concept (concept_curie, concept_id, vocabulary_prefix, concept_code, display, definition) VALUES ('mesh:D006330', NULL, 'mesh', 'D006330', 'Congenital Heart Defects', NULL);
@@ -1345,11 +1588,11 @@ INSERT INTO cam.familyrelationship_external_id (familyrelationship_family_relati
 -- Data for Name: file; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-88uhd8kdda', 'TRIO1.joint.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 362905217, NULL, NULL, NULL, NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-8racu3r89t', 'TRIO1-M.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 2074521186, NULL, NULL, NULL, NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-bpfgefc86h', 'TRIO1-F.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 924768134, NULL, NULL, NULL, NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-mabd0lfbmq', 'TRIO1-P.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 149975627, NULL, NULL, NULL, NULL, 'snomedct:103328004', 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
-INSERT INTO cam.file (file_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-njl7vp2sz9', 'TRIO1.clinical.tsv', '.tsv', 'edam:topic_0625', NULL, 'edam:format_3475', 618663582, NULL, NULL, NULL, NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-88uhd8kdda', 'co-ajdm9fyxxz', 'TRIO1.joint.vcf.gz', '.vcf.gz', 'edam:topic_0199', 'edam:data_3498', 'edam:format_3016', 362905217, NULL, NULL, NULL, NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-8racu3r89t', 'co-ajdm9fyxxz', 'TRIO1-M.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 2074521186, NULL, NULL, NULL, NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-bpfgefc86h', 'co-ajdm9fyxxz', 'TRIO1-F.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 924768134, NULL, NULL, NULL, NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-mabd0lfbmq', 'co-ajdm9fyxxz', 'TRIO1-P.cram', '.cram', 'edam:topic_3673', 'edam:data_0863', 'edam:format_3462', 149975627, NULL, NULL, NULL, NULL, 'snomedct:103328004', 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+INSERT INTO cam.file (file_id, file_content_access_policy_id, filename, file_extension, data_category, data_type, format, size, internal_uri, release_uri, drs_uri, storage_class, availability, access_policy_id, study_id) VALUES ('dr-njl7vp2sz9', 'co-ajdm9fyxxz', 'TRIO1.clinical.tsv', '.tsv', 'edam:topic_0625', NULL, 'edam:format_3475', 618663582, NULL, NULL, NULL, NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
 
 
 --
@@ -1400,6 +1643,51 @@ INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('d
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-njl7vp2sz9', 'pt-0u4gl52nuc');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-njl7vp2sz9', 'pt-nlpxyndlla');
 INSERT INTO cam.file_subject_id (file_file_id, subject_id_subject_id) VALUES ('dr-njl7vp2sz9', 'pt-r4rv0bzkwc');
+
+
+--
+-- Data for Name: genomicsassay; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1098, 384.9, 44.32, 150, NULL, 'LIB-TRIO1-MOTHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 596653993, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, NULL, NULL, NULL, 'di-891qkzc59i', 'OBI:0002117', NULL, 'ad-9uamjmgmeq', 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1097, 407.2, 34.01, 150, NULL, 'LIB-TRIO1-PROBAND-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 530610896, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, NULL, NULL, NULL, 'di-itp7fw71qy', 'OBI:0002117', NULL, 'ad-9uamjmgmeq', 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+INSERT INTO cam.genomicsassay (max_insert_size, mean_insert_size, mean_depth, mean_read_length, target_capture_kit, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES (1165, 437.8, 32.6, 150, NULL, 'LIB-TRIO1-FATHER-WGS', 'NCIT:C101294', true, 'NCIT:C146817', 'OBI:0002129', 706707032, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, 'HCLW3DSXY', 2, NULL, 'di-ymmoyu5ukx', 'OBI:0002117', NULL, 'ad-9uamjmgmeq', 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+
+
+--
+-- Data for Name: genomicsassay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-891qkzc59i', 'https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-mother-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-itp7fw71qy', 'https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-proband-wgs');
+INSERT INTO cam.genomicsassay_external_id (genomicsassay_assay_id, external_id) VALUES ('di-ymmoyu5ukx', 'https://example.org/cam-testdata/tiny/GenomicsAssay/trio1-father-wgs');
+
+
+--
+-- Data for Name: genomicsassay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-891qkzc59i', 'dr-8racu3r89t');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-itp7fw71qy', 'dr-mabd0lfbmq');
+INSERT INTO cam.genomicsassay_file_id (genomicsassay_assay_id, file_id_file_id) VALUES ('di-ymmoyu5ukx', 'dr-bpfgefc86h');
+
+
+--
+-- Data for Name: genomicsassay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-891qkzc59i', 'bs-dy45fxh8vr');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-itp7fw71qy', 'bs-x1o5ezuit1');
+INSERT INTO cam.genomicsassay_sample_id (genomicsassay_assay_id, sample_id_sample_id) VALUES ('di-ymmoyu5ukx', 'bs-55cg5o8i0k');
+
+
+--
+-- Data for Name: genomicsassay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-891qkzc59i', 'pt-nlpxyndlla');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-itp7fw71qy', 'pt-0u4gl52nuc');
+INSERT INTO cam.genomicsassay_subject_id (genomicsassay_assay_id, subject_id_subject_id) VALUES ('di-ymmoyu5ukx', 'pt-r4rv0bzkwc');
 
 
 --
@@ -1504,6 +1792,40 @@ INSERT INTO cam.sample_processing (sample_sample_id, processing) VALUES ('bs-x1o
 
 INSERT INTO cam.sample_storage_method (sample_sample_id, storage_method) VALUES ('bs-1zcz596f79', 'OBI:0000819');
 INSERT INTO cam.sample_storage_method (sample_sample_id, storage_method) VALUES ('bs-x1o5ezuit1', 'OBI:0000915');
+
+
+--
+-- Data for Name: sequencingassay; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.sequencingassay (library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('LIB-TRIO1-MOTHER-HIFI', NULL, false, 'NCIT:C146819', NULL, 4500000, true, NULL, NULL, 'loinc:LA26806-2', 'alignment', 'kfdrc-alignment-workflow', 'v2.10.0', NULL, NULL, NULL, 'CAMO:0000030', 'di-dx75tcacyi', 'OBI:0000626', NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+
+
+--
+-- Data for Name: sequencingassay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.sequencingassay_external_id (sequencingassay_assay_id, external_id) VALUES ('di-dx75tcacyi', 'https://example.org/cam-testdata/tiny/SequencingAssay/trio1-mother-hifi');
+
+
+--
+-- Data for Name: sequencingassay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+
+
+--
+-- Data for Name: sequencingassay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.sequencingassay_sample_id (sequencingassay_assay_id, sample_id_sample_id) VALUES ('di-dx75tcacyi', 'bs-dy45fxh8vr');
+
+
+--
+-- Data for Name: sequencingassay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.sequencingassay_subject_id (sequencingassay_assay_id, subject_id_subject_id) VALUES ('di-dx75tcacyi', 'pt-nlpxyndlla');
 
 
 --
@@ -1709,6 +2031,40 @@ INSERT INTO cam.subjectassertion_value_concept (subjectassertion_assertion_id, v
 
 
 --
+-- Data for Name: transcriptomicsassay; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.transcriptomicsassay (library_strand, library_selection, library_name, experiment_strategy, is_paired_end, platform, instrument_model, total_reads, is_adapter_trimmed, adapter_sequencing, quality_scale, reference_genome, workflow_type, workflow_tool, workflow_version, workflow_endpoint, flow_cell, lane_number, sequencing_mode, assay_id, assay_type, assay_source, activity_definition_id, access_policy_id, study_id) VALUES ('NCIT:C150428', 'NCIT:C163988', 'LIB-TRIO1-PROBAND-RNASEQ', 'NCIT:C192768', true, 'NCIT:C146817', 'OBI:0002129', 97548288, true, NULL, NULL, 'loinc:LA26806-2', 'rna-seq', 'kfdrc-rnaseq-workflow', 'v4.0.0', NULL, NULL, NULL, NULL, 'di-rpcv9tvqwj', 'OBI:0003090', NULL, NULL, 'co-ajdm9fyxxz', 'sd-7hwpqzc2yr');
+
+
+--
+-- Data for Name: transcriptomicsassay_external_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.transcriptomicsassay_external_id (transcriptomicsassay_assay_id, external_id) VALUES ('di-rpcv9tvqwj', 'https://example.org/cam-testdata/tiny/TranscriptomicsAssay/trio1-proband-rnaseq');
+
+
+--
+-- Data for Name: transcriptomicsassay_file_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+
+
+--
+-- Data for Name: transcriptomicsassay_sample_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.transcriptomicsassay_sample_id (transcriptomicsassay_assay_id, sample_id_sample_id) VALUES ('di-rpcv9tvqwj', 'bs-1zcz596f79');
+
+
+--
+-- Data for Name: transcriptomicsassay_subject_id; Type: TABLE DATA; Schema: cam; Owner: -
+--
+
+INSERT INTO cam.transcriptomicsassay_subject_id (transcriptomicsassay_assay_id, subject_id_subject_id) VALUES ('di-rpcv9tvqwj', 'pt-0u4gl52nuc');
+
+
+--
 -- Data for Name: virtualbiorepository; Type: TABLE DATA; Schema: cam; Owner: -
 --
 
@@ -1749,6 +2105,14 @@ INSERT INTO cam.vocabulary (vocabulary_prefix, name, vocabulary_uri, vocabulary_
 INSERT INTO cam.vocabulary (vocabulary_prefix, name, vocabulary_uri, vocabulary_id, fhir_system, description, version, vocabulary_source) VALUES ('mesh', 'Medical Subject Headings', 'http://id.nlm.nih.gov/mesh/', NULL, 'http://terminology.hl7.org/CodeSystem/MSH', 'MeSH (Medical Subject Headings) is the National Library of Medicine''s controlled vocabulary thesaurus. It consists of sets of terms naming descriptors in a hierarchical structure that permits searching at various levels of specificity. This thesaurus is used by NLM for indexing articles from biomedical journals, cataloguing of books, documents, etc.', NULL, NULL);
 INSERT INTO cam.vocabulary (vocabulary_prefix, name, vocabulary_uri, vocabulary_id, fhir_system, description, version, vocabulary_source) VALUES ('snomedct', 'Systematized Nomenclature of Medicine - Clinical Terms', 'http://snomed.info/id/', NULL, 'http://snomed.info/sct', 'SNOMED CT (Systematized Nomenclature of Medicine -- Clinical Terms), is a systematically organized computer processable collection of medical terminology covering most areas of clinical information such as diseases, findings, procedures, microorganisms, pharmaceuticals, etc.', NULL, NULL);
 INSERT INTO cam.vocabulary (vocabulary_prefix, name, vocabulary_uri, vocabulary_id, fhir_system, description, version, vocabulary_source) VALUES ('ucum', 'Unified Code for Units of Measure', 'https://units-of-measurement.org/', NULL, 'http://unitsofmeasure.org', 'Unified Code for Units of Measure (UCUM) is a code system intended to include all units of measures being contemporarily used in international science, engineering, and business.', NULL, NULL);
+
+
+--
+-- Name: accesspolicy_data_use_modifier accesspolicy_data_use_modifier_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.accesspolicy_data_use_modifier
+    ADD CONSTRAINT accesspolicy_data_use_modifier_pkey PRIMARY KEY (accesspolicy_access_policy_id, data_use_modifier);
 
 
 --
@@ -2072,6 +2436,46 @@ ALTER TABLE ONLY cam.file_subject_id
 
 
 --
+-- Name: genomicsassay_external_id genomicsassay_external_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_external_id
+    ADD CONSTRAINT genomicsassay_external_id_pkey PRIMARY KEY (genomicsassay_assay_id, external_id);
+
+
+--
+-- Name: genomicsassay_file_id genomicsassay_file_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_file_id
+    ADD CONSTRAINT genomicsassay_file_id_pkey PRIMARY KEY (genomicsassay_assay_id, file_id_file_id);
+
+
+--
+-- Name: genomicsassay genomicsassay_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay
+    ADD CONSTRAINT genomicsassay_pkey PRIMARY KEY (assay_id);
+
+
+--
+-- Name: genomicsassay_sample_id genomicsassay_sample_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_sample_id
+    ADD CONSTRAINT genomicsassay_sample_id_pkey PRIMARY KEY (genomicsassay_assay_id, sample_id_sample_id);
+
+
+--
+-- Name: genomicsassay_subject_id genomicsassay_subject_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.genomicsassay_subject_id
+    ADD CONSTRAINT genomicsassay_subject_id_pkey PRIMARY KEY (genomicsassay_assay_id, subject_id_subject_id);
+
+
+--
 -- Name: hashdigest hashdigest_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
 --
 
@@ -2165,6 +2569,46 @@ ALTER TABLE ONLY cam.sample_processing
 
 ALTER TABLE ONLY cam.sample_storage_method
     ADD CONSTRAINT sample_storage_method_pkey PRIMARY KEY (sample_sample_id, storage_method);
+
+
+--
+-- Name: sequencingassay_external_id sequencingassay_external_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_external_id
+    ADD CONSTRAINT sequencingassay_external_id_pkey PRIMARY KEY (sequencingassay_assay_id, external_id);
+
+
+--
+-- Name: sequencingassay_file_id sequencingassay_file_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_file_id
+    ADD CONSTRAINT sequencingassay_file_id_pkey PRIMARY KEY (sequencingassay_assay_id, file_id_file_id);
+
+
+--
+-- Name: sequencingassay sequencingassay_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay
+    ADD CONSTRAINT sequencingassay_pkey PRIMARY KEY (assay_id);
+
+
+--
+-- Name: sequencingassay_sample_id sequencingassay_sample_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_sample_id
+    ADD CONSTRAINT sequencingassay_sample_id_pkey PRIMARY KEY (sequencingassay_assay_id, sample_id_sample_id);
+
+
+--
+-- Name: sequencingassay_subject_id sequencingassay_subject_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.sequencingassay_subject_id
+    ADD CONSTRAINT sequencingassay_subject_id_pkey PRIMARY KEY (sequencingassay_assay_id, subject_id_subject_id);
 
 
 --
@@ -2333,6 +2777,46 @@ ALTER TABLE ONLY cam.subjectassertion_value_concept
 
 ALTER TABLE ONLY cam.synonym
     ADD CONSTRAINT synonym_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: transcriptomicsassay_external_id transcriptomicsassay_external_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_external_id
+    ADD CONSTRAINT transcriptomicsassay_external_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, external_id);
+
+
+--
+-- Name: transcriptomicsassay_file_id transcriptomicsassay_file_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_file_id
+    ADD CONSTRAINT transcriptomicsassay_file_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, file_id_file_id);
+
+
+--
+-- Name: transcriptomicsassay transcriptomicsassay_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay
+    ADD CONSTRAINT transcriptomicsassay_pkey PRIMARY KEY (assay_id);
+
+
+--
+-- Name: transcriptomicsassay_sample_id transcriptomicsassay_sample_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_sample_id
+    ADD CONSTRAINT transcriptomicsassay_sample_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, sample_id_sample_id);
+
+
+--
+-- Name: transcriptomicsassay_subject_id transcriptomicsassay_subject_id_pkey; Type: CONSTRAINT; Schema: cam; Owner: -
+--
+
+ALTER TABLE ONLY cam.transcriptomicsassay_subject_id
+    ADD CONSTRAINT transcriptomicsassay_subject_id_pkey PRIMARY KEY (transcriptomicsassay_assay_id, subject_id_subject_id);
 
 
 --

@@ -1,0 +1,69 @@
+- library_name: LIB-S02-F0011-FATHER-HIFI
+  is_paired_end: false
+  platform: NCIT:C146819  # SMRT Sequencing
+  total_reads: 4752412
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: alignment
+  workflow_tool: kfdrc-alignment-workflow
+  workflow_version: v2.10.0
+  sequencing_mode: CAMO:0000030  # Circular Consensus Sequencing (CCS)
+  assay_id: di-2r5ffpqdw0
+  subject_id:
+  - pt-3heturwy6c
+  sample_id:
+  - bs-x12ulavrim
+  file_id:
+  - dr-i5ngklk1au
+  assay_type: OBI:0000626  # DNA sequencing assay
+  activity_definition_id: ad-ml3u7ib0d9
+  external_id:
+  - https://example.org/cam-testdata/small/SequencingAssay/s02-f0011-father-hifi
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
+- library_name: LIB-S02-F0008-PROBAND-HIFI
+  is_paired_end: false
+  platform: NCIT:C146819  # SMRT Sequencing
+  total_reads: 4260269
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: alignment
+  workflow_tool: kfdrc-alignment-workflow
+  workflow_version: v2.10.0
+  sequencing_mode: CAMO:0000030  # Circular Consensus Sequencing (CCS)
+  assay_id: di-4zl7v0wc9e
+  subject_id:
+  - pt-fhfb8mfhx3
+  sample_id:
+  - bs-pu48nhp9on
+  file_id:
+  - dr-mkn4epe5c0
+  assay_type: OBI:0000626  # DNA sequencing assay
+  activity_definition_id: ad-ml3u7ib0d9
+  external_id:
+  - https://example.org/cam-testdata/small/SequencingAssay/s02-f0008-proband-hifi
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0
+- library_name: LIB-S02-F0002-PROBAND-HIFI
+  is_paired_end: false
+  platform: NCIT:C146819  # SMRT Sequencing
+  total_reads: 6000634
+  is_adapter_trimmed: true
+  reference_genome: loinc:LA26806-2  # GRCh38
+  workflow_type: alignment
+  workflow_tool: kfdrc-alignment-workflow
+  workflow_version: v2.10.0
+  sequencing_mode: CAMO:0000030  # Circular Consensus Sequencing (CCS)
+  assay_id: di-rjmh5kyj4e
+  subject_id:
+  - pt-l98koluj11
+  sample_id:
+  - bs-xl9a6llxio
+  file_id:
+  - dr-yayajfc9i6
+  assay_type: OBI:0000626  # DNA sequencing assay
+  activity_definition_id: ad-ml3u7ib0d9
+  external_id:
+  - https://example.org/cam-testdata/small/SequencingAssay/s02-f0002-proband-hifi
+  access_policy_id: co-yly4xno8c0
+  study_id: sd-2lx98atcp0

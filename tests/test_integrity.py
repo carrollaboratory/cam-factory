@@ -172,7 +172,7 @@ def test_r6_linkage(session: Session, data: Dataset) -> None:
         .values(subject_id=data["mother"].subject_id),
     )
     tables = sorted({v.table for v in check(session, "R6")})
-    assert tables == ["File", "Sample", "SubjectAssertion"]
+    assert tables == ["File", "Sample", "SubjectAssertion", "TranscriptomicsAssay"]
 
 
 def test_r7_ages(session: Session, data: Dataset) -> None:

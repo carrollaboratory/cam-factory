@@ -41,6 +41,9 @@ REF_PARAMS: dict[tuple[str, str], str] = {
     ("Sample", "parent_sample_id"): "parent",
     ("Sample", "biospecimen_collection_id"): "collection",
     ("Assay", "activity_definition_id"): "activity",
+    ("SequencingAssay", "activity_definition_id"): "activity",  # Assay subclasses
+    ("GenomicsAssay", "activity_definition_id"): "activity",
+    ("TranscriptomicsAssay", "activity_definition_id"): "activity",
     ("Dataset", "do_id"): "doi",
 }
 

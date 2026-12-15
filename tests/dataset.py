@@ -24,7 +24,14 @@ from cam_testdata.factories.family import (
     FamilyRelationshipFactory,
     make_family,
 )
-from cam_testdata.factories.files import AssayFactory, DatasetFactory, FileFactory
+from cam_testdata.factories.files import (
+    AssayFactory,
+    DatasetFactory,
+    FileFactory,
+    GenomicsAssayFactory,
+    SequencingAssayFactory,
+    TranscriptomicsAssayFactory,
+)
 from cam_testdata.factories.study import (
     AccessPolicyFactory,
     DOIFactory,
@@ -76,7 +83,12 @@ def build_dataset(profile: str = "test") -> Dataset:
     o = d.objects
     with b.active():
         o["ap"] = ap = AccessPolicyFactory(
-            handle=h("AccessPolicy", "controlled"), data_use_permission="DUO:0000007"
+            handle=h("AccessPolicy", "controlled"),
+            data_use_permission="DUO:0000007",
+            data_use_modifier=["DUO:0000021"],
+            disease_limitation_source_code="DS-T21-IRB",
+            disease_limitation_source_text="Disease-specific research (trisomy 21)",
+            disease_limitation_concept="MONDO:0008608",
         )
         o["ap2"] = ap2 = AccessPolicyFactory(handle=h("AccessPolicy", "open"))
         o["s1"] = s1 = StudyFactory(
@@ -273,6 +285,27 @@ def build_dataset(profile: str = "test") -> Dataset:
             subject_id=[unit.proband],
             sample_id=[dna],
             file_id=[cram],
+        )
+        o["wgs"] = GenomicsAssayFactory(
+            handle=h("GenomicsAssay", "m-wgs"),
+            scope=s1,
+            subject_id=[unit.mother],
+            sample_id=[mdna],
+        )
+        o["rnaseq"] = TranscriptomicsAssayFactory(
+            handle=h("TranscriptomicsAssay", "p-rnaseq"),
+            scope=s1,
+            subject_id=[unit.proband],
+            sample_id=[blood],
+        )
+        o["hifi"] = SequencingAssayFactory(
+            handle=h("SequencingAssay", "p-hifi"),
+            scope=s1,
+            platform="NCIT:C146819",
+            instrument_model=None,
+            sequencing_mode="CAMO:0000030",
+            subject_id=[unit.proband],
+            sample_id=[dna],
         )
         DatasetFactory(
             handle=h("Dataset", "release1"),

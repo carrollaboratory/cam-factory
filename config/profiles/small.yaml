@@ -34,7 +34,11 @@ biospecimen:
 files:
   cram_per_dna: 0.85        # a CRAM + WGS assay per DNA sample
   family_vcf: 0.6           # a joint VCF per family with 2+ DNA samples
-  clinical_table: true      # one clinical TSV per study linking every participant
+  clinical_table: true
+  # one assay of each other type (DESIGN §8): its own file, ActivityDefinition and assay table
+  rnaseq_per_blood: 0.3     # TranscriptomicsAssay (RNA-seq) + BAM per blood sample
+  long_read_per_dna: 0.15    # plain SequencingAssay (PacBio HiFi, CCS) + reads BAM per DNA sample
+  snp_array_per_dna: 0.2    # plain Assay (SNP genotyping array) + IDAT per DNA sample      # one clinical TSV per study linking every participant
 
 full_reference: false
 record_build_time: false    # committed output must be byte-stable

@@ -84,6 +84,38 @@ reflects the user's notes of 2026-10-02 and the installed release
     subjects, no study points to it) owns every Person; R1 lets
     `Person_subject_id` cross studies; R11 keeps a Subject in at most one Person.
 
+26. ❓ **`EnumReadGroupQualityScale` mixes key styles** (v0.3.1). Three keys are
+    CURIEs with a fragment (`valuesets:SequenceQualityEncoding#ILLUMINA_1_8`),
+    two are bare words (`SANGER`, `SOLEXA`). The bare ones aren't CURIEs, so
+    they can't resolve to a `Concept` (R9), and the `valuesets` prefix has no
+    vocabulary in the vocab content yet. *Workaround:* `quality_scale` is left
+    unset in every profile until the enum is settled or a `valuesets`
+    vocabulary is pulled.
+27. ❓ **Read-group fields live on the assay** (v0.3.1). `flow_cell`,
+    `lane_number` and `quality_scale` are SequencingAssay slots, so all three
+    sequencing tables (SequencingAssay, GenomicsAssay, TranscriptomicsAssay)
+    have them; only the plain Assay doesn't, as it shouldn't. But they're
+    described as "for this read group", and a sequencing run usually spans
+    several lanes and flow cells, so one value per assay can't hold them. The
+    `read_pair_number` slot is defined but no class uses it.
+    `adapter_sequencing` is "required if `is_adapter_trimmed` is false" only in
+    a comment. `EnumSequencingInstrument` has a single value (Illumina HiSeq X
+    Ten), so long-read or other Illumina runs can't name their instrument.
+    *Workaround:* one flow cell and lane per assay: tiny sets them on one WGS
+    assay (the others keep the null branch); small sets them on every Illumina
+    assay (WGS and RNA-seq). Adapters are always trimmed (so
+    `adapter_sequencing` stays null), and the PacBio HiFi assays leave
+    `instrument_model`, `flow_cell` and `lane_number` null.
+28. 🟰 **Assay subclasses are separate tables** (v0.3.1). `SequencingAssay`,
+    `GenomicsAssay` and `TranscriptomicsAssay` are `is_a` Assay; the SQL
+    generator gives each its own table with the inherited columns and its own
+    `*_external_id`, `*_subject_id`, `*_sample_id`, `*_file_id` join tables. A
+    record is in exactly one table, so consumers union all four for every
+    `di` (DiagnosticReport) resource, and nothing in the DDL keeps an
+    `assay_id` unique across them. *Workaround:* IDs are minted from unique
+    handles, so they never collide; R6 and the assay coverage feature cover
+    all four tables.
+
 7. ✅ **`Sample` had no direct subject link.** New required `Sample.subject_id`.
    That makes the subject reachable two ways (directly, and via the
    collection's encounter), so R6 checks they agree.

@@ -1,0 +1,4 @@
+library_name,experiment_strategy,is_paired_end,platform,instrument_model,total_reads,is_adapter_trimmed,adapter_sequencing,quality_scale,reference_genome,workflow_type,workflow_tool,workflow_version,workflow_endpoint,flow_cell,lane_number,sequencing_mode,assay_id,assay_type,assay_source,activity_definition_id,access_policy_id,study_id
+LIB-S02-F0011-FATHER-HIFI,,false,NCIT:C146819,,4752412,true,,,loinc:LA26806-2,alignment,kfdrc-alignment-workflow,v2.10.0,,,,CAMO:0000030,di-2r5ffpqdw0,OBI:0000626,,ad-ml3u7ib0d9,co-yly4xno8c0,sd-2lx98atcp0
+LIB-S02-F0008-PROBAND-HIFI,,false,NCIT:C146819,,4260269,true,,,loinc:LA26806-2,alignment,kfdrc-alignment-workflow,v2.10.0,,,,CAMO:0000030,di-4zl7v0wc9e,OBI:0000626,,ad-ml3u7ib0d9,co-yly4xno8c0,sd-2lx98atcp0
+LIB-S02-F0002-PROBAND-HIFI,,false,NCIT:C146819,,6000634,true,,,loinc:LA26806-2,alignment,kfdrc-alignment-workflow,v2.10.0,,,,CAMO:0000030,di-rjmh5kyj4e,OBI:0000626,,ad-ml3u7ib0d9,co-yly4xno8c0,sd-2lx98atcp0
