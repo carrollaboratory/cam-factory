@@ -6,7 +6,7 @@ import shlex
 from functools import cache
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from ruamel.yaml import YAML
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -51,6 +51,16 @@ class IdSettings(_Strict):
 class DatabaseSettings(_Strict):
     url_template: str
     schema_name: str = Field(alias="schema")
+    warehouse_schema: str
+
+    @model_validator(mode="after")
+    def _distinct_schemas(self) -> "DatabaseSettings":
+        if self.schema_name == self.warehouse_schema:
+            raise ValueError(
+                "database.schema and database.warehouse_schema must differ"
+            )
+        return self
+
     pg_dump: list[str]
     psql: list[str]
     restrict_key: str

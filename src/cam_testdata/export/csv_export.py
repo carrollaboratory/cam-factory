@@ -1,8 +1,9 @@
-"""Per-table CSV (DESIGN §9, TODO 5.2).
+"""Per-table CSV (DESIGN §9, Q11).
 
-One file per DDL table, named exactly like the table; header in SQLAlchemy
-column order; rows sorted by primary key; NULL written as an empty field (R12
-guarantees no '' to confuse it with); UTF-8, \\n line endings, RFC 4180 quoting.
+One file per warehouse table (warehouse.py), named exactly like it
+(`study_program.csv`); header in column order, lowercase; rows sorted by
+primary key; NULL written as an empty field (R12 guarantees no '' to confuse it
+with); UTF-8, \\n line endings, RFC 4180 quoting.
 """
 
 import csv
@@ -12,7 +13,7 @@ from typing import Any
 
 from sqlalchemy import Connection, Table, select
 
-from cam_testdata import db
+from cam_testdata import warehouse
 from cam_testdata.settings import Settings
 
 
@@ -37,9 +38,10 @@ def table_csv(conn: Connection, table: Table) -> str:
 def export_csv(
     conn: Connection, out_dir: Path, settings: Settings | None = None
 ) -> list[Path]:
+    """Write the warehouse schema's tables (fill it first with warehouse.populate)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
-    for table in db.registry_tables(settings):
+    for table in warehouse.tables(settings):
         path = out_dir / f"{table.name}.csv"
         path.write_text(table_csv(conn, table), encoding="utf-8", newline="")
         written.append(path)

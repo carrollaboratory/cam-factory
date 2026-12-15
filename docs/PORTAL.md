@@ -22,21 +22,33 @@ psql -d cam_portal -v ON_ERROR_STOP=1 -f sql/cam_portal.sql          # COPY
 psql -d cam_portal -v ON_ERROR_STOP=1 -f sql/cam_portal_inserts.sql  # INSERTs
 ```
 
-Both are full `pg_dump`s (PostgreSQL 18) of schema **`cam`**: tables, native
-enum types, primary and foreign keys, and data. Constraints are added after the
-data, which is what makes the Study ↔ DOI FK cycle loadable. Add `cam` to your
-`search_path` or qualify names (`cam."Study"`).
+Both are full `pg_dump`s (PostgreSQL 18) of schema **`cam`**: tables, primary
+keys and data, shaped like the dbt-built CAM warehouse. The schema name is
+neutral: rename it to match your setup (`ALTER SCHEMA cam RENAME TO
+dev_include_access;`), add it to your `search_path`, or qualify names
+(`cam.study`).
 
-## Quoting
+## Names and types
 
-Table names are mixed case (`"Study"`, `"FamilyMembership"`, `"Demographics_race"`),
-and so are join-table owner columns (`"Study_study_id"`, `"File_file_id"`).
-**Always double-quote identifiers.** Unquoted `select * from study` won't find
-the table.
+Names are LinkML's SQL-generator names in **lowercase**, underscores kept, so
+no quoting is needed:
+
+| LinkML class / slot | Table / column |
+|---|---|
+| `AccessPolicy` | `accesspolicy` |
+| `Demographics.race` (multivalued) | `demographics_race` |
+| owner column of a join table | `study_study_id`, `file_file_id` |
+
+Enumerations are plain `text` and there are **no foreign keys**, as in the
+warehouse. The data still satisfies every FK and enum: it is built and checked
+against the full LinkML DDL before export. The-caddie's
+`common_access_model_sources.yml` (in each model release) describes the same
+tables and its tests pass on this data.
 
 ## Schema overview
 
-77 tables in `cam`:
+77 tables in `cam` (in the overview below, the CamelCase names are the LinkML
+classes; the tables are the same names lowercased):
 
 - **24 entity tables**:
   - Study and access: AccessPolicy, Study, StudyMetadata, VirtualBiorepository, DOI, Investigator, Publication
@@ -45,7 +57,7 @@ the table.
   - Biospecimens: BiospecimenCollection, Sample, Aliquot
   - Data: File, HashDigest, Assay, Dataset
   - Linking: Person (one individual across studies)
-- **48 join tables** for multivalued slots, named `<Class>_<slot>`:
+- **48 join tables** for multivalued slots, named `<class>_<slot>`:
   - `*_external_id` on every record (external IDs are URIs)
   - entity links: `Study_principal_investigator`, `File_subject_id`, `Assay_file_id`, …
   - coded values: `Demographics_race`, `SubjectAssertion_concept`, `StudyMetadata_study_design`, …
@@ -70,10 +82,10 @@ the collection's encounter subject).
 
 ### Coded columns
 
-Three mechanisms, all resolvable to `cam."Concept"`:
+Three mechanisms in the model, all resolvable to `cam.concept`:
 
 1. FK to `Concept.concept_curie` (e.g. `Subject.subject_type`, `Demographics.sex`, `Demographics_race`)
-2. Native PG enums whose values are curies (e.g. `AccessPolicy.data_use_permission`, `File.format`, `Assay.assay_type`)
+2. Enums whose values are curies (e.g. `AccessPolicy.data_use_permission`, `File.format`, `Assay.assay_type`); text columns in the dump
 3. Plain text curies (`Sample.sample_type`, `Sample_processing`, `Sample_storage_method`, `Subject.organism_type`)
 
 Join `Concept` on the curie to get a display string. `Study_program` holds full
@@ -118,8 +130,8 @@ Publication and HashDigest have integer keys.
 
 Full list with status: [MODEL_ISSUES.md](MODEL_ISSUES.md).
 
-- No unique constraints or indexes beyond primary keys (#19). Index FK columns
-  yourself for larger loads.
+- No unique constraints or indexes beyond primary keys (#19), and no FKs in the
+  dump. Index join columns yourself for larger loads.
 - Record-mixin `study_id` / `access_policy_id` are nullable in the DDL (#21);
   they're always set in this data.
 - `Sample.biospecimen_collection_id` and `BiospecimenCollection.encounter_id`
@@ -132,5 +144,4 @@ Full list with status: [MODEL_ISSUES.md](MODEL_ISSUES.md).
   ingested yet).
 - There's no Condition class (#22): diagnoses and observations are all `ob`
   SubjectAssertions with a present/absent value concept.
-- The Study ↔ DOI FK cycle (#5) means you can't insert either row first with
-  both FKs set; load the full dump rather than data-only.
+- The model's Study ↔ DOI FK cycle (#5) doesn't affect the dump, which has no FKs.

@@ -10,8 +10,8 @@ Access Model (CAM), in three interchangeable shapes:
 
 | Consumer | Needs | Artifact |
 |---|---|---|
-| dbt staging → JSONB/FHIR pipeline | per-table seeds, small enough to trace by hand | `output/<profile>/csv/*.csv` (dbt yml helpers deferred, Q10) |
-| Portal team | a loadable warehouse in the real DDL | `output/<profile>/sql/cam_<profile>.sql` (pg_dump) |
+| dbt staging → JSONB/FHIR pipeline (camfhir; Postgres and DuckDB) | per-table data in warehouse shape, small enough to trace by hand | `output/<profile>/csv/*.csv` (lowercase names, Q11) |
+| Portal team, camfhir | a loadable warehouse shaped like the dbt-built one | `output/<profile>/sql/cam_<profile>.sql` (pg_dump of the warehouse schema, Q11) |
 | LinkML model repo | example instances that validate against the schema | `output/<profile>/yaml/<Class>.yaml` and `output/tiny/examples/<Class>-NNN.yaml` |
 
 The data is mostly static. It is regenerated only when (a) the model changes or
@@ -51,12 +51,14 @@ tiny.yaml / profile YAML ──▶ scenario (tiny: declarative loader | scaled: 
                       factories (factory_boy) → Build (collect, then ordered write)
                                  │  flush into
                                  ▼
-                      PostgreSQL  (db per profile, schema "cam")   ◀── source of truth for a build
+                      PostgreSQL  (db per profile, build schema "cam_model")  ◀── source of truth
                                  │
-                 ┌───────────────┼──────────────────┬───────────────┐
-                 ▼               ▼                  ▼               ▼
-            integrity checks  CSV export       YAML export      pg_dump SQL
-            (SQL queries)     (per table)      (per class)      (+ manifest.json)
+                 ┌───────────────┼──────────────────┬──────────────────────────┐
+                 ▼               ▼                  ▼                          ▼
+            integrity checks  YAML export      warehouse copy (schema "cam",  manifest.json
+            (SQL queries)     (per class)      lowercase, text, no FKs; Q11)
+                                                    │
+                                              CSV export + pg_dump SQL
 ```
 
 Build command: `cam-testdata build --profile tiny` (wrapped by `just tiny`).
@@ -69,7 +71,8 @@ The factories write through SQLAlchemy into Postgres, so the real constraints
 (PKs, FKs, NOT NULL, native enum types) are enforced by the database itself,
 not by our code. Everything else is exported from the database. The YAML is the
 human-reviewable, LinkML-shaped view; CSV and SQL are table-shaped views of the
-same rows.
+same rows, in the shape of the dbt-built warehouse rather than the LinkML DDL
+(Q11).
 
 Two kinds of YAML exist and must not be confused:
 
@@ -124,18 +127,31 @@ cam-testdata/
 - `pg_dump` and `psql` are not assumed on the host. Their commands are settings
   (default: `docker exec <container> pg_dump …`), so the client always matches
   the server version.
-- All tables live in schema `cam`. Set it with connection option
-  `options=-csearch_path=cam` so that both tables and the native PG enum types
-  that SQLAlchemy's `Enum(..., name=...)` creates land in `cam`. Verify this in
-  Phase 1 (enum types must not end up in `public`).
-- Reset with `DROP SCHEMA IF EXISTS cam CASCADE; CREATE SCHEMA cam;` rather than
-  `metadata.drop_all()`, because the model contains FK cycles (§5.3).
+- Two schemas per database, both named in `config/settings.yaml`:
+  - **Build schema** `cam_model` (`database.schema`): the LinkML SQLAlchemy
+    model as is, with mixed-case names, native enums and FKs. Factories write
+    here and the validators read here. Set it with connection option
+    `options=-csearch_path=cam_model` so that both tables and the native PG enum
+    types that SQLAlchemy's `Enum(..., name=...)` creates land in it (never in
+    `public`).
+  - **Warehouse schema** `cam` (`database.warehouse_schema`, Q11): the same
+    tables in the shape dbt builds the real warehouse in, from car-utils
+    `warehouse_metadata`: names lowercased with underscores kept
+    (`Study_study_id` → `study_study_id`), enums as `text`, primary keys and
+    NOT NULL kept, no FKs, indexes or sequences. After validation passes,
+    `warehouse.populate` recreates it and copies every registry table with
+    `INSERT … SELECT` (enum columns cast to text). CSV and SQL are exported
+    from here only. The name is neutral on purpose; loaders rename it (camfhir
+    renames it to `dev_include_access`).
+- Reset with `DROP SCHEMA IF EXISTS … CASCADE` for both schemas, then
+  `CREATE SCHEMA cam_model`, rather than `metadata.drop_all()`, because the
+  model contains FK cycles (§5.3).
 - Create tables with `metadata.create_all(engine, tables=<registry>)`. The
   registry excludes `Any`, `Record`, `Record_external_id` by default (the
   abstract mixin was emitted as a table; see MODEL_ISSUES). This is a setting,
   not hard-coded.
-- Tables use mixed-case names (`"Study"`, `"Demographics_race"`) and some columns
-  are mixed-case (`"Study_study_id"`). Every hand-written SQL string must quote
+- Build-schema tables use mixed-case names (`"Study"`, `"Demographics_race"`) and
+  some columns are mixed-case (`"Study_study_id"`). Every hand-written SQL string must quote
   identifiers. Prefer SQLAlchemy Core expressions over raw SQL.
 - Integer autoincrement PKs (`Investigator`, `Publication`, `HashDigest`,
   `Synonym`, `DeprecatedConcept`, `ConceptRelationship`) get explicit,
@@ -231,7 +247,9 @@ The FK graph contains cycles that the scenario code must respect:
 
 Join tables have no cycles of their own; they insert after both parents.
 
-`pg_dump` output handles cycles because it adds FK constraints after the data.
+These constraints hold in the build schema only. The exported warehouse schema
+has no FKs or enums (Q11), so the dumps load in any order; the data still
+satisfies the constraints because it was copied from the build schema.
 
 ### 6.2 Enforced by our validators (fail the build)
 
@@ -502,19 +520,18 @@ profiles report features but don't require them.
 
 All written under `output/<profile>/`, sorted and formatted for stable diffs.
 
-**CSV** (`csv/<TableName>.csv`): one file per DDL table, file name is the exact
-table name, header is SQLAlchemy column order, rows sorted by PK, NULL written as
-empty, UTF-8, `\n` line endings, RFC 4180 quoting.
+**CSV** (`csv/<table>.csv`): one file per warehouse table (Q11), exported from
+the warehouse schema. File name and header are the lowercase warehouse names
+(`study_program.csv`, `study_study_id`), header in model column order, rows
+sorted by PK (enum columns are text there, so they sort as text, not in enum
+declaration order), NULL written as empty, UTF-8, `\n` line endings, RFC 4180
+quoting. The CSVs are enough to load DuckDB (ACR runs on DuckDB in Terra); no
+`.duckdb` file is produced.
 
-**dbt helpers** (`dbt/`), deferred (Q10). This project generates data;
-testing with a real dbt ingest is a later discussion. Notes for when it comes back,
-generated from the SQLAlchemy metadata:
-- `seeds.yml` with `+quote_columns: true` and `column_types` for every column,
-  so every `Text` column stays `text`. Without this, agate infers codes like
-  `0000024` as integers and drops leading zeros.
-- `sources.yml` with `quoting: {identifier: true}` and a `schema` driven by a var,
-  so the same staging models run against seeds or against the pg_dump-loaded
-  `cam` schema.
+**dbt properties** are not produced here (Q10). The-caddie's `gen-dbtmodel`
+writes them with each model release (`project/dbt/common_access_model_sources.yml`
+and `_models.yml`). They describe the same lowercase tables and columns as these
+CSV and SQL files; their source tests pass against tiny and small.
 
 **YAML** (`yaml/<ClassName>.yaml`): a list of instances per LinkML class, shaped
 by the schema (multivalued slots inlined as lists of IDs/curies, join tables
@@ -525,18 +542,21 @@ the LinkML project cookiecutter uses for `examples/valid/`, ready to copy into
 the model repo.
 
 **SQL** (`sql/cam_<profile>.sql`): `pg_dump --schema=cam --no-owner
---no-privileges` in plain format (COPY), plus `sql/cam_<profile>_inserts.sql`:
-the same full dump with `--column-inserts`, for loaders that can't handle
-`COPY`. Both are full dumps on purpose. A data-only dump can't be loaded into an
-existing schema once the Study ↔ DOI cycle has data, and the model's FKs
-aren't deferrable (docs/notes/vertical_slice.md). `pg_dump` 18 emits a random
+--no-privileges` of the warehouse schema only (Q11), in plain format (COPY),
+plus `sql/cam_<profile>_inserts.sql`: the same full dump with
+`--column-inserts`, for loaders that can't handle `COPY`. Both are full dumps
+(schema, tables, primary keys, data), so they load into an empty database with
+`psql -v ON_ERROR_STOP=1`. There's no dump of the build schema (the LinkML DDL
+with enums and FKs): nothing downstream uses it, and the LinkML side is covered
+by the YAML. `pg_dump` 18 emits a random
 `\restrict` key; pass the fixed `database.restrict_key` setting as
 `--restrict-key` so dumps are byte-stable. Keep the `Dumped from/by version`
 lines: they only change when the Postgres image does.
 
 **Manifest** (`manifest.json`): profile, seed, model version and schema file
 sha256, package versions (SQLAlchemy, factory_boy, Faker, linkml), `pg_dump` version,
-row count per table, expected FHIR counts by prefix, coverage features with
+row count per warehouse table (lowercase names, matching `csv/` and `sql/`),
+expected FHIR counts by prefix, coverage features with
 their handles (§8.3), sha256 of each artifact.
 `cam-testdata check-drift` compares the manifest with the current installed model
 and exits non-zero if regeneration is needed. The generator's own git commit is
@@ -565,7 +585,8 @@ release and uploads the archives.
 - SQL ↔ CSV round trip (`validate/roundtrip.py`, `just verify-sql`): load the
   dump into a scratch database, re-export CSV with the same exporter, and
   byte-compare with `output/<profile>/csv/`. This catches type and quoting drift
-  between the two artifacts, not just missing rows.
+  between the two artifacts, not just missing rows. Both come from the
+  warehouse schema, so this compares warehouse tables.
 - Coverage features (§8.3): all non-empty for tiny.
 - Drift test: every table and column in the SQLAlchemy metadata is either
   produced by a factory or listed in an explicit skip list. A new column in the
@@ -574,7 +595,7 @@ release and uploads the archives.
 ## 11. Decisions
 
 Former open questions, now answered. There are no open questions right now;
-add new ones here as `Q11`, `Q12`, ….
+add new ones here as `Q12`, `Q13`, ….
 
 | # | Question | Decision |
 |---|---|---|
@@ -587,7 +608,8 @@ add new ones here as `Q11`, `Q12`, ….
 | Q7 | Postgres version for dumps | 18.6, pinned by digest in the justfile and CI; `pg_dump` runs in the container |
 | Q8 | SubjectAssertion ID prefix | `ob` only. `de` (Device) and `ms` (MedicationStatement) are deferred until the expected data is clearer |
 | Q9 | Package name | `cam-testdata` (repo name is the user's call) |
-| Q10 | dbt | Out of scope for now: no dbt dependency, no dbt yml or seed test |
+| Q10 | dbt | No dbt dependency and no dbt yml here: the-caddie's `gen-dbtmodel` publishes the sources and models properties with each model release |
+| Q11 | Shape of CSV and SQL | The dbt-built warehouse, not the LinkML DDL: lowercase LinkML SQL-generator names with underscores kept, enums as text, no FKs (`Any` and `Record_external_id` don't exist). Built from the build schema with car-utils `warehouse_metadata` (the naming rule the-caddie uses) into a neutral schema `cam`; the PascalCase dump is dropped. YAML and examples stay in LinkML class names. INCLUDE and Kids First load the SQL on Postgres; ACR uses the CSVs on DuckDB |
 
 ## 12. Model observations
 

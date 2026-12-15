@@ -20,7 +20,13 @@ ids:
 
 database:
   url_template: "postgresql+psycopg://postgres@localhost:5432/cam_testdata_{profile}"
-  schema: cam
+  # Build schema: the LinkML SQLAlchemy model as is (mixed-case names, native
+  # enums, FKs), so Postgres enforces referential correctness while we build.
+  schema: cam_model
+  # Export schema (Q11): the same data in warehouse shape (lowercase names, enums
+  # as text, no FKs), copied from the build schema. CSV and SQL come from here.
+  # Neutral on purpose: loaders rename it (e.g. camfhir to dev_include_access).
+  warehouse_schema: cam
   # pg_dump / psql run inside the container so client and server versions match.
   pg_dump: [docker, exec, cam-testdata-pg, pg_dump, -U, postgres]
   psql: [docker, exec, -i, cam-testdata-pg, psql, -U, postgres]

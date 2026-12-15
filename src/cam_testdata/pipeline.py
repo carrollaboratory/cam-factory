@@ -10,7 +10,7 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from cam_testdata import db
+from cam_testdata import db, warehouse
 from cam_testdata.build import Build
 from cam_testdata.export import (
     csv_export,
@@ -97,6 +97,10 @@ def run_build(
 
             for sub in GENERATED_DIRS:
                 shutil.rmtree(out_dir / sub, ignore_errors=True)
+            # CSV and SQL come from the warehouse-shaped copy (Q11); YAML from the
+            # model. Commit it: pg_dump reads it from its own session.
+            warehouse.populate(conn, settings)
+            conn.commit()
             artifacts = csv_export.export_csv(conn, out_dir / "csv", settings)
             examples = out_dir / "examples" if profile == "tiny" else None
             artifacts += yaml_export.export_yaml(

@@ -1,10 +1,11 @@
-"""SQL dumps (DESIGN §9, TODO 5.4): two full pg_dump files, byte-stable.
+"""SQL dumps (DESIGN §9, Q11): two full pg_dump files of the warehouse schema, byte-stable.
 
 - sql/cam_<profile>.sql          plain format with COPY
 - sql/cam_<profile>_inserts.sql  same, with --column-inserts (for loaders without COPY)
 
-Both are full dumps: a data-only dump can't be loaded once the Study <-> DOI
-cycle has data (docs/notes/vertical_slice.md). pg_dump runs through the
+Only the warehouse schema is dumped (lowercase tables, text instead of enums,
+primary keys, no FKs), never the build schema. Both are full dumps (schema,
+tables and data) so they load into an empty database. pg_dump runs through the
 configured command (the Postgres container) with a fixed --restrict-key.
 """
 
@@ -21,7 +22,7 @@ def pg_dump(dbname: str, *extra: str, settings: Settings | None = None) -> str:
         *database.pg_dump_cmd(),
         "-d",
         dbname,
-        f"--schema={database.schema_name}",
+        f"--schema={database.warehouse_schema}",
         "--no-owner",
         "--no-privileges",
         f"--restrict-key={database.restrict_key}",
